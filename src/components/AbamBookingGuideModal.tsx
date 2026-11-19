@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { fireAbamConversion } from '../lib/ads-config';
 
 interface Props {
   isOpen: boolean;
@@ -9,35 +10,71 @@ interface Props {
   defaultAction?: 'sms' | 'tel' | null;
   initialCourse?: string;
   regionHint?: string;
+  initialAddr?: string;
+  initialPlaceType?: 'home' | 'hotel';
+  initialPayType?: '현금' | '계좌이체' | '카드';
+  startStep?: 'form' | 'confirm';
 }
+
+const COURSE_MAP: Record<string, string> = {
+  'A코스 60분 (8만)': 'A코스 · 타이 60분 (8만)',
+  'A코스 90분 (10만)': 'A코스 · 타이 90분 (10만)',
+  'A코스 120분 (12만)': 'A코스 · 타이 120분 (12만)',
+  'B코스 60분 (9만)': 'B코스 · 아로마 60분 (9만)',
+  'B코스 90분 (11만)': 'B코스 · 아로마 90분 (11만)',
+  'B코스 120분 (14만)': 'B코스 · 아로마 120분 (14만)',
+  'C코스 90분 (12만)': 'C코스 · 스페셜 90분 (12만)',
+  'C코스 120분 (16만)': 'C코스 · 스페셜 120분 (16만)',
+  '타이 60분 (8만)': 'A코스 · 타이 60분 (8만)',
+  '타이 90분 (10만)': 'A코스 · 타이 90분 (10만)',
+  '타이 120분 (12만)': 'A코스 · 타이 120분 (12만)',
+  '아로마 60분 (9만)': 'B코스 · 아로마 60분 (9만)',
+  '아로마 90분 (11만)': 'B코스 · 아로마 90분 (11만)',
+  '아로마 120분 (14만)': 'B코스 · 아로마 120분 (14만)',
+  '스페셜 90분 (12만)': 'C코스 · 스페셜 90분 (12만)',
+  '스페셜 120분 (16만)': 'C코스 · 스페셜 120분 (16만)',
+  '타이 60분 (80,000원)': 'A코스 · 타이 60분 (8만)',
+  '타이 90분 (100,000원)': 'A코스 · 타이 90분 (10만)',
+  '타이 120분 (120,000원)': 'A코스 · 타이 120분 (12만)',
+  '아로마 60분 (90,000원)': 'B코스 · 아로마 60분 (9만)',
+  '아로마 90분 (110,000원)': 'B코스 · 아로마 90분 (11만)',
+  '아로마 120분 (140,000원)': 'B코스 · 아로마 120분 (14만)',
+  '스페셜 90분 (120,000원)': 'C코스 · 스페셜 90분 (12만)',
+  '스페셜 120분 (160,000원)': 'C코스 · 스페셜 120분 (16만)',
+};
 
 export default function AbamBookingGuideModal({
   isOpen,
   onClose,
   initialCourse,
   regionHint,
+  initialAddr,
+  initialPlaceType,
+  initialPayType,
+  startStep,
 }: Props) {
-  const [addr, setAddr] = useState('');
-  const [door, setDoor] = useState('');
+  const [step, setStep] = useState<'form' | 'confirm'>('form');
+  const [course, setCourse] = useState('B코스 · 아로마 90분 (11만)');
   const [placeType, setPlaceType] = useState<'home' | 'hotel'>('home');
-  const [parking, setParking] = useState('주차가능');
-  const [course, setCourse] = useState('A코스 90분 (10만)');
-  const [pay, setPay] = useState('');
-  const [timeText, setTimeText] = useState('');
+  const [addr, setAddr] = useState('');
+  const [payType, setPayType] = useState<'현금' | '계좌이체' | '카드'>('현금');
+  const [cashChange, setCashChange] = useState<'exact' | 'needChange'>('exact');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [sentNotice, setSentNotice] = useState(false);
-  const [showFaq, setShowFaq] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [isOpenNow, setIsOpenNow] = useState(true);
   const [isLateNight, setIsLateNight] = useState(false);
 
+  const addrInputRef = useRef<HTMLInputElement | null>(null);
+
   useEffect(() => {
     const checkKst = () => {
       const now = new Date();
-      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-      const kstDate = new Date(utc + (9 * 3600000));
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const kstDate = new Date(utc + 9 * 3600000);
       const h = kstDate.getHours();
       setIsOpenNow(h >= 18 || h < 4);
-      setIsLateNight(h >= 2 && h < 4);
+      setIsLateNight(h >= 0 && h < 4);
     };
     checkKst();
   }, [isOpen]);
@@ -55,18 +92,22 @@ export default function AbamBookingGuideModal({
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      setStep(startStep || 'form');
+      setErrorMsg(null);
       setSentNotice(false);
-      const now = new Date();
-      const target = new Date(now.getTime() + 40 * 60 * 1000);
-      const pad = (n: number) => (n < 10 ? '0' : '') + n;
-      const str = `${pad(now.getHours())}:${pad(now.getMinutes())} ~ ${pad(target.getHours())}:${pad(target.getMinutes())}`;
-      setTimeText(`영업시간 내 100% 방문 가능 · 30~40분 내 도착 (예상: ${str})`);
-
       if (initialCourse) {
-        setCourse(initialCourse);
+        setCourse(COURSE_MAP[initialCourse] || initialCourse);
       }
-      if (regionHint && !addr) {
-        setAddr(regionHint);
+      if (initialPlaceType) {
+        setPlaceType(initialPlaceType);
+      }
+      if (initialPayType) {
+        setPayType(initialPayType);
+      }
+      if (initialAddr && initialAddr.trim()) {
+        setAddr(initialAddr.trim());
+      } else if (addr.trim() && regionHint && addr.trim() === regionHint.trim()) {
+        setAddr('');
       }
     } else {
       document.body.style.overflow = '';
@@ -74,49 +115,78 @@ export default function AbamBookingGuideModal({
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isOpen, initialCourse, regionHint]);
+  }, [isOpen, initialCourse, regionHint, initialAddr, initialPlaceType, initialPayType, startStep]);
 
   if (!isOpen) return null;
 
-  // 배차실 공유용 1줄 요약 양식 생성 (필수 예약 항목 절대 누락 없음)
-  const getSummarySlip = () => {
-    const parts: string[] = [];
-    const cleanAddr = addr.trim();
-    const cleanDoor = door.trim();
+  const cleanAddr = addr.trim();
+  const isHotelDetected =
+    placeType === 'hotel' ||
+    /호텔|모텔|스테이|리조트|게스트|숙소|비즈니스|호스텔|inn|hotel|motel/i.test(cleanAddr);
 
-    if (cleanAddr) {
-      parts.push(cleanAddr);
-    } else {
-      parts.push('[방문주소/호텔명·호수 입력]');
+  const finalPay =
+    payType === '현금'
+      ? cashChange === 'needChange'
+        ? '현금 (거스름돈 요청)'
+        : '현금'
+      : payType;
+
+  const getSmsBody = () => {
+    const lines = [
+      '[아밤 문자예약]',
+      `• 코스: ${course}`,
+      `• 주소(호수): ${cleanAddr}`,
+      `• 결제방식: ${finalPay} (100% 대면결제)`,
+    ];
+    if (isHotelDetected) {
+      lines.push('※ 숙박업소 1층 입구에서 픽업하겠습니다.');
     }
-
-    if (cleanDoor) {
-      if (!cleanDoor.startsWith('공비') && !cleanDoor.startsWith('비번') && !cleanDoor.startsWith('호텔')) {
-        parts.push(`공비${cleanDoor}`);
-      } else {
-        parts.push(cleanDoor);
-      }
-    } else {
-      parts.push('공비[1층비번/호출/호텔로비]');
-    }
-
-    if (parking) parts.push(parking);
-    if (course) parts.push(course);
-    if (pay === '잔돈 필요') {
-      parts.push('잔돈 필요');
-    } else if (pay && pay !== '잔돈X' && pay !== '잔돈불필요') {
-      parts.push(pay);
-    }
-
-    return parts.join(' ').replace(/\s+/g, ' ').trim();
+    lines.push('지금 방문 가능한가요?');
+    return lines.join('\n');
   };
 
-  const finalSummary = getSummarySlip();
+  const finalSummary = getSmsBody();
   const phone = '01066072239';
   const sep = isIOS ? '&body=' : '?body=';
   const nativeSmsHref = `sms:${phone}${sep}${encodeURIComponent(finalSummary)}`;
 
-  const handleSmsLinkClick = () => {
+  const logAbamInquiry = (method: string, summaryText: string) => {
+    fireAbamConversion(method, 110000);
+    try {
+      if (typeof window !== 'undefined' && window.fetch) {
+        window
+          .fetch('/api/audit-log', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+              source: 'abam.kr',
+              method,
+              course,
+              placeType: isHotelDetected ? 'hotel' : 'home',
+              addr: cleanAddr,
+              pay: finalPay,
+              summary: summaryText,
+            }),
+          })
+          .catch(() => {});
+      }
+    } catch {}
+  };
+
+  const handleProceedToConfirm = () => {
+    if (!cleanAddr || cleanAddr === (regionHint || '').trim() || !/\d/.test(cleanAddr)) {
+      setErrorMsg('방문하실 상세 주소와 호수(예: 역삼동 OO빌라 302호 / 신라스테이 804호)를 입력해 주세요.');
+      addrInputRef.current?.focus();
+      return;
+    }
+    setErrorMsg(null);
+    setSentNotice(false);
+    setStep('confirm');
+  };
+
+  const handleConfirmSmsSend = () => {
+    logAbamInquiry('sms_modal_confirmed', finalSummary);
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(finalSummary).catch(() => {});
@@ -126,17 +196,21 @@ export default function AbamBookingGuideModal({
     if (typeof window !== 'undefined') {
       window.dispatchEvent(
         new CustomEvent('abam-sms-toast', {
-          detail: '예약 양식이 자동 복사되었으며 문자창으로 연결합니다 (010-6607-2239)',
+          detail: '문자창으로 연결합니다. 전송 버튼을 눌러주세요! (010-6607-2239)',
         }),
       );
     }
+  };
+
+  const handleCallClick = () => {
+    logAbamInquiry('tel_modal', `전화통화클릭 (${cleanAddr || '미입력'} / ${course})`);
   };
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-title"
+      aria-labelledby="abam-modal-title"
       className="notranslate"
       translate="no"
       onClick={onClose}
@@ -156,25 +230,24 @@ export default function AbamBookingGuideModal({
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
-          maxWidth: '460px',
-          maxHeight: 'min(92dvh, 760px)',
+          maxWidth: '445px',
+          maxHeight: 'min(93dvh, 760px)',
           backgroundColor: '#0f172a',
-          border: '1px solid rgba(197, 155, 39, 0.4)',
-          borderRadius: '14px',
-          boxShadow: '0 25px 60px rgba(0, 0, 0, 0.9)',
+          border: '1.5px solid rgba(238, 193, 75, 0.55)',
+          borderRadius: '16px',
+          boxShadow: '0 25px 60px rgba(0, 0, 0, 0.92)',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
           fontFamily: '"Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif',
           color: '#ffffff',
           wordBreak: 'keep-all',
-          overflowWrap: 'break-word',
         }}
       >
         {/* 헤더 */}
         <div
           style={{
-            padding: '12px 16px',
+            padding: '12px 15px',
             borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
             background: '#161e31',
             display: 'flex',
@@ -183,51 +256,41 @@ export default function AbamBookingGuideModal({
             gap: '8px',
           }}
         >
-          <div style={{ flex: 1, minWidth: 0 }}>
+          <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px', flexWrap: 'wrap' }}>
               <span
                 style={{
                   fontSize: '11px',
                   fontWeight: 800,
                   color: '#0f172a',
-                  backgroundColor: isLateNight ? '#10b981' : isOpenNow ? '#10b981' : '#c59b27',
+                  backgroundColor: isOpenNow ? '#10b981' : '#c59b27',
                   padding: '2px 7px',
                   borderRadius: '4px',
-                  whiteSpace: 'nowrap',
                 }}
               >
-                {isLateNight ? '⚡ [심야 배차] 새벽 04:00까지 예약 접수' : isOpenNow ? '🟢 실시간 영업중 (04:00까지 접수)' : '🌙 사전 예약 접수중'}
+                {isLateNight
+                  ? '⚡ 심야 실시간 배차중 (04시까지)'
+                  : isOpenNow
+                  ? '🟢 실시간 영업중 · 25~35분 도착'
+                  : '🌙 영업시간 18:00~04:00'}
               </span>
               <span
                 style={{
                   fontSize: '11px',
-                  fontWeight: 700,
-                  color: '#93c5fd',
-                  backgroundColor: '#1e3a8a',
+                  fontWeight: 800,
+                  color: '#fde047',
+                  backgroundColor: 'rgba(238,193,75,0.14)',
+                  border: '1px solid rgba(238,193,75,0.35)',
                   padding: '2px 7px',
                   borderRadius: '4px',
-                  whiteSpace: 'nowrap',
                 }}
               >
-                100% 현장 후불제
+                통화 없이 문자 1통 완료 · 선입금 0원
               </span>
             </div>
-            <h2
-              id="modal-title"
-              style={{
-                fontSize: '17px',
-                fontWeight: 800,
-                color: '#ffffff',
-                margin: 0,
-                lineHeight: 1.25,
-                letterSpacing: '-0.3px',
-              }}
-            >
-              문자 간편 예약 양식 (010-6607-2239)
+            <h2 id="abam-modal-title" style={{ fontSize: '16.5px', fontWeight: 900, margin: 0, color: '#ffffff' }}>
+              {step === 'form' ? '문자 간편 예약 신청' : '입력하신 예약 내용이 맞으신가요?'}
             </h2>
-            <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '3px', lineHeight: 1.4 }}>
-              {isLateNight ? '⚡ 새벽 4시까지 정상 접수 · 지금 예약 시 25~35분 내 신속 도착' : '18:00부터 예약 가능 · 19:00부터 순차출발 · 04:00까지 예약 접수'}
-            </div>
           </div>
           <button
             type="button"
@@ -242,9 +305,6 @@ export default function AbamBookingGuideModal({
               borderRadius: '50%',
               fontSize: '20px',
               cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
               flexShrink: 0,
             }}
           >
@@ -252,503 +312,430 @@ export default function AbamBookingGuideModal({
           </button>
         </div>
 
-        {/* 개인정보 비저장 안심 안내 배너 (들여쓰기 및 줄맞춤 적용) */}
-        <div
-          style={{
-            padding: '9px 16px',
-            backgroundColor: '#0c192c',
-            borderBottom: '1px solid #1e3a5f',
-          }}
-        >
-          <div style={{ paddingLeft: '10px', borderLeft: '2.5px solid #38bdf8', fontSize: '11.5px', lineHeight: 1.45, color: '#e2e8f0' }}>
-            <div style={{ fontWeight: 800, color: '#fbbf24', marginBottom: '2px' }}>
-              안심 안내 (개인정보 저장 0%)
-            </div>
-            <div>
-              입력하시는 주소·출입번호는 <strong style={{ color: '#ffffff', textDecoration: 'underline' }}>웹사이트나 서버에 절대 기록되지 않으며</strong> 휴대폰 문자창에만 자동 입력됩니다.
-            </div>
-          </div>
-        </div>
-
-        {/* 본문 폼 입력 (예약 필수 항목 · 번호 정렬 및 들여쓰기 통일) */}
-        <div
-          style={{
-            padding: '12px 16px',
-            overflowY: 'auto',
-            WebkitOverflowScrolling: 'touch',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '10px',
-          }}
-        >
-          {/* 1. 코스 선택 */}
-          <div>
-            <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#f1f5f9', marginBottom: '4px' }}>
-              1. 희망 코스 및 시간 선택
-            </label>
-            <select
-              value={course}
-              onChange={(e) => setCourse(e.target.value)}
+        {step === 'form' ? (
+          <>
+            <div
               style={{
-                width: '100%',
-                boxSizing: 'border-box',
-                padding: '9px 11px',
-                backgroundColor: '#1e293b',
-                border: '1.5px solid #c59b27',
-                borderRadius: '8px',
-                color: '#ffffff',
-                fontSize: '13.5px',
-                fontWeight: 700,
-                outline: 'none',
-                cursor: 'pointer',
+                padding: '13px 15px',
+                overflowY: 'auto',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
               }}
             >
-              <optgroup label="── A코스 · 로얄 건식 지압 타이 ──">
-                <option value="A코스 60분 (8만)">A코스 60분 (8만) — 80,000원</option>
-                <option value="A코스 90분 (10만)">A코스 90분 (10만) — 100,000원 (추천)</option>
-                <option value="A코스 120분 (12만)">A코스 120분 (12만) — 120,000원</option>
-              </optgroup>
-              <optgroup label="── B코스 · 힐링아로마 스웨디시 ⭐ [BEST] ──">
-                <option value="B코스 60분 (9만)">B코스 60분 (9만) — 90,000원</option>
-                <option value="B코스 90분 (11만)">B코스 90분 (11만) — 110,000원 (BEST)</option>
-                <option value="B코스 120분 (14만)">B코스 120분 (14만) — 140,000원</option>
-              </optgroup>
-              <optgroup label="── C코스 · 로얄 스페셜 더블케어 [VIP 90분/120분] ──">
-                <option value="C코스 90분 (12만)">C코스 90분 (12만) — 120,000원 (인기 추천)</option>
-                <option value="C코스 120분 (16만)">C코스 120분 (16만) — 160,000원 (VIP 풀코스)</option>
-              </optgroup>
-            </select>
-          </div>
-
-          {/* 2. 방문 주소 또는 호텔명 */}
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px' }}>
-              <label style={{ fontSize: '12.5px', fontWeight: 700, color: '#f1f5f9' }}>
-                2. 방문 주소 또는 호텔명·객실번호
-              </label>
-              <span style={{ color: '#94a3b8', fontSize: '11px' }}>문자창 직접 기재 가능</span>
-            </div>
-
-            {/* Place Type Switcher */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: '6px' }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setPlaceType('home');
-                  if (door === '호텔 1층 로비 픽업') setDoor('');
-                }}
-                style={{
-                  backgroundColor: placeType === 'home' ? 'rgba(238, 193, 75, 0.15)' : '#1e293b',
-                  border: '1px solid ' + (placeType === 'home' ? '#eec14b' : '#475569'),
-                  color: placeType === 'home' ? '#fde047' : '#94a3b8',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  padding: '7px 4px',
-                  borderRadius: '7px',
-                  cursor: 'pointer',
-                }}
-              >
-                🏡 자택 / 일반 주거
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPlaceType('hotel');
-                  if (!door || door === '비번없음') setDoor('호텔 1층 로비 픽업');
-                }}
-                style={{
-                  backgroundColor: placeType === 'hotel' ? '#f59e0b' : '#1e293b',
-                  border: '1px solid ' + (placeType === 'hotel' ? '#fbbf24' : '#475569'),
-                  color: placeType === 'hotel' ? '#0f172a' : '#cbd5e1',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  padding: '7px 4px',
-                  borderRadius: '7px',
-                  cursor: 'pointer',
-                }}
-              >
-                🏨 호텔 / 모텔 (숙박업소)
-              </button>
-            </div>
-
-            <input
-              type="text"
-              value={addr}
-              onChange={(e) => setAddr(e.target.value)}
-              placeholder={placeType === 'hotel' ? "예: 신라스테이 역삼 804호 / OO호텔 00호" : "예: 역삼동 649-4 102동 1204호"}
-              style={{
-                width: '100%',
-                boxSizing: 'border-box',
-                padding: '9px 11px',
-                backgroundColor: '#1e293b',
-                border: '1px solid #475569',
-                borderRadius: '8px',
-                color: '#ffffff',
-                fontSize: '13px',
-                outline: 'none',
-              }}
-            />
-
-            {/* Intuitive Accommodation Alert with User Exact Specification */}
-            {(placeType === 'hotel' || (/호텔|모텔|스테이|리조트|게스트|숙소|비즈니스|파크|호스텔|inn|hotel|motel/i.test(addr) && placeType !== 'home')) ? (
-              <div style={{
-                marginTop: '6px',
-                padding: '8px 10px',
-                backgroundColor: 'rgba(245, 158, 11, 0.2)',
-                border: '1.5px solid #f59e0b',
-                borderRadius: '7px',
-                fontSize: '11.5px',
-                lineHeight: 1.45,
-                color: '#fef3c7',
-              }}>
-                <div style={{ fontWeight: 800, color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '2px' }}>
-                  <span>🏨 [숙박업소 필수 픽업 수칙]</span>
-                  <span style={{ fontSize: '9.5px', backgroundColor: '#f59e0b', color: '#0f172a', padding: '1px 4px', borderRadius: '3px', fontWeight: 900 }}>필독</span>
-                </div>
-                <div>호텔, 모텔 포함 모든 숙박업소는 <strong style={{ color: '#fef08a' }}>1층에서 운전기사와 대면하여 관리사를 픽업</strong>해 주세요.</div>
-              </div>
-            ) : (
-              <div style={{
-                marginTop: '6px',
-                padding: '7px 10px',
-                backgroundColor: 'rgba(30, 41, 59, 0.65)',
-                border: '1px solid rgba(148, 163, 184, 0.2)',
-                borderRadius: '6px',
-                fontSize: '11px',
-                color: '#cbd5e1',
-                lineHeight: 1.4,
-              }}>
-                <strong style={{ color: '#fde047' }}>🏡 자택 안내:</strong> 자택을 제외한 호텔, 모텔 포함 모든 숙박업소는 <strong>1층에서 운전기사와 대면하여 관리사를 픽업</strong>해 주세요.
-              </div>
-            )}
-          </div>
-
-          {/* 3. 1층 공동현관 비밀번호 / 호텔 로비 안내 */}
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '4px' }}>
-              <label style={{ fontSize: '12.5px', fontWeight: 700, color: '#f1f5f9' }}>
-                3. 1층 공동현관 출입 / 호텔 로비 안내
-              </label>
-              <span style={{ color: '#94a3b8', fontSize: '11px' }}>터치 또는 직접 입력</span>
-            </div>
-            <input
-              type="text"
-              value={door}
-              onChange={(e) => setDoor(e.target.value)}
-              placeholder="예: #1234* / 종1234열 / 호출버튼 / 호텔 1층 로비"
-              style={{
-                width: '100%',
-                boxSizing: 'border-box',
-                padding: '9px 11px',
-                backgroundColor: '#1e293b',
-                border: '1px solid #475569',
-                borderRadius: '8px',
-                color: '#ffffff',
-                fontSize: '13px',
-                outline: 'none',
-              }}
-            />
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '4px', marginTop: '5px' }}>
-              {['비번없음', '호출버튼', '자유출입', '도착연락', '호텔로비'].map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() => setDoor(chip)}
+              {errorMsg && (
+                <div
+                  role="alert"
                   style={{
-                    backgroundColor: door === chip ? '#c59b27' : '#1e293b',
-                    border: '1px solid ' + (door === chip ? '#c59b27' : '#475569'),
-                    color: door === chip ? '#0f172a' : '#cbd5e1',
-                    fontSize: '11.5px',
+                    backgroundColor: 'rgba(245, 158, 11, 0.18)',
+                    border: '1.5px solid #f59e0b',
+                    borderRadius: '9px',
+                    padding: '9px 11px',
+                    fontSize: '12px',
                     fontWeight: 700,
-                    minHeight: '34px',
-                    padding: '6px 2px',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    textAlign: 'center',
-                    whiteSpace: 'nowrap',
+                    color: '#fef08a',
+                    lineHeight: 1.45,
                   }}
                 >
-                  {chip}
-                </button>
-              ))}
-            </div>
-          </div>
+                  ⚠️ {errorMsg}
+                </div>
+              )}
 
-          {/* 4. 주차 가능 여부 & 5. 현장 결제 방식 (2열 배치로 스크롤 최소화) */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#f1f5f9', marginBottom: '4px' }}>
-                4. 주차 가능 여부
-              </label>
-              <select
-                value={parking}
-                onChange={(e) => setParking(e.target.value)}
-                style={{
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  padding: '9px 8px',
-                  backgroundColor: '#1e293b',
-                  border: '1px solid #475569',
-                  borderRadius: '8px',
-                  color: '#ffffff',
-                  fontSize: '12.5px',
-                  outline: 'none',
-                  cursor: 'pointer',
-                }}
-              >
-                <option value="주차가능">주차가능 (방문객)</option>
-                <option value="지하주차">지하주차장 완비</option>
-                <option value="주차불가">주차불가 (인근주차)</option>
-                <option value="도착전안내">도착 전 위치 안내</option>
-              </select>
+              {/* 1. 코스 선택 */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '5px' }}>
+                  <label htmlFor="abam-modal-course" style={{ fontSize: '13px', fontWeight: 800, color: '#fde047' }}>
+                    1. 코스 선택
+                  </label>
+                  <span style={{ fontSize: '11px', fontWeight: 800, color: '#cbd5e1' }}>전원 20대 관리사 · 1:1 전담</span>
+                </div>
+                <select
+                  id="abam-modal-course"
+                  name="course"
+                  value={course}
+                  onChange={(e) => setCourse(e.target.value)}
+                  style={{
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    padding: '10px 11px',
+                    backgroundColor: '#1e293b',
+                    border: '1.5px solid #c59b27',
+                    borderRadius: '9px',
+                    color: '#ffffff',
+                    fontSize: '13.5px',
+                    fontWeight: 700,
+                    outline: 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <optgroup label="── A코스 · 타이 건식 지압 ──">
+                    <option value="A코스 · 타이 60분 (8만)">A코스 · 타이 60분 — 80,000원</option>
+                    <option value="A코스 · 타이 90분 (10만)">A코스 · 타이 90분 — 100,000원 (추천)</option>
+                    <option value="A코스 · 타이 120분 (12만)">A코스 · 타이 120분 — 120,000원</option>
+                  </optgroup>
+                  <optgroup label="── B코스 · 힐링 아로마 스웨디시 ──">
+                    <option value="B코스 · 아로마 60분 (9만)">B코스 · 아로마 60분 — 90,000원</option>
+                    <option value="B코스 · 아로마 90분 (11만)">B코스 · 아로마 90분 — 110,000원 (BEST 인기1위)</option>
+                    <option value="B코스 · 아로마 120분 (14만)">B코스 · 아로마 120분 — 140,000원</option>
+                  </optgroup>
+                  <optgroup label="── C코스 · 스페셜 더블케어 (타이+아로마) ──">
+                    <option value="C코스 · 스페셜 90분 (12만)">C코스 · 스페셜 90분 — 120,000원 (VIP 추천)</option>
+                    <option value="C코스 · 스페셜 120분 (16만)">C코스 · 스페셜 120분 — 160,000원 (풀코스)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              {/* 2. 방문 주소 (호수까지) */}
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
+                  <label htmlFor="abam-modal-addr" style={{ fontSize: '13px', fontWeight: 800, color: '#fde047' }}>
+                    2. 방문 주소 (동·호수까지)
+                  </label>
+                  <span style={{ fontSize: '11px', color: '#93c5fd', fontWeight: 700 }}>호수까지 정확히 기재</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginBottom: '6px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setPlaceType('home')}
+                    style={{
+                      backgroundColor: placeType === 'home' ? 'rgba(238, 193, 75, 0.2)' : '#1e293b',
+                      border: '1.5px solid ' + (placeType === 'home' ? '#eec14b' : '#475569'),
+                      color: placeType === 'home' ? '#fde047' : '#cbd5e1',
+                      fontSize: '12px',
+                      fontWeight: 800,
+                      padding: '8px 4px',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    🏡 자택 / 오피스텔
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPlaceType('hotel')}
+                    style={{
+                      backgroundColor: placeType === 'hotel' ? '#f59e0b' : '#1e293b',
+                      border: '1.5px solid ' + (placeType === 'hotel' ? '#fbbf24' : '#475569'),
+                      color: placeType === 'hotel' ? '#080c16' : '#cbd5e1',
+                      fontSize: '12px',
+                      fontWeight: 900,
+                      padding: '8px 4px',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    🏨 호텔 / 모텔 (숙박업소)
+                  </button>
+                </div>
+                <input
+                  ref={addrInputRef}
+                  id="abam-modal-addr"
+                  name="address"
+                  type="text"
+                  value={addr}
+                  onChange={(e) => {
+                    setAddr(e.target.value);
+                    if (errorMsg) setErrorMsg(null);
+                  }}
+                  placeholder={
+                    placeType === 'hotel'
+                      ? '예: 역삼동 신라스테이 804호 / OO모텔 502호 (호수까지)'
+                      : '예: 강남구 역삼동 123-45 OO빌라 302호 (호수까지)'
+                  }
+                  style={{
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    padding: '11px 12px',
+                    backgroundColor: '#1e293b',
+                    border: '1.5px solid #64748b',
+                    borderRadius: '9px',
+                    color: '#ffffff',
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    outline: 'none',
+                  }}
+                />
+                {/* 호텔·모텔 및 숙박업소 1층 입구 픽업 필수 표시 */}
+                <div
+                  style={{
+                    marginTop: '6px',
+                    padding: '8px 10px',
+                    borderRadius: '8px',
+                    backgroundColor: isHotelDetected ? 'rgba(245, 158, 11, 0.2)' : 'rgba(30, 41, 59, 0.8)',
+                    border: isHotelDetected ? '1.5px solid #f59e0b' : '1px solid rgba(251, 191, 36, 0.35)',
+                    fontSize: '11.5px',
+                    lineHeight: 1.45,
+                    color: isHotelDetected ? '#fef3c7' : '#e2e8f0',
+                  }}
+                >
+                  <strong style={{ color: '#fbbf24' }}>🏨 숙박업소 이용 안내:</strong> 호텔·모텔 등 모든 숙박업소는 도착 시{' '}
+                  <strong style={{ color: '#fde047', textDecoration: 'underline' }}>1층 입구에서 운전기사와 대면하여 관리사를 픽업</strong>해 주세요.
+                </div>
+              </div>
+
+              {/* 3. 결제 방식 (현금 / 계좌이체 / 카드) */}
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 800, color: '#fde047' }}>
+                    3. 결제 방식 선택
+                  </span>
+                  <span style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 800 }}>
+                    선입금 0원 · 도착 시 대면결제
+                  </span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '7px' }}>
+                  {(
+                    [
+                      { id: '현금', icon: '💵', label: '현금' },
+                      { id: '계좌이체', icon: '📱', label: '계좌이체' },
+                      { id: '카드', icon: '💳', label: '카드' },
+                    ] as const
+                  ).map((item) => {
+                    const active = payType === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setPayType(item.id)}
+                        style={{
+                          backgroundColor: active ? 'rgba(238,193,75,0.22)' : '#1e293b',
+                          border: active ? '2px solid #eec14b' : '1.5px solid #334155',
+                          color: active ? '#fde047' : '#e2e8f0',
+                          fontSize: '13.5px',
+                          fontWeight: 900,
+                          padding: '10px 4px',
+                          borderRadius: '9px',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '5px',
+                        }}
+                      >
+                        <span>{item.icon}</span>
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {payType === '현금' && (
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '6px' }}>
+                    <button
+                      type="button"
+                      onClick={() => setCashChange('exact')}
+                      style={{
+                        backgroundColor: cashChange === 'exact' ? 'rgba(34,197,94,0.2)' : '#162032',
+                        border: '1px solid ' + (cashChange === 'exact' ? '#22c55e' : '#334155'),
+                        color: cashChange === 'exact' ? '#86efac' : '#cbd5e1',
+                        fontSize: '11.5px',
+                        fontWeight: 800,
+                        padding: '6px 8px',
+                        borderRadius: '7px',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      ✓ 정액 준비 (잔돈 불필요)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCashChange('needChange')}
+                      style={{
+                        backgroundColor: cashChange === 'needChange' ? 'rgba(245,158,11,0.2)' : '#162032',
+                        border: '1px solid ' + (cashChange === 'needChange' ? '#f59e0b' : '#334155'),
+                        color: cashChange === 'needChange' ? '#fde047' : '#cbd5e1',
+                        fontSize: '11.5px',
+                        fontWeight: 800,
+                        padding: '6px 8px',
+                        borderRadius: '7px',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      🪙 거스름돈 준비 요청
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div>
-              <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 700, color: '#f1f5f9', marginBottom: '4px' }}>
-                5. 현장 결제 · 잔돈 여부
-              </label>
-              <select
-                value={pay}
-                onChange={(e) => setPay(e.target.value)}
-                style={{
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  padding: '9px 8px',
-                  backgroundColor: '#1e293b',
-                  border: '1px solid #475569',
-                  borderRadius: '8px',
-                  color: '#ffffff',
-                  fontSize: '12.5px',
-                  outline: 'none',
-                  cursor: 'pointer',
-                }}
-              >
-                <option value="">현금 (잔돈 불필요)</option>
-                <option value="잔돈 필요">현금 (잔돈 필요)</option>
-                <option value="계좌이체">현장 계좌이체</option>
-                <option value="카드결제">현장 카드결제</option>
-              </select>
-            </div>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px' }}>
-            {[
-              { label: '현금(딱맞춤)', val: '' },
-              { label: '현금(잔돈요청)', val: '잔돈 필요' },
-              { label: '계좌이체', val: '계좌이체' },
-              { label: '카드결제', val: '카드결제' },
-            ].map((item) => (
-              <button
-                key={item.val}
-                type="button"
-                onClick={() => setPay(item.val)}
-                style={{
-                  backgroundColor: pay === item.val ? '#c59b27' : '#1e293b',
-                  border: '1px solid ' + (pay === item.val ? '#c59b27' : '#475569'),
-                  color: pay === item.val ? '#0f172a' : '#cbd5e1',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  minHeight: '36px',
-                  padding: '7px 4px',
-                  borderRadius: '7px',
-                  cursor: 'pointer',
-                  textAlign: 'center',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* 실시간 문자 전송 내용 미리보기 */}
-          <div
-            style={{
-              backgroundColor: '#161e31',
-              border: '1px solid rgba(245, 158, 11, 0.35)',
-              borderRadius: '8px',
-              padding: '9px 11px',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: '#fbbf24' }}>
-                문자창 자동 입력 미리보기 ({timeText.split('·')[1]?.trim() || '30~40분 내 도착'})
-              </span>
-              <span style={{ fontSize: '10.5px', color: '#94a3b8' }}>
-                웹사이트 미저장
-              </span>
-            </div>
+            {/* 하단 예약하기 버튼 */}
             <div
-              className="notranslate"
-              translate="no"
               style={{
-                margin: 0,
-                fontSize: '12.5px',
-                lineHeight: 1.45,
-                color: '#f8fafc',
-                fontWeight: 700,
-                wordBreak: 'break-word',
-                backgroundColor: 'rgba(0, 0, 0, 0.35)',
-                padding: '7px 9px',
-                borderRadius: '6px',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-              }}
-            >
-              {finalSummary}
-            </div>
-          </div>
-
-          {/* 궁금사항 원클릭 빠른 확인 (FAQ 토글) */}
-          <div
-            style={{
-              backgroundColor: '#0c192c',
-              border: '1px solid rgba(56, 189, 248, 0.25)',
-              borderRadius: '8px',
-              overflow: 'hidden',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setShowFaq(!showFaq)}
-              style={{
-                width: '100%',
-                padding: '8px 12px',
-                background: 'transparent',
-                border: 'none',
-                color: '#93c5fd',
-                fontSize: '12px',
-                fontWeight: 700,
+                flexShrink: 0,
+                padding: '10px 15px calc(10px + env(safe-area-inset-bottom, 0px))',
+                borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                background: '#161e31',
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer',
+                flexDirection: 'column',
+                gap: '7px',
               }}
             >
-              <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                <span>💡</span>
-                <span>궁금한 점이 있으신가요? (자주 묻는 질문 3초 확인)</span>
-              </span>
-              <span style={{ fontSize: '11px', color: '#38bdf8' }}>{showFaq ? '닫기 ▲' : '열기 ▼'}</span>
-            </button>
-            {showFaq && (
+              <button
+                type="button"
+                onClick={handleProceedToConfirm}
+                style={{
+                  width: '100%',
+                  height: '48px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
+                  color: '#080C16',
+                  border: 'none',
+                  borderRadius: '10px',
+                  fontWeight: 900,
+                  fontSize: '15.5px',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 16px rgba(238, 193, 75, 0.4)',
+                }}
+              >
+                <span>예약하기 (입력 내용 확인)</span>
+              </button>
+              <a
+                href="tel:01066072239"
+                onClick={handleCallClick}
+                style={{
+                  height: '38px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '5px',
+                  background: '#1e293b',
+                  border: '1px solid #334155',
+                  color: '#6ee7b7',
+                  borderRadius: '9px',
+                  fontWeight: 800,
+                  fontSize: '12.5px',
+                  textDecoration: 'none',
+                }}
+              >
+                📞 통화를 원하시면 전화 연결 (010-6607-2239)
+              </a>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* STEP 2: 입력한 내용 간략 확인 후 문자 보내기 */}
+            <div
+              style={{
+                padding: '15px',
+                overflowY: 'auto',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+              }}
+            >
+              <p style={{ margin: 0, fontSize: '13px', color: '#cbd5e1', lineHeight: 1.45 }}>
+                아래 입력하신 내용을 확인하시고 <strong style={{ color: '#fde047' }}>[확인 · 문자 보내기]</strong>를 누르시면 예약 문자가 바로 준비됩니다.
+              </p>
+
+              <div
+                style={{
+                  backgroundColor: '#0b1120',
+                  border: '1.5px solid rgba(238, 193, 75, 0.55)',
+                  borderRadius: '12px',
+                  padding: '13px 14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '9px',
+                  fontSize: '13.5px',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '7px' }}>
+                  <span style={{ color: '#94a3b8', fontWeight: 700, flexShrink: 0 }}>코스</span>
+                  <strong style={{ color: '#fde047', textAlign: 'right' }}>{course}</strong>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '7px' }}>
+                  <span style={{ color: '#94a3b8', fontWeight: 700, flexShrink: 0 }}>방문 주소(호수)</span>
+                  <strong style={{ color: '#ffffff', textAlign: 'right' }}>{cleanAddr}</strong>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
+                  <span style={{ color: '#94a3b8', fontWeight: 700, flexShrink: 0 }}>결제 방식</span>
+                  <strong style={{ color: '#38bdf8', textAlign: 'right' }}>{finalPay} (도착 시 대면결제)</strong>
+                </div>
+              </div>
+
               <div
                 style={{
                   padding: '10px 12px',
-                  borderTop: '1px solid rgba(56, 189, 248, 0.15)',
-                  fontSize: '11.5px',
-                  lineHeight: 1.55,
-                  color: '#cbd5e1',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px',
+                  borderRadius: '10px',
+                  backgroundColor: 'rgba(245, 158, 11, 0.16)',
+                  border: '1.5px solid rgba(245, 158, 11, 0.6)',
+                  fontSize: '12px',
+                  lineHeight: 1.5,
+                  color: '#fef3c7',
                 }}
               >
-                <div>
-                  <strong style={{ color: '#fbbf24' }}>Q. 관리사 프로필 / 사진 볼 수 있나요?</strong>
-                  <br />
-                  A. 20대 전문 에이스 힐러로 구성되며, 인터넷 도용 및 허위 사진은 절대 사용하지 않습니다. 100% 실물 중심의 품격 있는 힐링을 보장하며, 선입금 없는 현장 후불제 시스템으로 안전하게 이용하실 수 있습니다.
-                </div>
-                <div>
-                  <strong style={{ color: '#fbbf24' }}>Q. 선입금이나 예약금이 있나요?</strong>
-                  <br />
-                  A. 일절 없습니다. 100% 관리사 대면 후 현장 결제(현금, 계좌이체, 카드)로 진행됩니다.
-                </div>
-                <div>
-                  <strong style={{ color: '#fbbf24' }}>Q. 몇 시까지 영업하며 도착 시간은?</strong>
-                  <br />
-                  A. 매일 18:00 예약 오픈, 19:00 순차출발(04:00까지 예약 접수)되며 접수 후 평균 25~35분 내에 신속 도착합니다.
-                </div>
-                <div>
-                  <strong style={{ color: '#fbbf24' }}>Q. 따로 준비할 물품이 있나요?</strong>
-                  <br />
-                  A. 전혀 없습니다. 관리사가 전용 매트, 일회용 시트, 타월, 고급 오일 일체를 직접 지참하여 방문합니다.
-                </div>
+                🏨 <strong>숙박업소 필수 안내:</strong> 호텔·모텔 등 숙박업소의 경우 도착 시 <strong>1층 입구에서 직접 픽업</strong>해 주셔야 합니다.
               </div>
-            )}
-          </div>
 
-          {sentNotice && (
+              {sentNotice && (
+                <div
+                  style={{
+                    backgroundColor: 'rgba(34, 197, 94, 0.15)',
+                    border: '1px solid #22c55e',
+                    borderRadius: '8px',
+                    padding: '9px 11px',
+                    fontSize: '12px',
+                    color: '#bbf7d0',
+                    lineHeight: 1.45,
+                  }}
+                >
+                  <strong>✓ 예약 내용이 클립보드에도 자동 복사되었습니다!</strong> 열린 문자 앱에서 전송 버튼만 눌러주세요. (수신: <strong>010-6607-2239</strong>)
+                </div>
+              )}
+            </div>
+
             <div
               style={{
-                backgroundColor: 'rgba(34, 197, 94, 0.15)',
-                border: '1px solid #22c55e',
-                borderRadius: '8px',
-                padding: '9px 11px',
-                fontSize: '12px',
-                lineHeight: 1.5,
-                color: '#bbf7d0',
+                flexShrink: 0,
+                padding: '10px 15px calc(10px + env(safe-area-inset-bottom, 0px))',
+                borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                background: '#161e31',
+                display: 'grid',
+                gridTemplateColumns: '1fr 1.6fr',
+                gap: '8px',
               }}
             >
-              <strong>✓ 예약 양식이 클립보드에 자동 복사되었습니다!</strong>
-              <br />
-              휴대폰 문자창이 열리면 그대로 전송해 주시고, 인앱 브라우저에서 문자창이 안 열릴 경우{' '}
-              <strong style={{ color: '#ffffff' }}>010-6607-2239</strong>로 붙여넣어 보내주시면 즉시 출발합니다.
+              <button
+                type="button"
+                onClick={() => setStep('form')}
+                style={{
+                  height: '48px',
+                  background: '#1e293b',
+                  border: '1px solid #475569',
+                  color: '#e2e8f0',
+                  borderRadius: '10px',
+                  fontWeight: 800,
+                  fontSize: '13.5px',
+                  cursor: 'pointer',
+                }}
+              >
+                ← 다시 수정
+              </button>
+              <a
+                href={nativeSmsHref}
+                onClick={handleConfirmSmsSend}
+                style={{
+                  height: '48px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
+                  color: '#080C16',
+                  borderRadius: '10px',
+                  fontWeight: 900,
+                  fontSize: '15px',
+                  textDecoration: 'none',
+                  boxShadow: '0 4px 16px rgba(238, 193, 75, 0.45)',
+                }}
+              >
+                <span>✓ 확인 · 문자 보내기</span>
+              </a>
             </div>
-          )}
-        </div>
-
-        {/* 하단 버튼 (고정 푸터 · safe-area 대응 · 버튼 크기 통일) */}
-        <div
-          style={{
-            flexShrink: 0,
-            padding: '10px 16px calc(10px + env(safe-area-inset-bottom, 0px))',
-            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-            background: '#161e31',
-            boxShadow: '0 -4px 16px rgba(0, 0, 0, 0.4)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '6px',
-          }}
-        >
-          <a
-            href={nativeSmsHref}
-            onClick={handleSmsLinkClick}
-            style={{
-              width: '100%',
-              height: '48px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
-              color: '#080C16',
-              borderRadius: '10px',
-              fontWeight: 900,
-              fontSize: '15px',
-              textDecoration: 'none',
-              cursor: 'pointer',
-              boxSizing: 'border-box',
-              boxShadow: '0 4px 16px rgba(238, 193, 75, 0.4)',
-            }}
-          >
-            <span>💬</span>
-            문자 앱으로 예약 양식 바로 전송하기
-          </a>
-          <a
-            href="tel:01066072239"
-            style={{
-              width: '100%',
-              height: '46px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-              border: '1px solid #34D399',
-              color: '#ffffff',
-              borderRadius: '10px',
-              fontWeight: 900,
-              fontSize: '14.5px',
-              textDecoration: 'none',
-              cursor: 'pointer',
-              boxSizing: 'border-box',
-              boxShadow: '0 4px 16px rgba(16, 185, 129, 0.35)',
-            }}
-          >
-            <span>📞</span>
-            전화 즉시예약 (010-6607-2239)
-          </a>
-        </div>
+          </>
+        )}
       </div>
     </div>
   );

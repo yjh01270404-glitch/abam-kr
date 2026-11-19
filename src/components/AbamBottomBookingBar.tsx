@@ -11,13 +11,27 @@ interface Props {
   callLabel?: string;
 }
 
-export function openDirectAbamSms(initialCourse?: string) {
+export function openDirectAbamSms(
+  initialCourse?: string,
+  initialRegion?: string,
+  initialAddr?: string,
+  placeType?: 'home' | 'hotel',
+  payType?: '현금' | '계좌이체' | '카드',
+  startStep?: 'form' | 'confirm',
+) {
   if (typeof window === 'undefined') return;
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '');
-  const sep = isIOS ? '&body=' : '?body=';
-  const courseStr = initialCourse || 'A코스 90분 (10만)';
-  const text = `[아밤 빠른예약]\n• 코스: ${courseStr}\n• 주소: [동/호수/호텔명 입력]\n• 공비: [공동현관 비번 or 1층호출]\n• 결제: [계좌이체 / 현금 / 카드]\n(작성 후 전송 시 추가 질문 없이 30분 내 즉시 출발)`;
-  window.location.href = `sms:01066072239${sep}${encodeURIComponent(text)}`;
+  window.dispatchEvent(
+    new CustomEvent('abam-open-booking-modal', {
+      detail: {
+        course: initialCourse || '타이 60분 (8만)',
+        region: initialRegion || undefined,
+        addr: initialAddr || undefined,
+        placeType,
+        payType,
+        startStep,
+      },
+    }),
+  );
 }
 
 export default function AbamBottomBookingBar({
@@ -28,6 +42,11 @@ export default function AbamBottomBookingBar({
 }: Props) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<string | undefined>(undefined);
+  const [selectedRegion, setSelectedRegion] = useState<string | undefined>(regionHint);
+  const [selectedAddr, setSelectedAddr] = useState<string | undefined>(undefined);
+  const [selectedPlaceType, setSelectedPlaceType] = useState<'home' | 'hotel' | undefined>(undefined);
+  const [selectedPayType, setSelectedPayType] = useState<'현금' | '계좌이체' | '카드' | undefined>(undefined);
+  const [selectedStartStep, setSelectedStartStep] = useState<'form' | 'confirm' | undefined>(undefined);
   const [toast, setToast] = useState<string | null>(null);
   const [isOpenNow, setIsOpenNow] = useState<boolean>(true);
   const [isLateNight, setIsLateNight] = useState<boolean>(false);
@@ -40,8 +59,8 @@ export default function AbamBottomBookingBar({
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const kst = new Date(utc + (9 * 3600000));
       const h = kst.getHours();
-      setIsOpenNow(h >= 18 || h < 5);
-      setIsLateNight(h >= 3 && h < 5);
+      setIsOpenNow(h >= 18 || h < 4);
+      setIsLateNight(h >= 2 && h < 4);
     };
     checkKst();
     const timer = setInterval(checkKst, 60000);
@@ -57,11 +76,12 @@ export default function AbamBottomBookingBar({
 
     const handleOpenModalEvent = (ev: Event) => {
       const detail = (ev as CustomEvent).detail;
-      if (detail?.course) {
-        setSelectedCourse(detail.course);
-      } else {
-        setSelectedCourse(undefined);
-      }
+      setSelectedCourse(detail?.course || undefined);
+      setSelectedRegion(detail?.region || regionHint || undefined);
+      setSelectedAddr(detail?.addr || undefined);
+      setSelectedPlaceType(detail?.placeType || undefined);
+      setSelectedPayType(detail?.payType || undefined);
+      setSelectedStartStep(detail?.startStep || undefined);
       setIsModalOpen(true);
     };
 
@@ -70,7 +90,10 @@ export default function AbamBottomBookingBar({
       if (!target) return;
       ev.preventDefault();
       const courseAttr = target.getAttribute('data-abam-course');
+      const regionAttr = target.getAttribute('data-abam-region');
       setSelectedCourse(courseAttr || undefined);
+      setSelectedRegion(regionAttr || regionHint || undefined);
+      setSelectedAddr(undefined);
       setIsModalOpen(true);
     };
 
@@ -182,7 +205,7 @@ export default function AbamBottomBookingBar({
                     flexShrink: 0,
                   }}
                 />
-                🌙 사전 예약 접수중 (오늘 저녁 18:00 오픈 · 19:00 순차출발)
+                🌙 영업시간 안내 (매일 저녁 18:00 ~ 새벽 04:00)
               </span>
             )}
           </div>
@@ -191,10 +214,10 @@ export default function AbamBottomBookingBar({
           <div style={{ display: 'flex', alignItems: 'center', paddingLeft: '13px', minHeight: '16px' }}>
             <span style={{ color: '#eec14b', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap' }}>
               {isLateNight
-                ? '🚨 지금 예약 시 20~25분 내 도착'
+                ? '🚨 지금 예약 시 20~25분 내 도착 · 🤫 100% 무음 문자접수'
                 : isOpenNow
-                ? '⚡ 선입금 0원 · 30분 도착 보장 (04시까지 예약 가능)'
-                : '영업: 매일 18:00~04:00 (19시 순차출발 · 04시까지 접수)'}
+                ? '⚡ 선입금 0원 · 100% 대면결제 · 30분 도착 보장'
+                : '전원 20대 관리사 · 선입금 0원 · 100% 대면결제'}
             </span>
           </div>
         </div>
@@ -235,6 +258,18 @@ export default function AbamBottomBookingBar({
 
           <a
             href={`tel:${cleanPhone}`}
+            onClick={() => {
+              try {
+                if (typeof window !== 'undefined' && window.fetch) {
+                  window.fetch('/api/audit-log', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    keepalive: true,
+                    body: JSON.stringify({ source: 'abam.kr', method: 'tel_bottom_bar', summary: `하단바 전화클릭 (${regionHint || '홈'})` }),
+                  }).catch(() => {});
+                }
+              } catch {}
+            }}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -258,11 +293,99 @@ export default function AbamBottomBookingBar({
         </div>
       </aside>
 
+      {/* PC 전용 우측 하단 플로팅 예약 독 (>= 768px 노출, 모바일 숨김) */}
+      <aside
+        aria-label="PC 빠른 예약 바"
+        className="abam-pc-floating-dock"
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            paddingRight: '6px',
+            borderRight: '1px solid rgba(238, 193, 75, 0.22)',
+          }}
+        >
+          <span
+            style={{
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              backgroundColor: isOpenNow ? '#10b981' : '#f59e0b',
+              boxShadow: isOpenNow ? '0 0 10px #10b981' : '0 0 8px #f59e0b',
+              flexShrink: 0,
+            }}
+          />
+          <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25 }}>
+            <span style={{ fontSize: '11.5px', fontWeight: 900, color: isOpenNow ? '#34d399' : '#fbbf24', whiteSpace: 'nowrap' }}>
+              {isOpenNow ? '실시간 즉시 배차 대기중' : '영업시간: 매일 18:00~04:00'}
+            </span>
+            <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#cbd5e1', whiteSpace: 'nowrap' }}>
+              선입금 0원 · 100% 대면결제
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '6px',
+            height: '42px',
+            padding: '0 16px',
+            background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
+            color: '#080C16',
+            borderRadius: '10px',
+            border: 'none',
+            fontWeight: 900,
+            fontSize: '13.5px',
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
+            boxShadow: '0 4px 14px rgba(238, 193, 75, 0.35)',
+          }}
+        >
+          <span>💬</span>
+          <span>문자 간편예약</span>
+        </button>
+
+        <a
+          href={`tel:${cleanPhone}`}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '6px',
+            height: '42px',
+            padding: '0 16px',
+            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+            border: '1px solid #34d399',
+            color: '#ffffff',
+            borderRadius: '10px',
+            fontWeight: 900,
+            fontSize: '13.5px',
+            textDecoration: 'none',
+            whiteSpace: 'nowrap',
+            boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)',
+          }}
+        >
+          <span>📞</span>
+          <span>010-6607-2239</span>
+        </a>
+      </aside>
+
       <AbamBookingGuideModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         initialCourse={selectedCourse}
-        regionHint={regionHint}
+        regionHint={selectedRegion || regionHint}
+        initialAddr={selectedAddr}
+        initialPlaceType={selectedPlaceType}
+        initialPayType={selectedPayType}
+        startStep={selectedStartStep}
       />
     </>
   );
