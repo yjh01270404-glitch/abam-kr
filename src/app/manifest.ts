@@ -2,13 +2,13 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: '아밤 - 20대 ACE 총출동 서울·경기 출장마사지',
+    name: '아름다운 밤, 아밤(Abam.kr) — 서울·경기 프라이빗 홈케어 & 호텔 방문 마사지',
     short_name: '아밤 (Abam)',
-    description: '서울·경기 전역 자택·호텔 1:1 방문 맞춤 케어! 전원 20대 전문 관리사 라인업, 사전 예약금 없는 100% 현장 후불제 안심 케어.',
+    description: '서울·경기 전역 자택·호텔 1:1 방문 프리미엄 수기 케어. 선입금·예약금 없는 100% 대면결제 정찰 요금 시스템.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#06090d',
-    theme_color: '#06090d',
+    background_color: '#080c16',
+    theme_color: '#080c16',
     icons: [
       {
         src: '/icon.png',
@@ -23,30 +23,30 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: '전화 바로 예약 (010-6607-2239)',
-        short_name: '전화예약',
-        description: '고객센터 010-6607-2239 전화 바로 연결',
-        url: 'tel:010-6607-2239',
+        name: '예약 및 고객지원 (010-6607-2239)',
+        short_name: '예약상담',
+        description: '고객센터 010-6607-2239 예약 및 이용 안내',
+        url: '/support',
         icons: [{ src: '/icon.png', sizes: '192x192' }],
       },
       {
-        name: '20대 ACE 관리사 라인업',
-        short_name: 'ACE 라인업',
-        description: '오늘 밤 20대 ACE 총출동 프로필 보기',
-        url: '/#therapists',
+        name: '문자 간편예약 (30초 접수)',
+        short_name: '문자예약',
+        description: '통화 없이 문자로 간편하게 예약 신청',
+        url: '/#fast-booking-builder',
         icons: [{ src: '/icon.png', sizes: '192x192' }],
       },
       {
         name: '코스 및 정찰제 요금표',
         short_name: '요금안내',
-        description: '타이·아로마·스페셜 60분/90분/120분 요금표',
+        description: '타이·아로마·스페셜 60분/90분/120분 정찰 요금표',
         url: '/#courses',
         icons: [{ src: '/icon.png', sizes: '192x192' }],
       },
       {
         name: '서울·경기 지역별 안내',
         short_name: '지역안내',
-        description: '서울 25개 구 및 경기(수원·분당·일산·부천·평택·동탄 등) 1:1 방문 맞춤 케어',
+        description: '서울 25개 구 및 경기·인천 전 지역 1:1 방문 케어 안내',
         url: '/keywords',
         icons: [{ src: '/icon.png', sizes: '192x192' }],
       },

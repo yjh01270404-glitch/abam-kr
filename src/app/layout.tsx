@@ -19,11 +19,11 @@ const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 export const metadata: Metadata = {
   metadataBase: new URL('https://abam.kr'),
   title: {
-    default: '⚡[선입금0원·30분도착] 서울·경기 출장마사지 홈타이 아밤 | 100% 현장후불제',
+    default: '👑[남성전용·전원20대·선입금0원] 서울·경기 출장마사지 홈타이 아밤 | 100% 대면결제',
     template: '%s | 아밤 (Abam.kr)',
   },
   description:
-    '⭐평점 4.9 (리뷰 376개) | ☎ 010-6607-2239 서울 25개구·경기 전지역 30분 도착! 예약금·선입금 일절 없는 100% 안심 현장후불제. 타이 8만·아로마 9만 정찰제. 지금 바로 실시간 배차 문의.',
+    '⭐평점 4.9 (리뷰 376개) | ☎ 010-6607-2239 남성 고객 전용 · 전원 20대 에이스 관리사 서울 25개구·경기 전지역 30분 도착! 예약금·선입금 일절 없는 100% 대면결제. 타이 8만·아로마 9만 정찰제.',
   keywords: [
     '출장마사지',
     '출장홈타이',
@@ -53,7 +53,8 @@ export const metadata: Metadata = {
     '마포출장마사지',
     '영등포출장마사지',
     '용산출장마사지',
-    '후불제출장마사지',
+    '20대출장마사지',
+    '대면결제출장마사지',
     '홈타이',
     '아밤출장마사지',
     '아밤홈타이',
@@ -92,9 +93,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: '⚡[선입금0원·30분도착] 서울·경기 출장마사지 홈타이 아밤 | 100% 현장후불제',
+    title: '⚡[전원20대·선입금0원] 서울·경기 출장마사지 홈타이 아밤 | 100% 대면결제',
     description:
-      '⭐평점 4.9 (리뷰 376개) | ☎ 010-6607-2239 서울 25개구·경기 전지역 30분 도착 보장. 예약금 없는 100% 현장결제 안심 케어.',
+      '⭐평점 4.9 (리뷰 376개) | ☎ 010-6607-2239 전원 20대 전문 관리사 서울 25개구·경기 전지역 30분 도착 보장. 예약금 없는 100% 대면결제.',
     type: 'website',
     locale: 'ko_KR',
     url: 'https://abam.kr',
@@ -110,8 +111,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '⚡[선입금0원·30분도착] 서울·경기 출장마사지 홈타이 아밤 | 100% 현장후불제',
-    description: '⭐평점 4.9 (리뷰 376개) | 서울·경기 전 지역 30분 도착. 선입금 없는 100% 현장 결제. 타이 8만~/아로마 9만~ 정찰제.',
+    title: '⚡[전원20대·선입금0원] 서울·경기 출장마사지 홈타이 아밤 | 100% 대면결제',
+    description: '⭐평점 4.9 (리뷰 376개) | 전원 20대 관리사 서울·경기 전 지역 30분 도착. 선입금 없는 100% 대면결제. 타이 8만~/아로마 9만~ 정찰제.',
     images: ['https://abam.kr/og-image.png'],
   },
   verification: {
@@ -141,7 +142,7 @@ const jsonLdData = {
       name: '아밤 (Abam.kr) — 출장마사지 · 출장홈타이 1위',
       alternateName: ['서울출장마사지', '경기출장마사지', '출장마사지', '출장홈타이', '호텔출장마사지', '아밤', 'Abam.kr', '출장안마'],
       serviceType: ['출장마사지', '출장홈타이', '서울출장마사지', '경기출장마사지', '호텔출장마사지', '홈타이', '출장안마'],
-      description: '서울 25개 구 및 경기 전 지역 자택·오피스텔·호텔 30분 내 방문 100% 현장결제 홈케어. 타이 8만원~, 아로마 9만원~, 스페셜 10만원~ 정찰제.',
+      description: '서울 25개 구 및 경기 전 지역 자택·오피스텔·호텔 30분 내 방문 100% 대면결제 홈케어. 타이 8만원~, 아로마 9만원~, 스페셜 12만원~ 정찰제.',
       url: 'https://abam.kr',
       telephone: '010-6607-2239',
       image: 'https://abam.kr/images/thai.jpg',
@@ -180,7 +181,7 @@ const jsonLdData = {
           '@type': 'Review',
           author: { '@type': 'Person', name: '김*현 (서울 강남구)' },
           datePublished: '2026-10-25',
-          reviewBody: '선입금이나 예약금 일체 요구 없이 기사님 대면 후 결제라 정말 안심했습니다. 서울 강남 30분 도착 빠르고 관리사님 실력도 최고였습니다.',
+          reviewBody: '선입금이나 예약금 일체 요구 없이 도착 시 대면결제라 정말 안심했습니다. 서울 강남 30분 도착 빠르고 관리사님 실력도 최고였습니다.',
           reviewRating: { '@type': 'Rating', ratingValue: '5' },
         },
         {
@@ -266,16 +267,6 @@ const jsonLdData = {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'VIP 로얄 시그니처 콤비네이션 60분',
-              description: '타이 지압 + 천연 아로마 콤보 힐링 코스',
-            },
-            price: '100000',
-            priceCurrency: 'KRW',
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
               name: 'VIP 로얄 시그니처 콤비네이션 90분 (베스트셀러)',
               description: '지압 45분 + 아로마 45분 균형 잡힌 황금 밸런스',
             },
@@ -303,7 +294,7 @@ const jsonLdData = {
           name: '출장마사지 예약 시 선입금이나 예약금이 발생하나요?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: '아밤(Abam.kr)은 어떠한 경우에도 선입금, 예약금, 보증금을 절대 요구하지 않습니다. 전문 기사님 및 관리사님이 고객님의 자택 또는 호텔에 도착한 후 대면하여 100% 현장에서 결제(현금, 계좌이체)하는 안전 후불제입니다.',
+            text: '아밤(Abam.kr)은 어떠한 경우에도 선입금, 예약금, 보증금을 절대 요구하지 않습니다. 전문 기사님 및 관리사님이 고객님의 자택 또는 호텔에 도착 시 100% 대면결제(현금, 계좌이체)하는 대면결제입니다.',
           },
         },
         {
@@ -319,7 +310,7 @@ const jsonLdData = {
           name: '이용 가능한 영업 시간은 어떻게 되나요?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: '매일 저녁 18:00부터 사전 예약 접수를 시작하며, 매일 밤 19:00부터 익일 새벽 05:00까지 365일 연중무휴로 야간 집중 출장 배차 서비스를 운영합니다.',
+            text: '매일 저녁 18:00부터 익일 새벽 05:00까지 365일 연중무휴로 야간 집중 출장 배차 서비스를 운영합니다.',
           },
         },
         {
@@ -366,28 +357,29 @@ export default function RootLayout({
         />
 
         {/* Google Ads Tag (gtag.js) & Automatic Conversion Tracking */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-6628335135" />
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17531598852" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'AW-6628335135');
+              gtag('config', 'AW-17531598852');
               if (typeof document !== 'undefined') {
                 document.addEventListener('click', function(e) {
                   var target = e.target && e.target.closest ? e.target.closest('a') : null;
                   if (!target) return;
                   var href = target.getAttribute('href') || '';
+                  var sendTarget = window.__ABAM_AW_SEND_TO || 'AW-17531598852/I8qyCL-Vg7odEITw26dB';
                   if (href.startsWith('tel:')) {
-                    gtag('event', 'conversion', { 'send_to': 'AW-6628335135', 'event_category': 'lead', 'event_label': 'phone_call' });
-                    gtag('event', 'generate_lead', { 'method': 'phone' });
+                    gtag('event', 'conversion', { 'send_to': sendTarget, 'event_category': 'lead', 'event_label': 'phone_call', 'value': 110000, 'currency': 'KRW' });
+                    gtag('event', 'generate_lead', { 'method': 'phone', 'value': 110000, 'currency': 'KRW' });
                   } else if (href.startsWith('sms:')) {
-                    gtag('event', 'conversion', { 'send_to': 'AW-6628335135', 'event_category': 'lead', 'event_label': 'sms_booking' });
-                    gtag('event', 'generate_lead', { 'method': 'sms' });
+                    gtag('event', 'conversion', { 'send_to': sendTarget, 'event_category': 'lead', 'event_label': 'sms_booking', 'value': 110000, 'currency': 'KRW' });
+                    gtag('event', 'generate_lead', { 'method': 'sms', 'value': 110000, 'currency': 'KRW' });
                   } else if (href.includes('wa.me')) {
-                    gtag('event', 'conversion', { 'send_to': 'AW-6628335135', 'event_category': 'lead', 'event_label': 'whatsapp_booking' });
-                    gtag('event', 'generate_lead', { 'method': 'whatsapp' });
+                    gtag('event', 'conversion', { 'send_to': sendTarget, 'event_category': 'lead', 'event_label': 'whatsapp_booking', 'value': 110000, 'currency': 'KRW' });
+                    gtag('event', 'generate_lead', { 'method': 'whatsapp', 'value': 110000, 'currency': 'KRW' });
                   }
                 });
               }

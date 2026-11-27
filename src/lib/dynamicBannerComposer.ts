@@ -43,7 +43,7 @@ const CLUB_LASER_BGS = [
   { bg1: '#180018', bg2: '#3c003c', laser1: '#e040fb', laser2: '#ff9100', glow: '#f50057' }  // Club Strobe Sunset
 ];
 
-const SLANTED_CA일급HPHRASES = [
+const SLANTED_CATCHPHRASES = [
   '🔥 엉덩일 흔들어봐!',
   '⚡ PARTY WITHOUT ME',
   '👑 HIP SONG EXCLUSIVE',
@@ -68,7 +68,7 @@ export function generateAbamBannerSvg(info: BannerInfo): string {
 
   const seed = hashString(`${company}_${pay}_${loc}_${info.id || 1}`);
   const theme = CLUB_LASER_BGS[seed % CLUB_LASER_BGS.length];
-  const catchphrase = SLANTED_CA일급HPHRASES[seed % SLANTED_CA일급HPHRASES.length];
+  const catchphrase = SLANTED_CATCHPHRASES[seed % SLANTED_CATCHPHRASES.length];
   const numberTag = 1300 + (seed % 600);
 
   // 👑 1. VVIP TIER: 600x320 3D 시네마틱 클럽 스테이지 구조

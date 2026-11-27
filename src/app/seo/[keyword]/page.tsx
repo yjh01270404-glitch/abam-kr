@@ -3,6 +3,7 @@ import Image from "next/image";
 import { permanentRedirect } from "next/navigation";
 import AbamBrandLogo from "../../../components/AbamBrandLogo";
 import AbamBottomBookingBar from "../../../components/AbamBottomBookingBar";
+import RegionLiveStatusBanner from "../../../components/RegionLiveStatusBanner";
 import {
   INDEXABLE_KEYWORDS,
   generateSeoPageData,
@@ -21,70 +22,85 @@ export const revalidate = 86400;
 export const dynamicParams = true;
 
 const SITE_URL  = "https://abam.kr";
-const UNIFIED_SMS_BODY = encodeURIComponent("[아밤 예약] 방문주소/호텔·호수 공비[1층비번/호출/호텔로비] 주차가능 타이90 10만 잔돈X");
+const UNIFIED_SMS_BODY = encodeURIComponent("[아밤 예약] 방문주소/호텔·호수 공비[1층비번/호출/호텔로비] 주차가능 A코스 60분 8만 잔돈X");
 const SMS_HREF  = `sms:01066072239?body=${UNIFIED_SMS_BODY}`;
 const PHONE_TEL = "tel:010-6607-2239";
 const PHONE_NUM = "010-6607-2239";
 
 const COMPARISON_ROWS = [
   {
-    category: "기본 요금",
+    category: "정찰 요금",
     thai: "80,000원 ~ 120,000원",
     aroma: "90,000원 ~ 140,000원",
-    vip: "100,000원 ~ 160,000원",
+    vip: "120,000원 ~ 160,000원",
+  },
+  {
+    category: "소요 시간",
+    thai: "60분 / 90분 / 120분",
+    aroma: "60분 / 90분 / 120분",
+    vip: "90분 / 120분 (VIP 풀케어)",
   },
   {
     category: "관리 방식",
     thai: "전통 건식 지압 · 스트레칭",
-    aroma: "천연 에센셜 오일 케어",
-    vip: "타이 지압 + 아로마 오일",
+    aroma: "천연 에센셜 오일 스웨디시",
+    vip: "전반 건식 지압 + 후반 아로마",
   },
   {
-    category: "주요 특징",
-    thai: "뭉친 근육과 어깨·허리 이완",
-    aroma: "림프 순환 및 부드러운 휴식",
-    vip: "지압과 오일 관리를 동시에 진행",
+    category: "추천 대상",
+    thai: "뭉친 어깨·허리 집중 이완",
+    aroma: "림프 순환 및 깊은 숙면 휴식",
+    vip: "지압과 오일 힐링 동시 케어",
   },
 ];
 
 const COURSES = [
   {
     id: "thai",
+    code: "A코스",
     name: "타이",
-    badge: "인기",
+    fullTitle: "A코스 · 로얄 건식 지압 타이",
+    badge: "건식 전통 지압",
     img: "/images/thai.jpg",
     priceSummary: "80,000원 ~ 120,000원",
-    desc: "전통 방식의 건식 지압으로 뭉친 근육을 시원하게 풀어주고 스트레칭으로 전신 균형을 잡아줍니다.",
+    desc: "오일 없는 건식 깊은 압의 전신 지압과 스트레칭으로 뭉친 속근육을 시원하게 풀어주고 전신 균형을 잡아줍니다.",
+    defaultCourse: "타이 60분 (8만)",
     prices: [
-      { time: "60분", price: "80,000원" },
-      { time: "90분", price: "100,000원", isBest: true },
-      { time: "120분", price: "120,000원" },
+      { time: "60분", price: "80,000원", modalVal: "타이 60분 (8만)" },
+      { time: "90분", price: "100,000원", modalVal: "타이 90분 (10만)", isBest: true },
+      { time: "120분", price: "120,000원", modalVal: "타이 120분 (12만)" },
     ],
   },
   {
     id: "aroma",
+    code: "B코스",
     name: "아로마",
-    badge: "추천",
+    fullTitle: "B코스 · 힐링아로마 스웨디시",
+    badge: "★ BEST 대표 추천",
     img: "/images/aroma.jpg",
     priceSummary: "90,000원 ~ 140,000원",
-    desc: "식물성 아로마 오일을 사용하여 부드럽게 전신을 관리하고 림프 순환과 편안한 휴식을 돕습니다.",
+    desc: "최고급 식물성 천연 에센셜 오일을 사용하여 부드럽게 전신을 관리하고 림프 순환과 깊은 숙면 휴식을 돕습니다.",
+    defaultCourse: "아로마 90분 (11만)",
+    isFeatured: true,
     prices: [
-      { time: "60분", price: "90,000원" },
-      { time: "90분", price: "110,000원", isBest: true },
-      { time: "120분", price: "140,000원" },
+      { time: "60분", price: "90,000원", modalVal: "아로마 60분 (9만)" },
+      { time: "90분", price: "110,000원", modalVal: "아로마 90분 (11만)", isBest: true },
+      { time: "120분", price: "140,000원", modalVal: "아로마 120분 (14만)" },
     ],
   },
   {
     id: "special",
+    code: "C코스",
     name: "스페셜",
-    badge: "복합",
+    fullTitle: "C코스 · 스페셜 (건식타이+힐링아로마)",
+    badge: "👑 VIP 올인원",
     img: "/images/flower_spa.jpg",
-    priceSummary: "100,000원 ~ 160,000원",
-    desc: "타이의 시원한 건식 지압과 아로마의 부드러운 오일 관리를 함께 받을 수 있는 복합 코스입니다.",
+    priceSummary: "120,000원 ~ 160,000원",
+    desc: "전반부 건식 지압으로 뭉친 근육을 풀고 후반부 따뜻한 아로마 스웨디시로 림프를 순환시키는 VIP 복합 코스입니다.",
+    defaultCourse: "스페셜 90분 (12만)",
     prices: [
-      { time: "60분", price: "100,000원" },
-      { time: "90분", price: "120,000원", isBest: true },
-      { time: "120분", price: "160,000원" },
+      { time: "90분", price: "120,000원", modalVal: "스페셜 90분 (12만)", isBest: true },
+      { time: "120분", price: "160,000원", modalVal: "스페셜 120분 (16만)" },
     ],
   },
 ];
@@ -97,8 +113,16 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { keyword } = await params;
+  let decoded = keyword;
+  try {
+    decoded = decodeURIComponent(keyword).replace(/-/g, " ");
+  } catch {
+    return {};
+  }
+  if (!isServedKeyword(decoded)) {
+    return { robots: { index: false, follow: true }, alternates: { canonical: SITE_URL } };
+  }
   const data = generateSeoPageData(keyword);
-  const decoded = decodeURIComponent(keyword).replace(/-/g, " ");
   const selfUrl = `${SITE_URL}/seo/${encodeURIComponent(decoded.replace(/\s+/g, "-"))}`;
   const canonicalUrl = isIndexableKeyword(decoded)
     ? selfUrl
@@ -137,7 +161,7 @@ export async function generateMetadata({ params }: Props) {
     twitter: {
       card: "summary_large_image" as const,
       title: `${decoded} — 아밤(Abam.kr) 1:1 방문 홈케어`,
-      description: `${decoded} 예약 18:00부터 · 출발 19:00부터 · 마지막 예약 05:00 마감.`,
+      description: `${decoded} 매일 18:00 ~ 익일 05:00 운영.`,
       images: [`${SITE_URL}/og-image.png`],
     },
     other: {
@@ -151,9 +175,14 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function SeoLandingPage({ params }: Props) {
   const { keyword } = await params;
-  const decoded = decodeURIComponent(keyword).replace(/-/g, " ");
+  let decoded = keyword;
+  try {
+    decoded = decodeURIComponent(keyword).replace(/-/g, " ");
+  } catch {
+    permanentRedirect('/');
+  }
   if (!isServedKeyword(decoded)) {
-    permanentRedirect('/seo/출장마사지');
+    permanentRedirect('/');
   }
   const data = generateSeoPageData(keyword);
   const district = data.district;
@@ -192,7 +221,7 @@ export default async function SeoLandingPage({ params }: Props) {
       "@id": `${SITE_URL}/#business`,
       name: `아밤 (Abam.kr) — ${decoded}`,
       alternateName: [`${decoded} 출장안마`, `${decoded} 출장마사지`, "Abam.kr"],
-      description: `${decoded} 지역 1:1 방문 홈케어. 자택·호텔 방문, 예약 18:00부터 · 출발 19:00부터 · 마지막 예약 05:00 마감.`,
+      description: `${decoded} 지역 1:1 방문 홈케어. 자택·호텔 방문, 매일 18:00 ~ 익일 05:00 운영.`,
       url: SITE_URL,
       image: `${SITE_URL}/og-image.png`,
       telephone: PHONE_NUM,
@@ -215,7 +244,7 @@ export default async function SeoLandingPage({ params }: Props) {
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        opens: "19:00",
+        opens: "18:00",
         closes: "05:00",
       },
     },
@@ -232,270 +261,325 @@ export default async function SeoLandingPage({ params }: Props) {
   ];
 
   return (
-    <div style={{ minHeight: "100vh", background: "#060913", color: "#0f172a", fontFamily: '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif', WebkitFontSmoothing: "antialiased" }}>
+    <div style={{ minHeight: "100vh", background: "#080c16", color: "#f8fafc", fontFamily: '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif', WebkitFontSmoothing: "antialiased" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* 1. 상단 클린 헤더 */}
-      <header style={{ background: "#0a0f1d", borderBottom: "1px solid #1e293b", position: "sticky", top: 0, zIndex: 50 }}>
-        <div style={{ maxWidth: "640px", margin: "0 auto", padding: "11px 16px" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "6px" }}>
-            <AbamBrandLogo size="compact" />
-            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <Link href="/keywords" style={{ fontSize: "12px", color: "#cbd5e1", fontWeight: 700, textDecoration: "none", padding: "4px 8px", borderRadius: "6px", backgroundColor: "#1e293b", border: "1px solid #334155" }}>
-                전체지역
-              </Link>
-              <Link href="/" style={{ fontSize: "12px", color: "#0f172a", fontWeight: 800, textDecoration: "none", padding: "4px 8px", borderRadius: "6px", backgroundColor: "#ffffff" }}>
-                메인홈
-              </Link>
-            </div>
+      <header style={{ background: "rgba(8,12,22,0.96)", backdropFilter: "blur(14px)", borderBottom: "1px solid #1e293b", position: "sticky", top: 0, zIndex: 50 }}>
+        <div className="abam-sub-header-inner" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <AbamBrandLogo size="header" />
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <Link href="/guide" style={{ fontSize: "12.5px", color: "#cbd5e1", fontWeight: 700, textDecoration: "none", padding: "6px 10px", borderRadius: "8px", backgroundColor: "#141c2e", border: "1px solid #28354d" }}>
+              이용가이드
+            </Link>
+            <Link href="/keywords" style={{ fontSize: "12.5px", color: "#cbd5e1", fontWeight: 700, textDecoration: "none", padding: "6px 10px", borderRadius: "8px", backgroundColor: "#141c2e", border: "1px solid #28354d" }}>
+              전체지역
+            </Link>
+            <Link href="/" style={{ fontSize: "12.5px", color: "#080c16", fontWeight: 900, textDecoration: "none", padding: "6px 12px", borderRadius: "8px", background: "linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)" }}>
+              메인홈
+            </Link>
           </div>
-
-          <nav aria-label="breadcrumb">
-            <ol style={{ display: "flex", gap: "6px", listStyle: "none", margin: 0, padding: 0, fontSize: "11.5px", color: "#94a3b8" }}>
-              <li><Link href="/" style={{ color: "#94a3b8", textDecoration: "none" }}>홈</Link></li>
-              <li>›</li>
-              <li><Link href="/keywords" style={{ color: "#94a3b8", textDecoration: "none" }}>서비스 지역</Link></li>
-              <li>›</li>
-              <li style={{ color: "#ffffff", fontWeight: 800 }}>{decoded}</li>
-            </ol>
-          </nav>
         </div>
       </header>
 
-      {/* 실시간 즉시 배차 상단 배너 */}
-      <aside style={{ background: "linear-gradient(90deg, #032014 0%, #064e3b 50%, #032014 100%)", borderBottom: "2px solid #34d399", padding: "10px 16px", textAlign: "center", boxShadow: "0 4px 20px rgba(16,185,129,0.3)", position: "relative", zIndex: 40 }}>
-        <div style={{ maxWidth: "640px", margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px", fontSize: "12.5px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", textAlign: "left" }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", padding: "2px 7px", borderRadius: "999px", background: "#10b981", color: "#022c22", fontWeight: 900, fontSize: "10.5px" }}>
-              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#ffffff" }}></span>
-              실시간 배차중
-            </span>
-            <span style={{ color: "#ffffff", fontWeight: 800, fontSize: "13px" }}>
-              🟢 <strong style={{ color: "#6ee7b7" }}>{decoded} 지금 즉시 이용 가능</strong> (25~35분)
-            </span>
-          </div>
-          <span style={{ color: "#a7f3d0", fontSize: "11px", fontWeight: 700, background: "rgba(6, 78, 59, 0.6)", padding: "2px 7px", borderRadius: "6px", border: "1px solid rgba(52, 211, 153, 0.4)" }}>
-            🛡️ 100% 현장후불제
-          </span>
-        </div>
-      </aside>
+      {/* 실시간 KST 배차 상단 배너 */}
+      <RegionLiveStatusBanner hubName={decoded} />
 
-      {/* 2. 본문 컨테이너 */}
-      <main style={{ maxWidth: "640px", margin: "12px auto", background: "#ffffff", borderRadius: "12px", border: "1px solid #e2e8f0", padding: "0 16px 110px" }}>
-        
-        {/* 상단 공식 광고 안심 인증 박스 */}
-        <div style={{ margin: "14px 0 10px", padding: "12px 14px", background: "linear-gradient(135deg, #022c22 0%, #064e3b 100%)", border: "1.5px solid #10b981", borderRadius: "10px", color: "#ffffff", display: "flex", flexDirection: "column", gap: "4px", textAlign: "left" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "6px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <span style={{ fontSize: "15px" }}>🛡️</span>
-              <span style={{ fontSize: "13px", fontWeight: 900, color: "#ffffff" }}>공식 광고 실시간 인증: {decoded} 즉시 배차 가능</span>
-            </div>
-            <span style={{ background: "#10b981", color: "#022c22", fontSize: "10px", fontWeight: 900, padding: "2px 6px", borderRadius: "4px" }}>선입금 0원 보증</span>
-          </div>
-          <p style={{ fontSize: "11.5px", color: "#a7f3d0", margin: 0, lineHeight: 1.45 }}>
-            {decoded} 일대는 관리사 도착 후 직접 대면 확인 후 결제하는 <strong>100% 현장 대면후불제</strong>로만 운영됩니다. 예약금·출발비 요구는 일체 없습니다.
-          </p>
-        </div>
-        
-        {/* 상단 요약 카드 */}
-        <section style={{ padding: "16px 0 12px", borderBottom: "1px solid #f1f3f4" }}>
-          {data.isCompetitor && (
-            <div style={{
-              background: "#f8fafc",
-              border: "1px solid #cbd5e1",
-              borderRadius: "10px",
-              padding: "12px 14px",
-              marginBottom: "12px",
-              fontSize: "12.5px",
-              lineHeight: "1.6",
-              color: "#334155",
-            }}>
-              <div style={{ fontWeight: 800, fontSize: "13px", color: "#0f172a", marginBottom: "3px" }}>
-                안내: {decoded} 검색 고객님을 위한 서비스 안내
-              </div>
-              본 페이지는 <strong>{decoded}</strong> 검색 방문자분들께 코스 및 이용 정보를 안내해 드립니다. 저희는 독자 브랜드 <strong>아밤(Abam.kr)</strong>으로 운영되며 <strong>100% 현장 대면결제</strong> 원칙을 준수합니다.
-            </div>
-          )}
+      {/* 2. 본문 컨테이너 (PC 1180px 다단 레이아웃 / 모바일 1단) */}
+      <main className="abam-sub-container">
+        <nav aria-label="breadcrumb" style={{ marginBottom: "16px" }}>
+          <ol style={{ display: "flex", gap: "6px", listStyle: "none", margin: 0, padding: 0, fontSize: "12.5px", color: "#94a3b8", flexWrap: "wrap" }}>
+            <li><Link href="/" style={{ color: "#94a3b8", textDecoration: "none" }}>홈</Link></li>
+            <li>›</li>
+            <li><Link href="/keywords" style={{ color: "#94a3b8", textDecoration: "none" }}>서비스 지역</Link></li>
+            <li>›</li>
+            <li style={{ color: "#eec14b", fontWeight: 800 }}>{decoded}</li>
+          </ol>
+        </nav>
 
-          <div style={{ borderRadius: "12px", overflow: "hidden", border: "1px solid #e2e8f0", background: "#ffffff" }}>
-            <div style={{ position: "relative", width: "100%", height: "180px", background: "#0f172a" }}>
+        {data.isCompetitor && (
+          <div style={{
+            background: "rgba(15, 22, 38, 0.95)",
+            border: "1px solid rgba(238, 193, 75, 0.35)",
+            borderRadius: "14px",
+            padding: "14px 18px",
+            marginBottom: "18px",
+            fontSize: "13px",
+            lineHeight: 1.65,
+            color: "#cbd5e1",
+          }}>
+            <div style={{ fontWeight: 800, fontSize: "13.5px", color: "#fde047", marginBottom: "4px" }}>
+              안내: {decoded} 검색 고객님을 위한 서비스 안내
+            </div>
+            본 페이지는 <strong>{decoded}</strong> 검색 방문자분들께 정찰 코스 및 안전 이용 기준을 안내해 드립니다. 저희는 독자 브랜드 <strong style={{ color: "#ffffff" }}>아밤(Abam.kr)</strong>으로 운영되며 선입금 없는 <strong style={{ color: "#34d399" }}>100% 대면결제</strong> 원칙을 준수합니다.
+          </div>
+        )}
+
+        {/* 상단 히어로 (PC 2컬럼 / 모바일 1컬럼) */}
+        <section className="abam-sub-hero-2col" style={{ marginBottom: "32px" }}>
+          {/* 좌측: 16:9 비주얼 & 메인 타이틀 카드 */}
+          <div style={{ borderRadius: "18px", overflow: "hidden", border: "1px solid #1e293b", background: "#0f1626", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
+            <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "220px", background: "#0b1120" }}>
               <Image
-                src="/images/thai.jpg"
-                alt={`${decoded} 아밤 방문 홈케어`}
+                src="/images/abam_hero_seductive.jpg"
+                alt={`${decoded} 아밤 1:1 방문 홈케어`}
                 fill
-                sizes="(max-width: 640px) 100vw, 640px"
-                style={{ objectFit: "cover" }}
+                sizes="(max-width: 1023px) 100vw, 640px"
+                style={{ objectFit: "cover", objectPosition: "center 20%" }}
                 priority
               />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.25) 65%, transparent 100%)" }} />
-              <div style={{ position: "absolute", bottom: "12px", left: "14px", right: "14px", color: "#ffffff" }}>
-                <div style={{ fontSize: "11.5px", fontWeight: 700, color: "#fbbf24", marginBottom: "2px" }}>
-                  {data.region} 자택 · 호텔 방문 · 100% 현장결제
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,12,22,0.95) 0%, rgba(8,12,22,0.35) 60%, transparent 100%)" }} />
+              <div style={{ position: "absolute", top: "14px", left: "16px", display: "inline-flex", alignItems: "center", gap: "6px", background: "rgba(8,12,22,0.86)", border: "1px solid rgba(238,193,75,0.45)", borderRadius: "999px", padding: "5px 12px", fontSize: "11.5px", fontWeight: 800, color: "#eec14b" }}>
+                <span>🛡️</span>
+                <span>선입금 0원 · 100% 대면결제</span>
+              </div>
+              <div style={{ position: "absolute", bottom: "16px", left: "18px", right: "18px", color: "#ffffff" }}>
+                <div style={{ fontSize: "12.5px", fontWeight: 800, color: "#fde047", marginBottom: "4px" }}>
+                  {data.region} 자택 · 오피스텔 · 호텔 25~35분 신속 방문
                 </div>
-                <h1 style={{ fontSize: "18.5px", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.25, margin: 0, color: "#ffffff" }}>
+                <h1 style={{ fontSize: "clamp(20px, 2.3vw, 28px)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.3, margin: 0, color: "#ffffff", wordBreak: "keep-all" }}>
                   {data.h1}
                 </h1>
               </div>
             </div>
 
-            <div style={{ padding: "14px", background: "#ffffff" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "10px" }}>
+            <div style={{ padding: "16px 18px", background: "#0f1626", borderTop: "1px solid #1e293b", display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center", justifyContent: "space-between", fontSize: "12.5px", color: "#cbd5e1" }}>
+              <span>⚡ 평균 25~35분 신속 도착</span>
+              <span>•</span>
+              <span>🏨 호텔·모텔 1층 로비 픽업</span>
+              <span>•</span>
+              <span>🔒 케어 완료 즉시 정보 파기</span>
+            </div>
+          </div>
+
+          {/* 우측: 안심 인증 & 직통 예약 컨시어지 패널 */}
+          <div style={{ borderRadius: "18px", border: "1.5px solid rgba(238, 193, 75, 0.4)", background: "linear-gradient(180deg, #10192e 0%, #0b1120 100%)", padding: "22px 20px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "16px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
+            <div>
+              <div style={{ padding: "12px 14px", background: "linear-gradient(135deg, rgba(6,78,59,0.5) 0%, rgba(15,23,42,0.85) 100%)", border: "1px solid #10b981", borderRadius: "12px", marginBottom: "16px" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", flexWrap: "wrap", marginBottom: "4px" }}>
+                  <span style={{ fontSize: "13px", fontWeight: 900, color: "#ffffff" }}>🛡️ 공식 인증 배차: {decoded}</span>
+                  <span style={{ background: "#10b981", color: "#022c22", fontSize: "10.5px", fontWeight: 900, padding: "2px 7px", borderRadius: "999px" }}>예약금 0원 보증</span>
+                </div>
+                <p style={{ fontSize: "12px", color: "#a7f3d0", margin: 0, lineHeight: 1.5, wordBreak: "keep-all" }}>
+                  관리사 도착 후 직접 현장 확인 뒤 현금·계좌이체·카드로 결제합니다. 사전 입금 요구는 일체 없습니다.
+                </p>
+              </div>
+
+              <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "14px" }}>
                 <div>
-                  <div style={{ fontSize: "12px", fontWeight: 700, color: "#64748b" }}>예약 및 상담 직통 (영업시간 내 100% 방문 가능)</div>
-                  <div style={{ fontSize: "21px", fontWeight: 900, color: "#0f172a", letterSpacing: "-0.02em" }}>{PHONE_NUM}</div>
+                  <div style={{ fontSize: "12px", fontWeight: 700, color: "#94a3b8", marginBottom: "2px" }}>예약 및 상담 직통 (연중무휴)</div>
+                  <div style={{ fontSize: "26px", fontWeight: 900, color: "#eec14b", letterSpacing: "-0.02em", lineHeight: 1.15 }}>{PHONE_NUM}</div>
                 </div>
-                <div style={{ fontSize: "12px", color: "#475569", textAlign: "right", lineHeight: 1.45 }}>
-                  <strong>18:00 예약 접수</strong> · 19:00 출발<br />
-                  새벽 05:00 마감 (100% 방문)
+                <div style={{ fontSize: "12px", color: "#cbd5e1", textAlign: "right", lineHeight: 1.5 }}>
+                  <strong style={{ color: "#fde047" }}>매일 18:00 오픈</strong> ~ 05:00 마감<br />
+                  익일 새벽 05:00 마감
                 </div>
               </div>
 
-              <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "6px", padding: "8px 10px", marginBottom: "10px", fontSize: "11.5px", color: "#334155", lineHeight: 1.45 }}>
-                <strong>안심 안내 (웹사이트 기록 없음):</strong> 예약 양식에 입력하시는 주소·출입번호 등 모든 정보는 웹사이트에 절대 저장·기록되지 않으며 휴대폰 문자창에만 자동 입력됩니다.
+              <div style={{ background: "#0c1322", border: "1px solid #24324d", borderRadius: "10px", padding: "10px 12px", fontSize: "12px", color: "#cbd5e1", lineHeight: 1.55, wordBreak: "keep-all" }}>
+                <strong style={{ color: "#eec14b" }}>안심 안내 (웹사이트 서버 미저장):</strong> 간편 양식에 입력하시는 주소·출입번호는 서버에 절대 기록되지 않으며 휴대폰 문자창에만 자동 완성됩니다.
               </div>
+            </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
-                <a
-                  href={SMS_HREF}
-                  data-abam-open-modal="true"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    background: "#0f172a",
-                    color: "#fbbf24",
-                    padding: "11px 0",
-                    borderRadius: "8px",
-                    fontWeight: 800,
-                    fontSize: "13.5px",
-                    textDecoration: "none",
-                    cursor: "pointer",
-                  }}
-                >
-                  문자 예약 · 문의
-                </a>
-                <a
-                  href={PHONE_TEL}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    background: "#dc2626",
-                    color: "#ffffff",
-                    padding: "11px 0",
-                    borderRadius: "8px",
-                    fontWeight: 800,
-                    fontSize: "13.5px",
-                    textDecoration: "none",
-                    cursor: "pointer",
-                  }}
-                >
-                  전화 상담 · 예약
-                </a>
-              </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+              <a
+                href={SMS_HREF}
+                data-abam-open-modal="true"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "6px",
+                  height: "50px",
+                  background: "linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)",
+                  color: "#080c16",
+                  borderRadius: "11px",
+                  fontWeight: 900,
+                  fontSize: "14.5px",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                  boxShadow: "0 4px 16px rgba(238, 193, 75, 0.35)",
+                }}
+              >
+                <span>💬</span>
+                <span>문자 간편예약</span>
+              </a>
+              <a
+                href={PHONE_TEL}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "6px",
+                  height: "50px",
+                  background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+                  border: "1px solid #34d399",
+                  color: "#ffffff",
+                  borderRadius: "11px",
+                  fontWeight: 900,
+                  fontSize: "14.5px",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                  boxShadow: "0 4px 16px rgba(16, 185, 129, 0.3)",
+                }}
+              >
+                <span>📞</span>
+                <span>전화 즉시예약</span>
+              </a>
             </div>
           </div>
         </section>
 
-        {/* 메뉴 · 정찰 가격표 */}
-        <section id="menu-section" style={{ padding: "18px 0", borderBottom: "1px solid #f1f3f4" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
-            <h2 style={{ fontSize: "16px", fontWeight: 800, color: "#0f172a", margin: 0 }}>
-              {decoded} 코스 및 정찰 요금
+        {/* 메뉴 · 정찰 가격표 (PC 3열 균등 높이 카드 / 모바일 1열) */}
+        <section id="menu-section" style={{ marginBottom: "36px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
+            <h2 style={{ fontSize: "21px", fontWeight: 900, color: "#ffffff", margin: 0, borderLeft: "4px solid #eec14b", paddingLeft: "12px" }}>
+              {decoded} 시그니처 코스 및 정찰 요금표
             </h2>
-            <span style={{ fontSize: "12px", color: "#1d4ed8", fontWeight: 700 }}>
-              100% 현장 대면결제
+            <span style={{ fontSize: "12.5px", color: "#34d399", fontWeight: 800, background: "rgba(16,185,129,0.12)", border: "1px solid rgba(52,211,153,0.35)", padding: "4px 10px", borderRadius: "999px" }}>
+              출장비·할증 0원 · 100% 대면결제
             </span>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            {COURSES.map((course, idx) => (
+          <div className="abam-sub-courses-3col">
+            {COURSES.map((course) => (
               <div
                 key={course.id}
                 style={{
-                  padding: "14px 0",
-                  borderBottom: idx === COURSES.length - 1 ? "none" : "1px solid #f1f3f4",
+                  background: course.isFeatured ? "linear-gradient(180deg, #131e36 0%, #0d1426 100%)" : "#0f1626",
+                  border: course.isFeatured ? "1.5px solid #eec14b" : "1px solid #1e293b",
+                  borderRadius: "18px",
+                  padding: "18px",
                   display: "flex",
+                  flexDirection: "column",
                   justifyContent: "space-between",
-                  gap: "12px",
+                  boxShadow: course.isFeatured ? "0 12px 32px rgba(238,193,75,0.16)" : "0 8px 24px rgba(0,0,0,0.35)",
                 }}
               >
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "3px" }}>
-                    <span style={{ fontSize: "15px", fontWeight: 800, color: "#0f172a" }}>
-                      {course.name} 코스
-                    </span>
-                    <span style={{ fontSize: "11px", fontWeight: 700, color: "#008744", background: "#f0fdf4", padding: "1px 6px", borderRadius: "4px" }}>
+                <div>
+                  <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "180px", borderRadius: "12px", overflow: "hidden", marginBottom: "14px", border: "1px solid rgba(255,255,255,0.08)" }}>
+                    <Image
+                      src={course.img}
+                      alt={course.fullTitle}
+                      fill
+                      sizes="(max-width: 1023px) 100vw, 380px"
+                      style={{ objectFit: "cover" }}
+                    />
+                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,12,22,0.9) 0%, transparent 65%)" }} />
+                    <span style={{ position: "absolute", bottom: "10px", left: "12px", fontSize: "11px", fontWeight: 800, color: course.isFeatured ? "#080c16" : "#fde047", background: course.isFeatured ? "#eec14b" : "rgba(8,12,22,0.88)", padding: "3px 10px", borderRadius: "999px", border: "1px solid rgba(238,193,75,0.45)" }}>
                       {course.badge}
                     </span>
                   </div>
 
-                  <p style={{ fontSize: "12.5px", lineHeight: 1.5, color: "#475569", margin: "0 0 8px 0", paddingLeft: "8px", borderLeft: "2px solid #e2e8f0", wordBreak: "keep-all" }}>
+                  <h3 style={{ fontSize: "18.5px", fontWeight: 900, color: "#ffffff", margin: "0 0 6px 0" }}>
+                    {course.fullTitle}
+                  </h3>
+                  <p style={{ fontSize: "13px", lineHeight: 1.6, color: "#94a3b8", margin: "0 0 14px 0", wordBreak: "keep-all" }}>
                     {course.desc}
                   </p>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "16px" }}>
                     {course.prices.map((p) => (
                       <button
                         key={p.time}
                         type="button"
-                        data-abam-course={`${course.name} ${p.time} (${p.price})`}
+                        data-abam-course={p.modalVal}
                         style={{
-                          padding: "7px 4px",
-                          borderRadius: "6px",
-                          border: p.isBest ? "1.5px solid #1d4ed8" : "1px solid #cbd5e1",
-                          background: p.isBest ? "#eff6ff" : "#f8fafc",
-                          color: p.isBest ? "#1d4ed8" : "#1e293b",
-                          fontSize: "12px",
+                          padding: "10px 12px",
+                          borderRadius: "10px",
+                          border: p.isBest ? "1.5px solid rgba(238,193,75,0.65)" : "1px solid #24324d",
+                          background: p.isBest ? "rgba(238,193,75,0.12)" : "#141d31",
+                          color: "#ffffff",
+                          fontSize: "13.5px",
                           fontWeight: 800,
                           cursor: "pointer",
-                          textAlign: "center",
-                          whiteSpace: "nowrap",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
                         }}
                       >
-                        {p.time} {p.price}
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                          <span>{p.time} 코스</span>
+                          {p.isBest && (
+                            <span style={{ fontSize: "10px", fontWeight: 900, background: "#eec14b", color: "#080c16", padding: "1px 6px", borderRadius: "4px" }}>
+                              인기추천
+                            </span>
+                          )}
+                        </span>
+                        <span style={{ color: p.isBest ? "#fde047" : "#f8fafc", fontSize: "15.5px", fontWeight: 900 }}>
+                          {p.price}
+                        </span>
                       </button>
                     ))}
+                    {course.id === "special" && (
+                      <div style={{ fontSize: "11.5px", color: "#a5b4fc", background: "rgba(49,46,129,0.28)", border: "1px solid rgba(129,140,248,0.3)", borderRadius: "8px", padding: "7px 10px", textAlign: "center", lineHeight: 1.45 }}>
+                        ※ 완성도 높은 건식+아로마 스페셜 케어를 위해 90분·120분 코스로만 운영됩니다.
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                <div style={{ width: "64px", height: "64px", position: "relative", borderRadius: "6px", overflow: "hidden", flexShrink: 0, background: "#f8f9fa" }}>
-                  <Image
-                    src={course.img}
-                    alt={course.name}
-                    fill
-                    sizes="64px"
-                    style={{ objectFit: "cover" }}
-                  />
-                </div>
+                <button
+                  type="button"
+                  data-abam-course={course.defaultCourse}
+                  style={{
+                    width: "100%",
+                    height: "46px",
+                    borderRadius: "10px",
+                    border: course.isFeatured ? "none" : "1px solid rgba(238,193,75,0.5)",
+                    background: course.isFeatured ? "linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)" : "#162033",
+                    color: course.isFeatured ? "#080c16" : "#fde047",
+                    fontWeight: 900,
+                    fontSize: "14px",
+                    cursor: "pointer",
+                  }}
+                >
+                  💬 {course.code} 간편예약 선택
+                </button>
               </div>
             ))}
+          </div>
+
+          {/* 전원 20대 1:1 전담 & 연락처 저장 바 */}
+          <div style={{ marginTop: "16px", padding: "16px 18px", borderRadius: "14px", background: "linear-gradient(135deg, #0f172a 0%, #0b1120 100%)", border: "1px solid rgba(238,193,75,0.35)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
+            <div style={{ fontSize: "13px", color: "#cbd5e1", lineHeight: 1.55 }}>
+              <strong style={{ color: "#fde047" }}>👑 전원 20대 전문 관리사 · 1:1 전담 방문</strong> · 선입금 0원 · 100% 대면결제 (매일 18:00~05:00)
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+              <a
+                href="/vcard"
+                download="Abam-HomeCare-01066072239.vcf"
+                style={{ padding: "9px 13px", borderRadius: "9px", border: "1px solid rgba(96,165,250,0.45)", background: "rgba(30,58,138,0.35)", color: "#93c5fd", fontSize: "12px", fontWeight: 800, textDecoration: "none" }}
+              >
+                📱 연락처 저장 (.vcf)
+              </a>
+            </div>
           </div>
         </section>
 
         {/* 코스 요약 비교표 */}
-        <section style={{ padding: "18px 0", borderBottom: "1px solid #f1f3f4" }}>
-          <h2 style={{ fontSize: "15px", fontWeight: 800, color: "#0f172a", margin: "0 0 10px 0" }}>
-            코스별 특징 비교
+        <section style={{ marginBottom: "36px", background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", padding: "22px 20px" }}>
+          <h2 style={{ fontSize: "18px", fontWeight: 900, color: "#ffffff", margin: "0 0 14px 0", borderLeft: "4px solid #eec14b", paddingLeft: "12px" }}>
+            코스별 한눈에 비교하기
           </h2>
 
-          <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch", border: "1px solid #e2e8f0", borderRadius: "6px" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "center", fontSize: "12px", background: "#ffffff" }}>
+          <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch", border: "1px solid #24324d", borderRadius: "12px" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "center", fontSize: "13px", background: "#0b1120" }}>
               <thead>
-                <tr style={{ background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
-                  <th style={{ padding: "8px 6px", fontWeight: 700, color: "#475569", width: "20%" }}>구분</th>
-                  <th style={{ padding: "8px 6px", fontWeight: 700, color: "#1d4ed8", width: "26%" }}>타이</th>
-                  <th style={{ padding: "8px 6px", fontWeight: 700, color: "#047857", width: "27%" }}>아로마</th>
-                  <th style={{ padding: "8px 6px", fontWeight: 700, color: "#b45309", width: "27%" }}>스페셜</th>
+                <tr style={{ background: "#141d31", borderBottom: "1px solid #24324d" }}>
+                  <th style={{ padding: "11px 8px", fontWeight: 800, color: "#94a3b8", width: "19%" }}>구분</th>
+                  <th style={{ padding: "11px 8px", fontWeight: 800, color: "#fde047", width: "27%" }}>A코스 (타이)</th>
+                  <th style={{ padding: "11px 8px", fontWeight: 800, color: "#34d399", width: "27%" }}>B코스 (아로마)</th>
+                  <th style={{ padding: "11px 8px", fontWeight: 800, color: "#a5b4fc", width: "27%" }}>C코스 (스페셜)</th>
                 </tr>
               </thead>
               <tbody>
                 {COMPARISON_ROWS.map((row, rIdx) => (
-                  <tr key={rIdx} style={{ borderBottom: rIdx === COMPARISON_ROWS.length - 1 ? "none" : "1px solid #f1f5f9" }}>
-                    <td style={{ padding: "8px 6px", fontWeight: 700, color: "#334155", background: "#f8fafc" }}>{row.category}</td>
-                    <td style={{ padding: "8px 6px", color: "#0f172a" }}>{row.thai}</td>
-                    <td style={{ padding: "8px 6px", color: "#0f172a" }}>{row.aroma}</td>
-                    <td style={{ padding: "8px 6px", color: "#92400e", fontWeight: 700, background: "#fffbeb" }}>{row.vip}</td>
+                  <tr key={rIdx} style={{ borderBottom: rIdx === COMPARISON_ROWS.length - 1 ? "none" : "1px solid #1e293b" }}>
+                    <td style={{ padding: "11px 8px", fontWeight: 800, color: "#cbd5e1", background: "#101829" }}>{row.category}</td>
+                    <td style={{ padding: "11px 8px", color: "#e2e8f0" }}>{row.thai}</td>
+                    <td style={{ padding: "11px 8px", color: "#e2e8f0" }}>{row.aroma}</td>
+                    <td style={{ padding: "11px 8px", color: "#fde047", fontWeight: 800, background: "rgba(238,193,75,0.06)" }}>{row.vip}</td>
                   </tr>
                 ))}
               </tbody>
@@ -503,73 +587,109 @@ export default async function SeoLandingPage({ params }: Props) {
           </div>
         </section>
 
-        {/* 지역 배차 및 FAQ 안내 */}
-        <section id="local-guide" style={{ padding: "18px 0", borderBottom: "1px solid #f1f3f4" }}>
-          <h2 style={{ fontSize: "15.5px", fontWeight: 800, color: "#0f172a", margin: "0 0 10px 0", lineHeight: 1.4 }}>
-            {unique.summaryTitle}
-          </h2>
-          <div style={{ fontSize: "13px", color: "#334155", lineHeight: 1.7 }}>
-            {unique.introParagraphs.map((para, i) => (
-              <p key={i} style={{ margin: "0 0 10px 0", wordBreak: "keep-all" }}>
-                {para}
-              </p>
-            ))}
+        {/* 지역 배차 분석 & 자주 묻는 질문 (PC 2열 대칭 레이아웃 / 모바일 1열) */}
+        <section id="local-guide" className="abam-sub-grid-2col" style={{ marginBottom: "36px", alignItems: "start" }}>
+          {/* 좌측: 지역 특화 배차 및 입실 가이드 */}
+          <div style={{ background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", padding: "22px 20px" }}>
+            <h2 style={{ fontSize: "18px", fontWeight: 900, color: "#ffffff", margin: "0 0 12px 0", lineHeight: 1.4, borderLeft: "4px solid #eec14b", paddingLeft: "12px", wordBreak: "keep-all" }}>
+              {unique.summaryTitle}
+            </h2>
+
+            {/* 고유 랜드마크 및 상권 뱃지 */}
+            {unique.landmarks && unique.landmarks.length > 0 && (
+              <div style={{ marginBottom: "14px", display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                {unique.landmarks.map((lm, i) => (
+                  <span key={i} style={{ fontSize: "12px", background: "rgba(238,193,75,0.12)", border: "1px solid rgba(238,193,75,0.32)", color: "#fde047", padding: "4px 10px", borderRadius: "999px", fontWeight: 700 }}>
+                    📍 {lm}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div style={{ fontSize: "13.5px", color: "#cbd5e1", lineHeight: 1.75 }}>
+              {unique.introParagraphs.map((para, i) => (
+                <p key={i} style={{ margin: "0 0 12px 0", wordBreak: "keep-all" }}>
+                  {para}
+                </p>
+              ))}
+            </div>
+
+            {/* 지역 맞춤 방문 팁 콜아웃 */}
+            {unique.tips && unique.tips.length > 0 && (
+              <div style={{ marginTop: "14px", marginBottom: "16px", background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.28)", borderRadius: "12px", padding: "14px 15px" }}>
+                <div style={{ fontSize: "13px", fontWeight: 800, color: "#34d399", marginBottom: "6px" }}>
+                  💡 {decoded} 현장 방문 시 참고 팁
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12.5px", color: "#cbd5e1", lineHeight: 1.6 }}>
+                  {unique.tips.map((t, idx) => (
+                    <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "6px" }}>
+                      <span style={{ color: "#34d399", fontWeight: 800 }}>✓</span>
+                      <span>{t}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div style={{ marginTop: "16px", background: "#141d31", border: "1px solid #263552", borderRadius: "12px", padding: "16px" }}>
+              <h3 style={{ fontSize: "14.5px", fontWeight: 800, color: "#fde047", margin: "0 0 10px 0" }}>
+                {unique.dispatchHighlightTitle}
+              </h3>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px", color: "#cbd5e1", lineHeight: 1.6 }}>
+                {unique.dispatchBullets.map((b, idx) => (
+                  <div key={idx} style={{ paddingLeft: "10px", borderLeft: "2px solid #eec14b", wordBreak: "keep-all" }}>
+                    <div style={{ fontWeight: 800, color: "#ffffff", marginBottom: "2px" }}>{b.label}</div>
+                    <div>{b.detail}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div style={{ marginTop: "12px", background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "12px 14px" }}>
-            <h3 style={{ fontSize: "13.5px", fontWeight: 800, color: "#0f172a", margin: "0 0 8px 0" }}>
-              {unique.dispatchHighlightTitle}
+          {/* 우측: 자주 묻는 질문 카드 */}
+          <div style={{ background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", padding: "22px 20px" }}>
+            <h3 style={{ fontSize: "18px", fontWeight: 900, color: "#ffffff", margin: "0 0 14px 0", borderLeft: "4px solid #34d399", paddingLeft: "12px" }}>
+              {decoded} 자주 묻는 질문 (FAQ)
             </h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "12.5px", color: "#334155", lineHeight: 1.55 }}>
-              {unique.dispatchBullets.map((b, idx) => (
-                <div key={idx} style={{ paddingLeft: "10px", borderLeft: "2px solid #93c5fd", wordBreak: "keep-all" }}>
-                  <div style={{ fontWeight: 800, color: "#1d4ed8", marginBottom: "1px" }}>{b.label}</div>
-                  <div>{b.detail}</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+              {localFaq.map((f) => (
+                <div key={f.q} style={{ background: "#141d31", border: "1px solid #24324d", borderRadius: "12px", padding: "14px 15px", wordBreak: "keep-all" }}>
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: "6px", marginBottom: "6px" }}>
+                    <span style={{ fontWeight: 900, color: "#fde047", fontSize: "13.5px", flexShrink: 0 }}>Q.</span>
+                    <h4 style={{ fontSize: "13.5px", fontWeight: 800, color: "#ffffff", margin: 0, lineHeight: 1.45 }}>{f.q}</h4>
+                  </div>
+                  <div style={{ paddingLeft: "20px", fontSize: "13px", color: "#cbd5e1", lineHeight: 1.65 }}>
+                    {f.a}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
-
-          <div style={{ marginTop: "16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <h3 style={{ fontSize: "14.5px", fontWeight: 800, color: "#0f172a", margin: "0 0 2px 0" }}>
-              {decoded} 자주 묻는 질문
-            </h3>
-            {localFaq.map((f) => (
-              <div key={f.q} style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "11px 13px", wordBreak: "keep-all" }}>
-                <div style={{ display: "flex", alignItems: "flex-start", gap: "6px", marginBottom: "4px" }}>
-                  <span style={{ fontWeight: 800, color: "#1d4ed8", fontSize: "13px", flexShrink: 0 }}>Q.</span>
-                  <h4 style={{ fontSize: "13px", fontWeight: 800, color: "#0f172a", margin: 0, lineHeight: 1.45 }}>{f.q}</h4>
-                </div>
-                <div style={{ paddingLeft: "18px", fontSize: "12.5px", color: "#475569", lineHeight: 1.6 }}>
-                  <div style={{ paddingLeft: "8px", borderLeft: "2px solid #cbd5e1" }}>{f.a}</div>
-                </div>
-              </div>
-            ))}
-          </div>
         </section>
 
-        {/* 인근 서비스 지역 (3열 균등 그리드 줄맞춤) */}
-        <section style={{ padding: "16px 0", borderBottom: "1px solid #f1f3f4" }}>
-          <div style={{ fontSize: "13.5px", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>
-            인근 지역 방문 안내
+        {/* 인근 서비스 지역 (PC 6열 / 태블릿 4열 / 모바일 3열 균등 그리드) */}
+        <section style={{ padding: "22px 20px", background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", marginBottom: "28px" }}>
+          <div style={{ fontSize: "16px", fontWeight: 900, color: "#ffffff", marginBottom: "12px" }}>
+            인근 서비스 지역 바로가기
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
+          <div className="abam-sub-pills-grid">
             {relatedKeywords.map((kw) => (
               <Link
                 key={kw}
                 href={`/seo/${encodeURIComponent(kw.replace(/\s+/g, "-"))}`}
                 style={{
-                  fontSize: "12px",
-                  color: "#1e293b",
-                  backgroundColor: "#f8fafc",
-                  border: "1px solid #e2e8f0",
-                  borderRadius: "5px",
-                  padding: "6px 4px",
+                  fontSize: "12.5px",
+                  color: "#e2e8f0",
+                  backgroundColor: "#141d31",
+                  border: "1px solid #24324d",
+                  borderRadius: "8px",
+                  padding: "8px 6px",
                   textAlign: "center",
                   textDecoration: "none",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
+                  fontWeight: 600,
                 }}
               >
                 {kw}
@@ -579,14 +699,12 @@ export default async function SeoLandingPage({ params }: Props) {
         </section>
 
         {/* 푸터 */}
-        <footer style={{ padding: "18px 0 8px", fontSize: "11.5px", color: "#64748b", lineHeight: 1.65 }}>
-          <div style={{ paddingLeft: "8px", borderLeft: "2px solid #cbd5e1" }}>
-            <div style={{ fontWeight: 700, color: "#0f172a", fontSize: "12px", marginBottom: "2px" }}>
-              아밤 (Abam.kr) · 서울·경기 1:1 방문 홈케어
-            </div>
-            <div>예약 및 상담: {PHONE_NUM} · 18:00 예약 접수 · 19:00 출발 · 05:00 마감</div>
-            <div>코스: A코스(로얄 타이) · B코스(힐링 아로마) · C코스(로얄 VIP) (60분 / 90분 / 120분)</div>
+        <footer style={{ padding: "16px 0 8px", borderTop: "1px solid #1e293b", fontSize: "12px", color: "#94a3b8", lineHeight: 1.7 }}>
+          <div style={{ fontWeight: 800, color: "#ffffff", fontSize: "13px", marginBottom: "3px" }}>
+            아밤 (Abam.kr) · 서울·경기·인천 1:1 방문 홈케어 공식 안내
           </div>
+          <div>예약 및 상담 직통: {PHONE_NUM} · 매일 18:00 ~ 익일 05:00 운영</div>
+          <div>정찰 코스: A코스(로얄 타이 60/90/120분) · B코스(힐링 아로마 60/90/120분) · C코스(스페셜 건식타이+힐링아로마 90/120분)</div>
         </footer>
 
       </main>

@@ -43,10 +43,10 @@ export default function NotFound() {
 • 희망 코스 및 시간: (60분 / 90분 / 120분)
 • 방문 희망 시간: 
 • 주차 / 1층 공동현관: (비밀번호 또는 호출버튼)
-• 결제 방식: 현장에서 운전기사에게 대면결제 (현금 / 계좌이체 / 카드)
+• 결제 방식: 현장에서 대면결제 (현금 / 계좌이체 / 카드)
 ----------------------------------------
 ※ 안내 사항:
-호텔/모텔은 1층 로비에서 기사와 관리사를 만나 대면결제 후, 관리사를 객실로 안내해 주시면 됩니다.`)}`}
+호텔/모텔은 1층 로비에서 대면결제 후, 관리사를 객실로 안내해 주시면 됩니다.`)}`}
               style={{
                 flex: 1,
                 background: '#1e293b',
@@ -64,7 +64,7 @@ export default function NotFound() {
             </a>
           </div>
         </div>
-        <div className={styles.brandTag}>서울·경기 100% 현장후불제 · abam.kr</div>
+        <div className={styles.brandTag}>서울·경기 100% 대면결제 · abam.kr</div>
       </div>
     </div>
   );

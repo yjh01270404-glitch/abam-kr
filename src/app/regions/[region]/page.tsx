@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 
 import AbamBrandLogo from '../../../components/AbamBrandLogo';
 import AbamBottomBookingBar from '../../../components/AbamBottomBookingBar';
+import RegionLiveStatusBanner from '../../../components/RegionLiveStatusBanner';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400;
@@ -31,13 +32,13 @@ const REGION_HUBS: Record<RegionSlug, HubConfig> = {
   'seoul': {
     slug: 'seoul',
     name: '서울 25개 자치구 전지역',
-    badge: '100% 현장후불제 안심 케어',
+    badge: '100% 대면결제 안심 케어',
     h1: '서울출장마사지 · 서울출장안마 25개 자치구 전역 1:1 방문 케어',
-    title: '【서울출장마사지 1위】 서울 25개구 전역 [20대 ACE 총출동] | 100% 현장후불제 아름다운밤 [아밤.Abam.kr]',
-    description: '서울출장마사지·서울출장안마 1위 아밤(Abam.kr)! 강남·서초·송파·마포·영등포·용산 등 서울 25개 자치구 전역 20대 전문 관리사가 고객님의 자택·호텔로 실시간 도로 교통 및 배차 일정에 맞춰 방문하는 100% 현장후불제 프리미엄 1:1 테라피 케어.',
+    title: '【서울출장마사지 1위】 서울 25개구 전역 [20대 ACE 총출동] | 100% 대면결제 아름다운밤 [아밤.Abam.kr]',
+    description: '서울출장마사지·서울출장안마 1위 아밤(Abam.kr)! 강남·서초·송파·마포·영등포·용산 등 서울 25개 자치구 전역 20대 전문 관리사가 고객님의 자택·호텔로 실시간 도로 교통 및 배차 일정에 맞춰 방문하는 100% 대면결제 프리미엄 1:1 테라피 케어.',
     keywords: ['서울출장마사지', '서울출장안마', '서울출장홈타이', '강남출장마사지', '서초출장마사지', '송파출장마사지', '마포출장마사지', '영등포출장마사지', '용산출장마사지', '출장마사지 1위'],
     coverageSummary: '강남·서초·송파·용산·마포·영등포 등 서울특별시 25개 자치구 전역 1:1 방문 지원',
-    operationHours: '18:00 접수 · 19:00 순차출발',
+    operationHours: '매일 18:00 ~ 05:00 운영',
     reservationTip: '희망 시간 1시간 전 예약 권장',
     districts: [
       { name: '강남구', keyword: '강남출장마사지', tag: '테헤란로·역삼·삼성동' },
@@ -55,9 +56,9 @@ const REGION_HUBS: Record<RegionSlug, HubConfig> = {
     ],
     faqs: [
       { q: '서울 전지역 어디든 방문 관리가 가능한가요?', a: '네, 아밤은 서울 25개 자치구 전역 고객님의 자택, 아파트, 오피스텔, 호텔로 방문 관리를 제공합니다. 실시간 도로 교통 상황과 배차 일정에 따라 유동적이므로, 희망 시간 1시간 전 예약해 주시면 가장 수월합니다.' },
-      { q: '서울 시내 호텔이나 모텔 투숙 중에도 이용할 수 있나요?', a: '물론입니다. 서울 전역 비즈니스호텔 및 부티크 호텔에서 편리하게 이용하실 수 있습니다. 호텔 보안 및 고객 안심을 위해 1층 로비에서 관리사를 대면하여 결제 후 객실로 함께 이동합니다.' },
-      { q: '선입금이나 예약금을 요구하지 않나요?', a: '아밤은 100% 현장 대면후불제 원칙을 철저히 준수합니다. 관리사가 고객님 문 앞에 도착하여 대면하기 전까지 예약금, 출발비 등을 절대 요구하지 않습니다.' },
-      { q: '서울 심야 시간대에도 예약이 가능한가요?', a: '예약 접수는 매일 저녁 18:00부터 가능하며, 매니저 출발은 19:00부터 익일 새벽 05:00 마감까지 연중무휴로 운영됩니다.' },
+      { q: '서울 시내 호텔이나 모텔 투숙 중에도 이용할 수 있나요?', a: '물론입니다. 서울 전역 비즈니스호텔 및 부티크 호텔에서 편리하게 이용하실 수 있습니다. 호텔 보안 및 고객 안심을 위해 1층 로비에서 운전기사를 만나 결제 후 관리사와 함께 객실로 이동합니다.' },
+      { q: '선입금이나 예약금을 요구하지 않나요?', a: '아밤은 100% 대면결제 원칙을 철저히 준수합니다. 관리사가 고객님 문 앞에 도착하여 대면하기 전까지 예약금, 출발비 등을 절대 요구하지 않습니다.' },
+      { q: '서울 심야 시간대에도 예약이 가능한가요?', a: '영업시간은 매일 저녁 18:00부터 익일 새벽 05:00까지 연중무휴로 운영됩니다.' },
     ],
     sisterHubs: [
       { slug: 'gyeonggi-south', name: '경기 남부 (수원·분당·평택)' },
@@ -68,13 +69,13 @@ const REGION_HUBS: Record<RegionSlug, HubConfig> = {
   'gyeonggi-south': {
     slug: 'gyeonggi-south',
     name: '경기 남부 지역 (수원·분당·평택)',
-    badge: '100% 현장후불제 안심 케어',
+    badge: '100% 대면결제 안심 케어',
     h1: '경기남부 출장마사지 (수원·분당·성남·화성·동탄·평택·용인)',
     title: '【경기남부 출장마사지 1위】 수원·성남·분당·화성·동탄·평택 [20대 ACE] | 아름다운밤 [아밤.Abam.kr]',
-    description: '경기남부 출장마사지·출장안마 1위 아밤(Abam.kr)! 수원, 분당, 판교, 화성 동탄, 평택, 용인, 안양 전역 20대 전문 관리사가 자택 및 호텔로 실시간 교통과 배차 동선에 맞춰 방문하는 100% 현장후불제 안심 테라피.',
+    description: '경기남부 출장마사지·출장안마 1위 아밤(Abam.kr)! 수원, 분당, 판교, 화성 동탄, 평택, 용인, 안양 전역 20대 전문 관리사가 자택 및 호텔로 실시간 교통과 배차 동선에 맞춰 방문하는 100% 대면결제 안심 테라피.',
     keywords: ['경기출장마사지', '수원출장마사지', '분당출장마사지', '판교출장마사지', '동탄출장마사지', '화성출장마사지', '평택출장마사지', '용인출장마사지', '안양출장마사지'],
     coverageSummary: '수원·분당·판교·성남·동탄·화성·평택·용인·안양·안산·시흥 전역 커버',
-    operationHours: '18:00 접수 · 19:00 순차출발',
+    operationHours: '매일 18:00 ~ 05:00 운영',
     reservationTip: '희망 시간 1시간 전 예약 권장',
     districts: [
       { name: '수원시', keyword: '수원출장마사지', tag: '인계동·영통·광교신도시' },
@@ -88,7 +89,7 @@ const REGION_HUBS: Record<RegionSlug, HubConfig> = {
       { name: '광명시', keyword: '광명출장마사지', tag: '철산·KTX광명역·일직' },
     ],
     faqs: [
-      { q: '판교 테크노밸리나 광교 신도시 오피스텔도 방문 가능한가요?', a: '네, 판교, 분당 정자, 광교, 동탄 신도시 등 경기 남부 주요 거점 어디든 방문 관리가 가능합니다. 실시간 고속화도로 교통량에 따라 소요 시간이 달라지므로 1시간 전 사전 예약을 권장해 드립니다.' },
+      { q: '판교 테크노밸리나 광교 신도시 오피스텔도 방문 가능한가요?', a: '네, 판교, 분당 정자, 광교, 동탄 신도시 등 경기 남부 주요 거점 어디든 방문 관리가 가능합니다. 실시간 고속화도로 교통량에 따라 소요 시간이 달라지므로 여유 있는 문의를 권장해 드립니다.' },
       { q: '평택 고덕 신도시 및 평택역 인근 방문이 가능한가요?', a: '네, 평택 고덕 삼성전자 캠퍼스 및 송탄, 평택역 일대 자택과 호텔로 방문 관리를 진행해 드립니다.' },
     ],
     sisterHubs: [
@@ -100,13 +101,13 @@ const REGION_HUBS: Record<RegionSlug, HubConfig> = {
   'gyeonggi-north': {
     slug: 'gyeonggi-north',
     name: '경기 북부 지역 (일산·파주·남양주)',
-    badge: '100% 현장후불제 안심 케어',
+    badge: '100% 대면결제 안심 케어',
     h1: '경기북부 출장마사지 (고양·일산·파주·의정부·남양주·구리)',
     title: '【경기북부 출장마사지 1위】 고양·일산·파주·의정부·남양주 [20대 ACE] | 아름다운밤 [아밤.Abam.kr]',
-    description: '경기북부 출장마사지·출장안마 1위 아밤(Abam.kr)! 고양, 일산 킨텍스, 파주 운정, 의정부, 남양주 다산, 구리 전역 20대 전문 관리사의 1:1 방문 홈케어. 100% 현장후불제.',
+    description: '경기북부 출장마사지·출장안마 1위 아밤(Abam.kr)! 고양, 일산 킨텍스, 파주 운정, 의정부, 남양주 다산, 구리 전역 20대 전문 관리사의 1:1 방문 홈케어. 100% 대면결제.',
     keywords: ['경기북부출장마사지', '일산출장마사지', '고양출장마사지', '파주출장마사지', '의정부출장마사지', '남양주출장마사지', '구리출장마사지'],
     coverageSummary: '고양·일산·파주·의정부·남양주·구리·양주 전역 커버',
-    operationHours: '18:00 접수 · 19:00 순차출발',
+    operationHours: '매일 18:00 ~ 05:00 운영',
     reservationTip: '희망 시간 1시간 전 예약 권장',
     districts: [
       { name: '고양/일산', keyword: '일산출장마사지', tag: '킨텍스·정발산·백석·주엽' },
@@ -116,7 +117,7 @@ const REGION_HUBS: Record<RegionSlug, HubConfig> = {
       { name: '구리시', keyword: '구리출장마사지', tag: '구리역·수택동·갈매' },
     ],
     faqs: [
-      { q: '일산 킨텍스 행사 출장객 호텔 방문이 가능한가요?', a: '네, 킨텍스 주변 호텔 및 레지던스에서 피로를 풀고자 하시는 출장객분들의 이용률이 높습니다. 100% 현장 대면후불제로 안심 예약하실 수 있습니다.' },
+      { q: '일산 킨텍스 행사 출장객 호텔 방문이 가능한가요?', a: '네, 킨텍스 주변 호텔 및 레지던스에서 피로를 풀고자 하시는 출장객분들의 이용률이 높습니다. 100% 대면결제로 안심 예약하실 수 있습니다.' },
       { q: '파주 운정 및 남양주 다산 신도시도 방문되나요?', a: '네, 신도시 아파트 단지 및 오피스텔 어디든 자택 방문이 원활하게 지원됩니다.' },
     ],
     sisterHubs: [
@@ -128,13 +129,13 @@ const REGION_HUBS: Record<RegionSlug, HubConfig> = {
   'incheon-bucheon': {
     slug: 'incheon-bucheon',
     name: '인천·부천 권역 안내',
-    badge: '100% 현장후불제 안심 케어',
+    badge: '100% 대면결제 안심 케어',
     h1: '인천·부천 출장마사지 (부평·송도·청라·구월·부천 전역)',
     title: '【인천·부천 출장마사지 1위】 부평·송도·청라·부천 전역 [20대 ACE] | 아름다운밤 [아밤.Abam.kr]',
-    description: '인천·부천 출장마사지·출장안마 1위 아밤(Abam.kr)! 부평, 송도국제도시, 청라, 남동구 구월동, 부천 신중동 전역 20대 전문 관리사가 자택 및 호텔로 실시간 배차 일정에 맞춰 방문하는 100% 현장후불제 프리미엄 테라피.',
+    description: '인천·부천 출장마사지·출장안마 1위 아밤(Abam.kr)! 부평, 송도국제도시, 청라, 남동구 구월동, 부천 신중동 전역 20대 전문 관리사가 자택 및 호텔로 실시간 배차 일정에 맞춰 방문하는 100% 대면결제 프리미엄 테라피.',
     keywords: ['인천출장마사지', '부천출장마사지', '부평출장마사지', '송도출장마사지', '청라출장마사지', '구월동출장마사지'],
     coverageSummary: '부평·송도·청라·구월·연수·계양 및 부천 중동·상동 전역 커버',
-    operationHours: '18:00 접수 · 19:00 순차출발',
+    operationHours: '매일 18:00 ~ 05:00 운영',
     reservationTip: '희망 시간 1시간 전 예약 권장',
     districts: [
       { name: '인천 부평구', keyword: '부평출장마사지', tag: '부평역·테마거리·갈산' },
@@ -170,7 +171,7 @@ export async function generateMetadata({ params }: { params: Promise<{ region: s
   if (!hub) return { title: '지역 허브 | 아밤' };
 
   return {
-    title: hub.title,
+    title: { absolute: hub.title },
     description: hub.description,
     keywords: hub.keywords,
     alternates: {
@@ -225,118 +226,188 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0c0d11', color: '#ffffff', fontFamily: '-apple-system, BlinkMacSystemFont, "Pretendard", sans-serif', paddingBottom: '120px' }}>
+    <div style={{ minHeight: '100vh', background: '#080c16', color: '#ffffff', fontFamily: '-apple-system, BlinkMacSystemFont, "Pretendard", sans-serif' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* 헤더 */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(12,13,17,0.96)', borderBottom: '1px solid #282b36', padding: '12px 16px' }}>
-        <div style={{ maxWidth: '860px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(8,12,22,0.96)', backdropFilter: 'blur(14px)', borderBottom: '1px solid #1e293b' }}>
+        <div className="abam-sub-header-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <AbamBrandLogo size="header" />
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <Link href="/keywords" style={{ fontSize: '13px', color: '#cbd5e1', textDecoration: 'none', padding: '5px 10px', background: '#1c1f28', borderRadius: '6px', border: '1px solid #3a3f50' }}>전체 지역</Link>
-            <Link href="/" style={{ fontSize: '13px', color: '#1a1204', fontWeight: 800, textDecoration: 'none', padding: '5px 10px', background: '#f59e0b', borderRadius: '6px' }}>메인홈</Link>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <Link href="/guide" style={{ fontSize: '13px', color: '#cbd5e1', textDecoration: 'none', padding: '6px 11px', background: '#141c2e', borderRadius: '8px', border: '1px solid #28354d' }}>이용가이드</Link>
+            <Link href="/keywords" style={{ fontSize: '13px', color: '#cbd5e1', textDecoration: 'none', padding: '6px 11px', background: '#141c2e', borderRadius: '8px', border: '1px solid #28354d' }}>전체 지역</Link>
+            <Link href="/" style={{ fontSize: '13px', color: '#080c16', fontWeight: 900, textDecoration: 'none', padding: '6px 12px', background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)', borderRadius: '8px' }}>메인홈</Link>
           </div>
         </div>
       </header>
 
-      {/* 실시간 즉시 배차 상단 배너 */}
-      <aside style={{ background: 'linear-gradient(90deg, #032014 0%, #064e3b 50%, #032014 100%)', borderBottom: '2px solid #34d399', padding: '10px 16px', textAlign: 'center', boxShadow: '0 4px 20px rgba(16,185,129,0.3)', position: 'relative', zIndex: 40 }}>
-        <div style={{ maxWidth: '860px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '13px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', textAlign: 'left' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '3px 8px', borderRadius: '999px', background: '#10b981', color: '#022c22', fontWeight: 900, fontSize: '11px' }}>
-              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ffffff' }}></span>
-              실시간 배차중
-            </span>
-            <span style={{ color: '#ffffff', fontWeight: 800, fontSize: '13.5px' }}>
-              🟢 <strong style={{ color: '#6ee7b7' }}>{hub.name} 지금 즉시 이용 가능</strong> (25~35분 내 신속 도착)
-            </span>
-          </div>
-          <span style={{ color: '#a7f3d0', fontSize: '11.5px', fontWeight: 700, background: 'rgba(6, 78, 59, 0.6)', padding: '3px 8px', borderRadius: '6px', border: '1px solid rgba(52, 211, 153, 0.4)' }}>
-            🛡️ 100% 현장후불제 · 선입금 0원
-          </span>
-        </div>
-      </aside>
+      {/* 실시간 배차/예약 상단 배너 (KST 자동 반영) */}
+      <RegionLiveStatusBanner hubName={hub.name} />
 
-      {/* 브레드크럼 */}
-      <div style={{ maxWidth: '860px', margin: '14px auto 0', padding: '0 16px', fontSize: '12px', color: '#94a3b8' }}>
-        <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>홈</Link> ›{' '}
-        <Link href="/keywords" style={{ color: '#94a3b8', textDecoration: 'none' }}>지역 디렉터리</Link> ›{' '}
-        <span style={{ color: '#fef08a', fontWeight: 700 }}>{hub.name}</span>
-      </div>
+      {/* 메인 컨테이너 (PC 1180px 다단 레이아웃 / 모바일 1단 레이아웃) */}
+      <main className="abam-sub-container">
+        {/* 브레드크럼 */}
+        <nav aria-label="breadcrumb" style={{ marginBottom: '16px', fontSize: '12.5px', color: '#94a3b8' }}>
+          <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>홈</Link> ›{' '}
+          <Link href="/keywords" style={{ color: '#94a3b8', textDecoration: 'none' }}>서비스 지역 디렉토리</Link> ›{' '}
+          <span style={{ color: '#eec14b', fontWeight: 800 }}>{hub.name}</span>
+        </nav>
 
-      {/* 메인 히어로 컨테이너 */}
-      <main style={{ maxWidth: '860px', margin: '20px auto 0', padding: '0 16px 100px' }}>
-        <div style={{ background: '#15171e', border: '1px solid #282b36', borderRadius: '14px', padding: '28px 22px', textAlign: 'center', marginBottom: '24px' }}>
-          <div style={{ display: 'inline-block', background: 'rgba(245, 158, 11, 0.15)', border: '1px solid rgba(245, 158, 11, 0.35)', color: '#fef08a', fontSize: '13px', fontWeight: 800, padding: '4px 12px', borderRadius: '999px', marginBottom: '14px' }}>
-            {hub.badge}
-          </div>
-          <h1 style={{ fontSize: '26px', fontWeight: 900, lineHeight: 1.35, color: '#ffffff', margin: '0 0 14px' }}>
-            {hub.h1}
-          </h1>
-          <p style={{ fontSize: '15px', color: '#cbd5e1', lineHeight: 1.7, margin: '0 auto 20px', maxWidth: '680px', wordBreak: 'keep-all' }}>
-            {hub.description}
-          </p>
-
-          {/* 공식 광고 안심 인증 박스 */}
-          <div style={{ maxWidth: '680px', margin: '0 auto 20px', padding: '12px 16px', background: 'linear-gradient(135deg, rgba(6,78,59,0.4) 0%, rgba(15,23,42,0.8) 100%)', border: '1.5px solid #10b981', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '6px', textAlign: 'left' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '16px' }}>🛡️</span>
-                <span style={{ fontSize: '13.5px', fontWeight: 900, color: '#ffffff' }}>공식 광고 실시간 인증 배차 구역</span>
-                <span style={{ background: '#10b981', color: '#022c22', fontSize: '10px', fontWeight: 900, padding: '2px 6px', borderRadius: '4px' }}>즉시출발 대기</span>
+        {/* PC 2컬럼 / 모바일 1컬럼 히어로 섹션 */}
+        <section className="abam-sub-hero-2col" style={{ background: 'linear-gradient(180deg, #0f1626 0%, #0b101d 100%)', border: '1px solid #1e293b', borderRadius: '18px', padding: '28px 24px', marginBottom: '32px', boxShadow: '0 16px 40px rgba(0,0,0,0.45)' }}>
+          {/* 좌측: 권역 헤드라인 & 3대 핵심 지표 */}
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
+            <div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(238, 193, 75, 0.14)', border: '1px solid rgba(238, 193, 75, 0.38)', color: '#fde047', fontSize: '12.5px', fontWeight: 800, padding: '5px 13px', borderRadius: '999px', marginBottom: '14px' }}>
+                <span>🛡️</span>
+                <span>{hub.badge}</span>
               </div>
-              <span style={{ color: '#fde047', fontSize: '11.5px', fontWeight: 800 }}>선입금 사기 피해 0건 보증</span>
+              <h1 style={{ fontSize: 'clamp(22px, 2.5vw, 31px)', fontWeight: 900, lineHeight: 1.32, color: '#ffffff', margin: '0 0 14px', wordBreak: 'keep-all' }}>
+                {hub.h1}
+              </h1>
+              <p style={{ fontSize: '14.5px', color: '#cbd5e1', lineHeight: 1.72, margin: '0 0 22px', wordBreak: 'keep-all' }}>
+                {hub.description}
+              </p>
             </div>
-            <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.5 }}>
-              본 지역은 <strong>예약금·예약취소비·이동교통비 일체 없는 100% 현장 대면후불제</strong> 구역입니다. 관리사가 자택/호텔 로비에 도착하여 직접 대면한 후 결제합니다.
-            </p>
+
+            <div className="abam-sub-grid-3col" style={{ gap: '10px' }}>
+              <div style={{ background: '#141d31', padding: '13px 14px', borderRadius: '12px', border: '1px solid #263552' }}>
+                <div style={{ fontSize: '11.5px', color: '#94a3b8', marginBottom: '3px' }}>공식 운영 시간</div>
+                <div style={{ fontSize: '14px', fontWeight: 900, color: '#eec14b' }}>{hub.operationHours}</div>
+              </div>
+              <div style={{ background: '#141d31', padding: '13px 14px', borderRadius: '12px', border: '1px solid #263552' }}>
+                <div style={{ fontSize: '11.5px', color: '#94a3b8', marginBottom: '3px' }}>예약 골든타임</div>
+                <div style={{ fontSize: '14px', fontWeight: 900, color: '#fde68a' }}>{hub.reservationTip}</div>
+              </div>
+              <div style={{ background: '#141d31', padding: '13px 14px', borderRadius: '12px', border: '1px solid #263552' }}>
+                <div style={{ fontSize: '11.5px', color: '#94a3b8', marginBottom: '3px' }}>결제 안전 원칙</div>
+                <div style={{ fontSize: '14px', fontWeight: 900, color: '#34d399' }}>선입금 0원 · 100% 대면결제</div>
+              </div>
+            </div>
           </div>
 
-          {/* 핵심 지표 3박스 */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', marginTop: '18px' }}>
-            <div style={{ background: '#1c1f28', padding: '12px 14px', borderRadius: '8px', border: '1px solid #3a3f50' }}>
-              <div style={{ fontSize: '12px', color: '#94a3b8' }}>운영 및 출발 시간</div>
-              <div style={{ fontSize: '16px', fontWeight: 900, color: '#f59e0b', marginTop: '2px' }}>{hub.operationHours}</div>
+          {/* 우측: 공식 안심 인증 & 즉시 예약 컨시어지 카드 */}
+          <div style={{ background: '#0b1120', border: '1.5px solid rgba(238, 193, 75, 0.38)', borderRadius: '16px', padding: '22px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', paddingBottom: '12px', borderBottom: '1px solid #1e293b', marginBottom: '12px' }}>
+                <span style={{ fontSize: '13.5px', fontWeight: 900, color: '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <span>👑</span> 공식 실시간 배차 구역
+                </span>
+                <span style={{ background: 'rgba(16,185,129,0.18)', border: '1px solid rgba(52,211,153,0.45)', color: '#6ee7b7', fontSize: '11px', fontWeight: 900, padding: '3px 8px', borderRadius: '999px' }}>
+                  선입금 사기 0건 보증
+                </span>
+              </div>
+              <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>24시간 안내 직통 예약센터</div>
+              <div style={{ fontSize: '25px', fontWeight: 900, color: '#eec14b', letterSpacing: '-0.02em', marginBottom: '10px' }}>010-6607-2239</div>
+              <p style={{ fontSize: '12.5px', color: '#cbd5e1', margin: 0, lineHeight: 1.6, wordBreak: 'keep-all' }}>
+                예약금·출장비·심야할증 0원 정찰제. 자택 문 앞 대면결제 또는 <strong>호텔·모텔 1층 로비 운전기사 픽업</strong>으로 안전하게 이용하세요.
+              </p>
             </div>
-            <div style={{ background: '#1c1f28', padding: '12px 14px', borderRadius: '8px', border: '1px solid #3a3f50' }}>
-              <div style={{ fontSize: '12px', color: '#94a3b8' }}>예약 타이밍 팁</div>
-              <div style={{ fontSize: '16px', fontWeight: 900, color: '#fef08a', marginTop: '2px' }}>{hub.reservationTip}</div>
-            </div>
-            <div style={{ background: '#1c1f28', padding: '12px 14px', borderRadius: '8px', border: '1px solid #3a3f50' }}>
-              <div style={{ fontSize: '12px', color: '#94a3b8' }}>안심 결제 원칙</div>
-              <div style={{ fontSize: '16px', fontWeight: 900, color: '#10b981', marginTop: '2px' }}>100% 현장후불제</div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <button
+                type="button"
+                data-abam-open-modal="true"
+                style={{
+                  height: '50px',
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
+                  color: '#080C16',
+                  borderRadius: '11px',
+                  border: 'none',
+                  fontWeight: 900,
+                  fontSize: '15px',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 16px rgba(238, 193, 75, 0.35)',
+                }}
+              >
+                <span>💬</span>
+                <span>문자 간편예약 양식 열기</span>
+              </button>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <a
+                  href="/vcard"
+                  download="Abam-HomeCare-01066072239.vcf"
+                  style={{
+                    height: '40px',
+                    borderRadius: '9px',
+                    border: '1px solid rgba(96,165,250,0.45)',
+                    background: 'rgba(30,58,138,0.32)',
+                    color: '#93c5fd',
+                    fontWeight: 800,
+                    fontSize: '12px',
+                    textDecoration: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  📱 연락처 1초저장
+                </a>
+              </div>
+              <a
+                href="tel:01066072239"
+                style={{
+                  height: '48px',
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                  border: '1px solid #34d399',
+                  color: '#ffffff',
+                  borderRadius: '11px',
+                  fontWeight: 900,
+                  fontSize: '14.5px',
+                  textDecoration: 'none',
+                  boxShadow: '0 4px 16px rgba(16, 185, 129, 0.3)',
+                }}
+              >
+                <span>📞</span>
+                <span>010-6607-2239 전화 즉시예약</span>
+              </a>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 세부 자치구/지역별 안내 */}
-        <section style={{ margin: '36px 0' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#ffffff', marginBottom: '14px', borderLeft: '4px solid #e11d48', paddingLeft: '10px' }}>
-            {hub.name} 세부 지역 안내 (1:1 방문 맞춤 케어)
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '12px' }}>
+        {/* 세부 자치구/지역별 안내 (PC 4열 / 태블릿 2열 / 모바일 1열) */}
+        <section style={{ marginBottom: '36px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
+            <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#ffffff', margin: 0, borderLeft: '4px solid #eec14b', paddingLeft: '12px' }}>
+              {hub.name} 세부 거점 안내 ({hub.districts.length}개 핵심 권역)
+            </h2>
+            <span style={{ fontSize: '12.5px', color: '#94a3b8' }}>클릭 시 해당 지역 전용 배차·코스 안내로 이동합니다</span>
+          </div>
+          <div className="abam-sub-grid-4col">
             {hub.districts.map((d) => (
               <Link
                 key={d.name}
                 href={`/seo/${encodeURIComponent(d.keyword)}`}
                 style={{
                   textDecoration: 'none',
-                  background: '#15171e',
-                  border: '1px solid #282b36',
-                  borderRadius: '10px',
-                  padding: '14px 16px',
+                  background: '#0f1626',
+                  border: '1px solid #1e293b',
+                  borderRadius: '14px',
+                  padding: '18px 16px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '4px',
-                  transition: 'border-color 0.15s',
+                  justifyContent: 'space-between',
+                  gap: '8px',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '16px', fontWeight: 800, color: '#fef08a' }}>{d.name}</span>
-                  <span style={{ fontSize: '11.5px', color: '#10b981', fontWeight: 700 }}>1:1 방문 맞춤</span>
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                    <span style={{ fontSize: '16px', fontWeight: 900, color: '#fde047' }}>{d.name}</span>
+                    <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 800, background: 'rgba(16,185,129,0.12)', padding: '2px 7px', borderRadius: '999px' }}>즉시배차</span>
+                  </div>
+                  <div style={{ fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>{d.tag}</div>
                 </div>
-                <div style={{ fontSize: '12.5px', color: '#94a3b8' }}>{d.tag}</div>
-                <div style={{ fontSize: '12px', color: '#f59e0b', marginTop: '4px', fontWeight: 700 }}>
+                <div style={{ fontSize: '12.5px', color: '#eec14b', paddingTop: '8px', borderTop: '1px solid rgba(30,41,59,0.8)', fontWeight: 800 }}>
                   {d.keyword} 상세 보기 →
                 </div>
               </Link>
@@ -344,48 +415,53 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
           </div>
         </section>
 
-        {/* FAQ 영역 */}
-        <section style={{ margin: '36px 0', background: '#15171e', border: '1px solid #282b36', borderRadius: '12px', padding: '22px 20px' }}>
-          <h2 style={{ fontSize: '19px', fontWeight: 900, color: '#ffffff', marginBottom: '16px', borderLeft: '4px solid #f59e0b', paddingLeft: '10px' }}>
+        {/* FAQ 영역 (PC 2열 카드 / 모바일 1열) */}
+        <section style={{ marginBottom: '36px' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#ffffff', marginBottom: '16px', borderLeft: '4px solid #eec14b', paddingLeft: '12px' }}>
             {hub.name} 자주 묻는 질문 (FAQ)
           </h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div className="abam-sub-grid-2col">
             {hub.faqs.map((f, i) => (
-              <div key={i} style={{ borderBottom: i < hub.faqs.length - 1 ? '1px solid #282b36' : 'none', paddingBottom: '12px' }}>
-                <div style={{ fontSize: '15.5px', fontWeight: 800, color: '#fef08a', marginBottom: '6px' }}>Q. {f.q}</div>
-                <div style={{ fontSize: '14px', color: '#cbd5e1', lineHeight: 1.65 }}>A. {f.a}</div>
+              <div key={i} style={{ background: '#0f1626', border: '1px solid #1e293b', borderRadius: '14px', padding: '20px 18px' }}>
+                <div style={{ fontSize: '15px', fontWeight: 800, color: '#fde047', marginBottom: '8px', lineHeight: 1.45 }}>Q. {f.q}</div>
+                <div style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.7, wordBreak: 'keep-all' }}>A. {f.a}</div>
               </div>
             ))}
           </div>
         </section>
 
         {/* 다른 지역 안내 바로가기 */}
-        <section style={{ margin: '36px 0', padding: '20px 18px', background: '#12141c', border: '1px solid #282b36', borderRadius: '12px' }}>
-          <div style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff', marginBottom: '10px' }}>서울·경기 다른 지역 안내 바로가기</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+        <section style={{ padding: '22px 20px', background: '#0f1626', border: '1px solid #1e293b', borderRadius: '14px' }}>
+          <div style={{ fontSize: '15px', fontWeight: 900, color: '#ffffff', marginBottom: '12px' }}>수도권 인접 권역 허브 바로가기</div>
+          <div className="abam-sub-grid-3col" style={{ gap: '10px' }}>
             {hub.sisterHubs.map((s) => (
               <Link
                 key={s.slug}
                 href={`/regions/${s.slug}`}
                 style={{
-                  fontSize: '13px',
-                  color: '#cbd5e1',
+                  fontSize: '13.5px',
+                  color: '#e2e8f0',
+                  fontWeight: 700,
                   textDecoration: 'none',
-                  padding: '6px 12px',
-                  borderRadius: '6px',
-                  background: '#1c1f28',
-                  border: '1px solid #3a3f50',
+                  padding: '12px 16px',
+                  borderRadius: '10px',
+                  background: '#141d31',
+                  border: '1px solid #28354d',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
                 }}
               >
-                {s.name} →
+                <span>{s.name}</span>
+                <span style={{ color: '#eec14b', fontWeight: 900 }}>→</span>
               </Link>
             ))}
           </div>
         </section>
       </main>
 
-      {/* 실시간 하단 고정 전화/문자 예약 바 */}
-      <AbamBottomBookingBar smsMessage={`안녕하세요, 아밤 ${hub.name} 예약 문의드립니다. 지금 방문 가능한가요?`} />
+      {/* 실시간 하단 고정 전화/문자 예약 바 (모바일 하단바 + PC 플로팅 독) */}
+      <AbamBottomBookingBar regionHint={hub.name} smsMessage={`안녕하세요, 아밤 ${hub.name} 예약 문의드립니다. 지금 방문 가능한가요?`} />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AbamBrandLogo from '../../../components/AbamBrandLogo';
 import AbamBottomBookingBar from '../../../components/AbamBottomBookingBar';
+import RegionLiveStatusBanner from '../../../components/RegionLiveStatusBanner';
 import { GUIDES, getGuide } from '../../../lib/guides';
 import { DISTRICTS, hubKeywordFor } from '../../../lib/region-data';
 
@@ -60,68 +61,149 @@ export default async function GuidePage({ params }: Props) {
   ];
 
   return (
-    <div style={{ minHeight: '100vh', color: '#0f172a', fontFamily: 'inherit' }}>
+    <div style={{ minHeight: '100vh', background: '#080c16', color: '#f8fafc', fontFamily: '-apple-system, BlinkMacSystemFont, "Pretendard", sans-serif' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header style={{ background: 'rgba(10,15,29,0.85)', backdropFilter: 'blur(16px)', borderBottom: '1px solid rgba(255,255,255,0.12)', position: 'sticky', top: 0, zIndex: 50 }}>
-        <div style={{ maxWidth: 640, margin: '0 auto', padding: '12px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <AbamBrandLogo size="compact" />
-          <Link href="/guide" style={{ color: '#cbd5e1', fontSize: 12 }}>이용 가이드</Link>
+
+      <header style={{ background: 'rgba(8,12,22,0.96)', backdropFilter: 'blur(16px)', borderBottom: '1px solid #1e293b', position: 'sticky', top: 0, zIndex: 50 }}>
+        <div className="abam-sub-header-inner" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <AbamBrandLogo size="header" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Link href="/guide" style={{ color: '#cbd5e1', fontSize: '13px', textDecoration: 'none', padding: '6px 11px', borderRadius: '8px', background: '#141c2e', border: '1px solid #28354d' }}>가이드 목록</Link>
+            <Link href="/" style={{ color: '#080c16', fontSize: '13px', fontWeight: 900, textDecoration: 'none', padding: '6px 12px', borderRadius: '8px', background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)' }}>메인홈</Link>
+          </div>
         </div>
       </header>
 
-      <main style={{ maxWidth: 640, margin: '16px auto', background: 'rgba(255,255,255,0.95)', borderRadius: 16, padding: '22px 18px 120px' }}>
-        <article>
-          <h1 style={{ fontSize: 22, fontWeight: 900, margin: '0 0 8px', lineHeight: 1.35 }}>{g.h1}</h1>
-          <p style={{ fontSize: 12.5, color: '#64748b', margin: '0 0 16px' }}>Abam.kr · <span className="abam-script-font" style={{ fontSize: 16, color: '#d97706', fontStyle: 'italic' }}>아름다운 밤</span>, 당신을 위한 특별한 시간 · 최종 업데이트 {g.published}</p>
-          <p style={{ fontSize: 13.5, lineHeight: 1.75, color: '#334155', margin: '0 0 8px' }}>{g.description}</p>
+      <RegionLiveStatusBanner hubName="아밤 공식 이용 가이드" />
 
-          {g.sections.map((s) => (
-            <section key={s.heading} style={{ marginTop: 22 }}>
-              <h2 style={{ fontSize: 17, fontWeight: 800, margin: '0 0 8px' }}>{s.heading}</h2>
-              {s.paragraphs.map((p, i) => (
-                <p key={i} style={{ fontSize: 14, lineHeight: 1.8, color: '#334155', margin: '0 0 10px' }}>{p}</p>
+      <main className="abam-sub-container">
+        <nav aria-label="breadcrumb" style={{ marginBottom: '18px', fontSize: '12.5px', color: '#94a3b8' }}>
+          <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>홈</Link> ›{' '}
+          <Link href="/guide" style={{ color: '#94a3b8', textDecoration: 'none' }}>이용 가이드</Link> ›{' '}
+          <span style={{ color: '#eec14b', fontWeight: 800 }}>{g.h1}</span>
+        </nav>
+
+        {/* PC 에디토리얼 2컬럼(본문 + 스티키 예약 사이드바) / 모바일 1컬럼 */}
+        <div className="abam-sub-editorial-grid">
+          <div>
+            <article style={{ background: '#0f1626', border: '1px solid #1e293b', borderRadius: '18px', padding: '28px 24px', marginBottom: '24px' }}>
+              <div style={{ display: 'inline-block', padding: '4px 11px', borderRadius: '999px', background: 'rgba(238,193,75,0.14)', border: '1px solid rgba(238,193,75,0.38)', color: '#fde047', fontSize: '11.5px', fontWeight: 800, marginBottom: '12px' }}>
+                업데이트: {g.published} · 100% 대면결제 공식 안내
+              </div>
+              <h1 style={{ fontSize: 'clamp(22px, 2.4vw, 29px)', fontWeight: 900, margin: '0 0 12px', lineHeight: 1.35, color: '#ffffff', wordBreak: 'keep-all' }}>
+                {g.h1}
+              </h1>
+              <p style={{ fontSize: '14.5px', lineHeight: 1.75, color: '#cbd5e1', margin: '0 0 20px', paddingBottom: '18px', borderBottom: '1px solid #1e293b', wordBreak: 'keep-all' }}>
+                {g.description}
+              </p>
+
+              {g.sections.map((s) => (
+                <section key={s.heading} style={{ marginTop: '24px' }}>
+                  <h2 style={{ fontSize: '18px', fontWeight: 900, margin: '0 0 10px', color: '#fde047', borderLeft: '4px solid #eec14b', paddingLeft: '12px' }}>
+                    {s.heading}
+                  </h2>
+                  {s.paragraphs.map((p, i) => (
+                    <p key={i} style={{ fontSize: '14.5px', lineHeight: 1.8, color: '#e2e8f0', margin: '0 0 12px', wordBreak: 'keep-all' }}>{p}</p>
+                  ))}
+                  {s.bullets && (
+                    <ul style={{ margin: '8px 0 0', padding: '14px 18px 14px 32px', background: '#141d31', borderRadius: '12px', border: '1px solid #24324d', fontSize: '14px', lineHeight: 1.8, color: '#cbd5e1' }}>
+                      {s.bullets.map((b) => <li key={b} style={{ marginBottom: '4px' }}>{b}</li>)}
+                    </ul>
+                  )}
+                </section>
               ))}
-              {s.bullets && (
-                <ul style={{ margin: '4px 0 0', paddingLeft: 20, fontSize: 14, lineHeight: 1.8, color: '#334155' }}>
-                  {s.bullets.map((b) => <li key={b}>{b}</li>)}
-                </ul>
-              )}
+            </article>
+
+            <section style={{ background: '#0f1626', border: '1px solid #1e293b', borderRadius: '16px', padding: '22px 20px' }}>
+              <h2 style={{ fontSize: '16px', fontWeight: 900, margin: '0 0 12px', color: '#ffffff' }}>서울 주요 구별 출장마사지 안내 바로가기</h2>
+              <div className="abam-sub-pills-grid">
+                {DISTRICTS.map((d) => (
+                  <Link
+                    key={d.gu}
+                    href={`/seo/${encodeURIComponent(hubKeywordFor(d))}`}
+                    style={{
+                      color: '#e2e8f0',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                      padding: '8px 6px',
+                      background: '#141d31',
+                      border: '1px solid #24324d',
+                      borderRadius: '8px',
+                      textAlign: 'center',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    {d.short}출장마사지
+                  </Link>
+                ))}
+              </div>
             </section>
-          ))}
-        </article>
-
-        <section style={{ marginTop: 28, padding: '16px', background: '#f8fafc', borderRadius: 12, border: '1px solid #e2e8f0' }}>
-          <h2 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 6px' }}>서울·경기 출장마사지·출장안마 예약</h2>
-          <p style={{ fontSize: 13, lineHeight: 1.7, color: '#475569', margin: '0 0 10px' }}>
-            서울·경기 전역 자택·호텔 방문 · 예약 18:00부터 · 출발 19:00부터 · 마지막 예약 05:00 마감 · 프라이빗 1:1 케어
-          </p>
-          <a href="tel:010-6607-2239" style={{ display: 'inline-block', background: '#0f172a', color: '#fff', padding: '10px 16px', borderRadius: 8, fontWeight: 800, fontSize: 13 }}>
-            전화 예약 010-6607-2239
-          </a>
-        </section>
-
-        <section style={{ marginTop: 24 }}>
-          <h2 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 8px' }}>함께 보면 좋은 가이드</h2>
-          <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14, lineHeight: 1.9 }}>
-            {others.map((o) => (
-              <li key={o.slug}><Link href={`/guide/${o.slug}`} style={{ color: '#1a0dab' }}>{o.title}</Link></li>
-            ))}
-          </ul>
-        </section>
-
-        <section style={{ marginTop: 22 }}>
-          <h2 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 8px' }}>서울 지역별 출장마사지</h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 12px', fontSize: 13 }}>
-            {DISTRICTS.map((d) => (
-              <Link key={d.gu} href={`/seo/${encodeURIComponent(hubKeywordFor(d))}`} style={{ color: '#1a0dab' }}>
-                {d.short}출장마사지
-              </Link>
-            ))}
           </div>
-        </section>
+
+          {/* 우측 스티키 예약 & 연관 가이드 사이드바 */}
+          <aside className="abam-sub-sticky-side" style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            <div style={{ background: 'linear-gradient(180deg, #10192e 0%, #0b1120 100%)', border: '1.5px solid rgba(238,193,75,0.42)', borderRadius: '16px', padding: '20px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 800, color: '#34d399', marginBottom: '6px' }}>🛡️ 선입금 0원 · 100% 대면결제</div>
+              <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '0 0 8px' }}>서울·경기·인천 실시간 예약</h3>
+              <p style={{ fontSize: '13px', lineHeight: 1.65, color: '#cbd5e1', margin: '0 0 14px', wordBreak: 'keep-all' }}>
+                매일 18:00 ~ 익일 05:00 운영. 자택·오피스텔·호텔 25~35분 내 신속 방문합니다.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <button
+                  type="button"
+                  data-abam-open-modal="true"
+                  style={{ height: '46px', width: '100%', borderRadius: '10px', border: 'none', background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)', color: '#080c16', fontWeight: 900, fontSize: '14px', cursor: 'pointer' }}
+                >
+                  💬 문자 간편예약 양식 열기
+                </button>
+                <a
+                  href="tel:010-6607-2239"
+                  style={{ height: '44px', width: '100%', borderRadius: '10px', border: '1px solid #34d399', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', fontWeight: 900, fontSize: '14px', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                >
+                  📞 전화 예약 010-6607-2239
+                </a>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+                  <a
+                    href="/vcard"
+                    style={{ height: '36px', borderRadius: '8px', border: '1px solid #334155', background: '#131d31', color: '#e2e8f0', fontWeight: 800, fontSize: '11.5px', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                  >
+                    📱 연락처 1초 저장
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ background: '#0f1626', border: '1px solid #1e293b', borderRadius: '16px', padding: '18px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: 900, color: '#ffffff', margin: '0 0 10px' }}>함께 보면 좋은 가이드</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {others.map((o) => (
+                  <Link
+                    key={o.slug}
+                    href={`/guide/${o.slug}`}
+                    style={{
+                      color: '#cbd5e1',
+                      fontSize: '13px',
+                      fontWeight: 700,
+                      lineHeight: 1.45,
+                      textDecoration: 'none',
+                      padding: '10px 12px',
+                      background: '#141d31',
+                      border: '1px solid #24324d',
+                      borderRadius: '10px',
+                    }}
+                  >
+                    {o.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
       </main>
 
-      {/* 하단 고정 전화/문자 예약 바 */}
       <AbamBottomBookingBar smsMessage={`[아밤 가이드 문의 - ${g.title}] 코스 및 예약 문의드립니다.`} />
     </div>
   );

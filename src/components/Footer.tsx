@@ -29,8 +29,12 @@ export default function Footer() {
             <div>
               <div style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', marginBottom: '12px' }}>서비스 바로가기</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
+                <Link href="/keywords" style={{ color: '#0284c7', fontWeight: 700, textDecoration: 'none' }}>수도권 500개 지역 디렉토리</Link>
+                <Link href="/seo/테헤란로출장마사지" style={{ color: '#475569', textDecoration: 'none' }}>테헤란로·강남대로 출장마사지</Link>
+                <Link href="/seo/판교역로출장마사지" style={{ color: '#475569', textDecoration: 'none' }}>판교·동탄대로 출장마사지</Link>
+                <Link href="/seo/콘래드호텔출장마사지" style={{ color: '#475569', textDecoration: 'none' }}>5성급 호텔 인룸 케어</Link>
+                <Link href="/seo/반포자이출장마사지" style={{ color: '#475569', textDecoration: 'none' }}>수도권 대단지 아파트 홈케어</Link>
                 <Link href="/business" style={{ color: '#475569', textDecoration: 'none' }}>전국 매장 디렉토리</Link>
-                <Link href="/partnership" style={{ color: '#475569', textDecoration: 'none' }}>배너 광고 상품 안내</Link>
                 <Link href="/community" style={{ color: '#475569', textDecoration: 'none' }}>자주 묻는 질문 (FAQ)</Link>
               </div>
             </div>

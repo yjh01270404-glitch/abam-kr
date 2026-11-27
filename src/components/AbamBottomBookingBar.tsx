@@ -53,14 +53,21 @@ export default function AbamBottomBookingBar({
 
   const cleanPhone = phone.replace(/[^0-9]/g, '') || '01066072239';
 
+  const defaultSmsMsg = isLateNight
+    ? '[아밤 심야예약] 지금 바로 방문 가능한가요? 도착 예상시간과 가능한 코스 안내 부탁드립니다.'
+    : '[아밤 예약문의] 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
+  const isIOSUser = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  const smsDirectSep = isIOSUser ? '&body=' : '?body=';
+  const directSmsUrl = `sms:${cleanPhone}${smsDirectSep}${encodeURIComponent(defaultSmsMsg)}`;
+
   useEffect(() => {
     const checkKst = () => {
       const now = new Date();
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const kst = new Date(utc + (9 * 3600000));
       const h = kst.getHours();
-      setIsOpenNow(h >= 18 || h < 4);
-      setIsLateNight(h >= 2 && h < 4);
+      setIsOpenNow(h >= 18 || h < 5);
+      setIsLateNight(h >= 2 && h < 5);
     };
     checkKst();
     const timer = setInterval(checkKst, 60000);
@@ -147,91 +154,50 @@ export default function AbamBottomBookingBar({
           zIndex: 99999,
         }}
       >
-        {/* 상하 분리형 실시간 영업/배차 상태 안내 (모바일 2줄 깔끔 배치) */}
+        {/* 실시간 배차/영업 상태 안내 (1줄 초슬림 컴팩트) */}
         <div
           style={{
-            maxWidth: '680px',
-            margin: '0 auto 6px',
+            maxWidth: '600px',
+            margin: '0 auto 5px',
             display: 'flex',
-            flexDirection: 'column',
-            gap: '2px',
-            padding: '0 2px',
-            fontSize: '12px',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '0 4px',
+            fontSize: '11px',
             fontWeight: 800,
           }}
         >
-          {/* 상단 1행: 실시간 배차/접수 상태 */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minHeight: '18px' }}>
-            {isLateNight ? (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#34d399', fontWeight: 900, fontSize: '12px', whiteSpace: 'nowrap' }}>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    backgroundColor: '#10b981',
-                    boxShadow: '0 0 10px #10b981',
-                    flexShrink: 0,
-                  }}
-                />
-                ⚡ [심야 긴급배차] 새벽 04:00까지 예약 접수
-              </span>
-            ) : isOpenNow ? (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#34d399', fontWeight: 900, fontSize: '12px', whiteSpace: 'nowrap' }}>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    backgroundColor: '#10b981',
-                    boxShadow: '0 0 10px #10b981',
-                    flexShrink: 0,
-                  }}
-                />
-                🟢 [실시간 즉시 이용 가능] 배차 대기중
-              </span>
-            ) : (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#fbbf24', fontWeight: 900, fontSize: '12px', whiteSpace: 'nowrap' }}>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    width: '7px',
-                    height: '7px',
-                    borderRadius: '50%',
-                    backgroundColor: '#f59e0b',
-                    boxShadow: '0 0 8px #f59e0b',
-                    flexShrink: 0,
-                  }}
-                />
-                🌙 영업시간 안내 (매일 저녁 18:00 ~ 새벽 04:00)
-              </span>
-            )}
-          </div>
-
-          {/* 하단 2행: 영업 시간 / 도착 보장 안내 */}
-          <div style={{ display: 'flex', alignItems: 'center', paddingLeft: '13px', minHeight: '16px' }}>
-            <span style={{ color: '#eec14b', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap' }}>
-              {isLateNight
-                ? '🚨 지금 예약 시 20~25분 내 도착 · 🤫 100% 무음 문자접수'
-                : isOpenNow
-                ? '⚡ 선입금 0원 · 100% 대면결제 · 30분 도착 보장'
-                : '전원 20대 관리사 · 선입금 0원 · 100% 대면결제'}
-            </span>
-          </div>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: '#34d399', whiteSpace: 'nowrap' }}>
+            <span
+              style={{
+                display: 'inline-block',
+                width: '7px',
+                height: '7px',
+                borderRadius: '50%',
+                backgroundColor: '#10b981',
+                boxShadow: '0 0 8px #10b981',
+                flexShrink: 0,
+              }}
+            />
+            {isLateNight ? '⚡ [심야 긴급배차] 05시까지 접수' : isOpenNow ? '🟢 [실시간 즉시이용] 25~35분 도착' : '🌙 영업시간 18:00~05:00'}
+          </span>
+          <span style={{ color: '#eec14b', fontSize: '10.5px', fontWeight: 700, whiteSpace: 'nowrap' }}>
+            선입금 0원 · 100% 대면결제
+          </span>
         </div>
 
+        {/* 고정 하단바 상·하 3줄 수직 정렬 (좌우 분산 방지) */}
         <div
           style={{
-            maxWidth: '680px',
+            maxWidth: '600px',
             margin: '0 auto',
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '8px',
-            alignItems: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '5px',
+            width: '100%',
           }}
         >
+          {/* 1줄 (상단): 간편 양식 문자예약 */}
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
@@ -240,22 +206,25 @@ export default function AbamBottomBookingBar({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
-              height: '48px',
+              height: '40px',
+              width: '100%',
               background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
-              boxShadow: '0 2px 12px rgba(238, 193, 75, 0.4)',
-              color: '#0f172a',
-              borderRadius: '10px',
+              boxShadow: '0 2px 8px rgba(238, 193, 75, 0.35)',
+              color: '#080C16',
+              borderRadius: '8px',
               fontWeight: 900,
-              fontSize: '15px',
+              fontSize: '14px',
               letterSpacing: '-0.3px',
               border: 'none',
               cursor: 'pointer',
+              whiteSpace: 'nowrap',
             }}
           >
-            <span>💬</span>
-            <span>{isLateNight ? '문자 빠른예약' : smsLabel}</span>
+            <span style={{ fontSize: '16px' }}>📋</span>
+            <span>간편 양식 문자예약 (코스·주소 원터치 접수)</span>
           </button>
 
+          {/* 2줄 (하단): 직통 전화 연결 */}
           <a
             href={`tel:${cleanPhone}`}
             onClick={() => {
@@ -275,20 +244,22 @@ export default function AbamBottomBookingBar({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
-              height: '48px',
-              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-              border: '1px solid #34d399',
+              height: '40px',
+              width: '100%',
+              background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+              border: '1px solid #34D399',
               color: '#ffffff',
-              boxShadow: '0 2px 12px rgba(16, 185, 129, 0.4)',
-              borderRadius: '10px',
+              boxShadow: '0 2px 8px rgba(16, 185, 129, 0.35)',
+              borderRadius: '8px',
               fontWeight: 900,
-              fontSize: '15px',
+              fontSize: '14px',
               letterSpacing: '-0.3px',
               textDecoration: 'none',
+              whiteSpace: 'nowrap',
             }}
           >
-            <span>📞</span>
-            <span>{isLateNight ? '지금 즉시 통화' : callLabel}</span>
+            <span style={{ fontSize: '16px' }}>📞</span>
+            <span>24시 직통 전화연결 (010-6607-2239)</span>
           </a>
         </div>
       </aside>
@@ -319,7 +290,7 @@ export default function AbamBottomBookingBar({
           />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25 }}>
             <span style={{ fontSize: '11.5px', fontWeight: 900, color: isOpenNow ? '#34d399' : '#fbbf24', whiteSpace: 'nowrap' }}>
-              {isOpenNow ? '실시간 즉시 배차 대기중' : '영업시간: 매일 18:00~04:00'}
+              {isOpenNow ? '실시간 즉시 배차 대기중' : '영업시간: 매일 18:00~05:00'}
             </span>
             <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#cbd5e1', whiteSpace: 'nowrap' }}>
               선입금 0원 · 100% 대면결제
@@ -334,7 +305,7 @@ export default function AbamBottomBookingBar({
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '6px',
+            gap: '5px',
             height: '42px',
             padding: '0 16px',
             background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
@@ -348,8 +319,8 @@ export default function AbamBottomBookingBar({
             boxShadow: '0 4px 14px rgba(238, 193, 75, 0.35)',
           }}
         >
-          <span>💬</span>
-          <span>문자 간편예약</span>
+          <span>📋</span>
+          <span>양식 문자예약</span>
         </button>
 
         <a
@@ -358,7 +329,7 @@ export default function AbamBottomBookingBar({
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '6px',
+            gap: '5px',
             height: '42px',
             padding: '0 16px',
             background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',

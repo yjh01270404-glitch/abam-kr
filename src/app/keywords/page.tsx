@@ -3,16 +3,17 @@ import Link from 'next/link';
 import { INDEXABLE_KEYWORDS } from '../../lib/seo-keywords';
 import AbamBrandLogo from '../../components/AbamBrandLogo';
 import AbamBottomBookingBar from '../../components/AbamBottomBookingBar';
+import RegionLiveStatusBanner from '../../components/RegionLiveStatusBanner';
 
 export const metadata: Metadata = {
   title: '서울·경기·인천 수도권 전 지역 500여 거점 출장마사지 · 출장홈타이 안내 | Abam.kr',
-  description: '서울 25개 자치구, 경기 남부·북부 28개 시·군, 인천·부천 전역 1:1 방문 맞춤 케어. 자택·오피스텔·호텔 20~30분 내 신속 방문. 선입금 0원 100% 현장 대면결제.',
+  description: '서울 25개 자치구, 경기 남부·북부 28개 시·군, 인천·부천 전역 1:1 방문 맞춤 케어. 자택·오피스텔·호텔 20~30분 내 신속 방문. 선입금 0원 100% 대면결제.',
   keywords: '출장마사지,서울출장마사지,경기출장마사지,인천출장마사지,강남출장마사지,수원출장마사지,분당출장마사지,일산출장마사지,부천출장마사지,호텔출장마사지,출장홈타이,선입금없는출장마사지,24시출장마사지,Abam.kr',
   alternates: { canonical: 'https://abam.kr/keywords' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
   openGraph: {
     title: '서울·경기·인천 수도권 전 지역 500여 거점 출장마사지 · 출장홈타이 안내 | Abam.kr',
-    description: '서울·경기·인천 전역 자택·호텔 1:1 방문 맞춤 케어. 100% 현장 후불제.',
+    description: '서울·경기·인천 전역 자택·호텔 1:1 방문 맞춤 케어. 100% 대면결제.',
     url: 'https://abam.kr/keywords',
     siteName: 'Abam.kr',
     locale: 'ko_KR',
@@ -62,11 +63,23 @@ const GROUPS: Group[] = [
   },
   {
     label: '코스 및 테마별 방문 홈케어',
-    keys: ['스페셜', '아로마', '타이', '오일', '감성', 'VIP', '천연', '정통', '전신', '딥티슈', '커플', '남성', '1인샵', '림프', '경락', '지압', '스트레칭', '홈케어', '홈타이'],
+    keys: ['스페셜', '아로마', '타이', '오일', '감성', 'VIP', '천연', '정통', '전신', '딥티슈', '남성', '1인샵', '림프', '경락', '지압', '스트레칭', '홈케어', '홈타이'],
   },
   {
     label: '방문 장소 및 시간대별 특화',
-    keys: ['호텔', '자택', '원룸', '오피스텔', '심야', '야간', '24시', '후불', '선입금', '새벽'],
+    keys: ['호텔', '자택', '원룸', '오피스텔', '심야', '야간', '24시', '대면결제', '선입금', '새벽'],
+  },
+  {
+    label: '신주소 주요 도로명 (대로·로) 직통 배차',
+    keys: ['테헤란로', '강남대로', '도산대로', '서초대로', '반포대로', '올림픽로', '마포대로', '여의대로', '판교역로', '동탄대로', '고덕국제대로', '백석로'],
+  },
+  {
+    label: '수도권 5성급·특급 호텔 인룸 케어',
+    keys: ['콘래드', '신라호텔', '조선팰리스', '시그니엘', '롯데호텔', '포시즌스', '그랜드하얏트', '인터컨티넨탈', 'JW메리어트', '페어몬트', '소피텔', '안다즈', '워커힐'],
+  },
+  {
+    label: '서울·경기 랜드마크 아파트 및 럭셔리 빌라',
+    keys: ['반포자이', '아크로리버파크', '원베일리', '타워팰리스', '나인원한남', '한남더힐', '유엔빌리지', '아크로서울포레스트', '트리마제', '헬리오시티'],
   },
 ];
 
@@ -92,127 +105,168 @@ export default function KeywordsPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0e1a', color: '#f8fafc', fontFamily: '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif', WebkitFontSmoothing: 'antialiased' }}>
+    <div style={{ minHeight: '100vh', background: '#080c16', color: '#f8fafc', fontFamily: '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", sans-serif', WebkitFontSmoothing: 'antialiased' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* 1. 상단 클린 헤더 */}
-      <header style={{ background: '#0f172a', borderBottom: '1px solid #1e293b', position: 'sticky', top: 0, zIndex: 50 }}>
-        <div style={{ maxWidth: '720px', margin: '0 auto', padding: '11px 16px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-            <AbamBrandLogo size="compact" />
-            <Link href="/" style={{ fontSize: '12px', color: '#0a0e17', fontWeight: 800, textDecoration: 'none', padding: '5px 12px', borderRadius: '6px', backgroundColor: '#c59b27' }}>
+      <header style={{ background: 'rgba(8,12,22,0.96)', backdropFilter: 'blur(14px)', borderBottom: '1px solid #1e293b', position: 'sticky', top: 0, zIndex: 50 }}>
+        <div className="abam-sub-header-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <AbamBrandLogo size="header" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Link href="/guide" style={{ fontSize: '13px', color: '#cbd5e1', textDecoration: 'none', padding: '6px 11px', borderRadius: '8px', backgroundColor: '#141c2e', border: '1px solid #28354d' }}>
+              이용가이드
+            </Link>
+            <Link href="/" style={{ fontSize: '13px', color: '#080c16', fontWeight: 900, textDecoration: 'none', padding: '6px 12px', borderRadius: '8px', background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)' }}>
               메인홈 바로가기
             </Link>
           </div>
-
-          <nav aria-label="breadcrumb">
-            <ol style={{ display: 'flex', gap: '6px', listStyle: 'none', margin: 0, padding: 0, fontSize: '11.5px', color: '#94a3b8' }}>
-              <li><Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>홈</Link></li>
-              <li>›</li>
-              <li style={{ color: '#c59b27', fontWeight: 800 }}>전체 서비스 지역 디렉토리</li>
-            </ol>
-          </nav>
         </div>
       </header>
 
-      {/* 2. 메인 컨테이너 */}
-      <main style={{ maxWidth: '720px', margin: '14px auto', background: '#0d1322', borderRadius: '12px', border: '1px solid #1e293b', padding: '18px 16px 110px' }}>
-        <section style={{ padding: '8px 0 16px', borderBottom: '1px solid #1e293b' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 800, color: '#c59b27', backgroundColor: 'rgba(197, 155, 39, 0.12)', border: '1px solid rgba(197, 155, 39, 0.3)', padding: '4px 10px', borderRadius: '6px', marginBottom: '10px' }}>
-            ★ 서울·경기·인천 320개 전 지역 · 30~40분 내 신속 방문 · 100% 현장 대면결제
+      <RegionLiveStatusBanner hubName="서울·경기·인천 전 지역" />
+
+      {/* 2. 메인 컨테이너 (PC 1180px 다단 그리드 / 모바일 1단) */}
+      <main className="abam-sub-container">
+        <nav aria-label="breadcrumb" style={{ marginBottom: '16px' }}>
+          <ol style={{ display: 'flex', gap: '6px', listStyle: 'none', margin: 0, padding: 0, fontSize: '12.5px', color: '#94a3b8' }}>
+            <li><Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>홈</Link></li>
+            <li>›</li>
+            <li style={{ color: '#eec14b', fontWeight: 800 }}>전체 서비스 지역 디렉토리</li>
+          </ol>
+        </nav>
+
+        <section className="abam-sub-hero-2col" style={{ padding: '26px 24px', background: 'linear-gradient(180deg, #0f1626 0%, #0b101d 100%)', borderRadius: '18px', border: '1px solid #1e293b', marginBottom: '28px' }}>
+          <div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 800, color: '#fde047', backgroundColor: 'rgba(238, 193, 75, 0.14)', border: '1px solid rgba(238, 193, 75, 0.35)', padding: '5px 12px', borderRadius: '999px', marginBottom: '12px' }}>
+              ★ 서울·경기·인천 전 지역 · 25~35분 신속 방문 · 100% 대면결제
+            </div>
+
+            <h1 style={{ fontSize: 'clamp(22px, 2.5vw, 30px)', fontWeight: 900, margin: '0 0 10px 0', lineHeight: 1.35, color: '#ffffff', wordBreak: 'keep-all' }}>
+              수도권 전체 출장마사지 · 출장홈타이 서비스 지역 디렉토리
+            </h1>
+
+            <p style={{ fontSize: '14.5px', lineHeight: 1.7, color: '#cbd5e1', margin: 0, wordBreak: 'keep-all' }}>
+              계신 지역을 선택하시면 주요 권역 배차 안내와 정찰제 코스 요금표(타이 60분 8만 원~, 아로마 60분 9만 원~, 스페셜 90분 12만 원~)를 확인하실 수 있습니다. 선입금 및 예약금이 전혀 없는 100% 대면결제 시스템으로 안전하게 이용하세요.
+            </p>
           </div>
 
-          <h1 style={{ fontSize: '21px', fontWeight: 900, margin: '0 0 8px 0', lineHeight: 1.35, color: '#ffffff' }}>
-            수도권 전체 출장마사지 · 출장홈타이 서비스 지역
-          </h1>
-
-          <p style={{ fontSize: '13.5px', lineHeight: 1.65, color: '#94a3b8', margin: 0, wordBreak: 'keep-all' }}>
-            계신 지역을 선택하시면 주요 권역 배차 안내와 정찰제 코스 요금표(타이 60분 8만 원~, 아로마 60분 9만 원~, 스페셜 60분 10만 원~)를 확인하실 수 있습니다. 선입금 및 예약금이 전혀 없는 100% 현장 후불제 시스템으로 안전하게 이용하세요.
-          </p>
+          <div style={{ background: '#0b1120', border: '1.5px solid rgba(238, 193, 75, 0.35)', borderRadius: '14px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
+            <div>
+              <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '3px' }}>수도권 통합 배차 콜센터 (매일 18:00~05:00)</div>
+              <div style={{ fontSize: '24px', fontWeight: 900, color: '#eec14b' }}>{PHONE_NUM}</div>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <button
+                type="button"
+                data-abam-open-modal="true"
+                style={{ height: '44px', borderRadius: '9px', border: 'none', background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)', color: '#080c16', fontWeight: 900, fontSize: '13.5px', cursor: 'pointer' }}
+              >
+                💬 문자 간편예약
+              </button>
+              <a
+                href="tel:01066072239"
+                style={{ height: '44px', borderRadius: '9px', border: '1px solid #34d399', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', fontWeight: 900, fontSize: '13.5px', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                📞 전화 즉시예약
+              </a>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <a
+                href="/vcard"
+                style={{ height: '38px', borderRadius: '8px', border: '1px solid #334155', background: '#131d31', color: '#e2e8f0', fontWeight: 800, fontSize: '12px', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                📱 연락처 1초 저장
+              </a>
+            </div>
+          </div>
         </section>
 
-        {/* 수도권 4대 핵심 권역 바로가기 */}
-        <section style={{ padding: '16px 0', borderBottom: '1px solid #1e293b' }}>
-          <div style={{ fontSize: '14px', fontWeight: 800, color: '#c59b27', marginBottom: '10px' }}>
-            권역별 가이드
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+        {/* 수도권 4대 핵심 권역 바로가기 (PC 4열 / 모바일 2열) */}
+        <section style={{ marginBottom: '32px' }}>
+          <h2 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '0 0 14px 0', borderLeft: '4px solid #eec14b', paddingLeft: '12px' }}>
+            수도권 4대 권역 핵심 허브
+          </h2>
+          <div className="abam-sub-grid-4col">
             <Link
               href="/regions/seoul"
               style={{
                 textDecoration: 'none',
-                background: '#161f33',
+                background: '#0f1626',
                 border: '1px solid #1e293b',
                 color: '#ffffff',
-                padding: '12px',
-                borderRadius: '8px',
+                padding: '18px 16px',
+                borderRadius: '14px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '3px',
+                justifyContent: 'space-between',
+                gap: '6px',
               }}
             >
-              <strong style={{ fontSize: '14px', color: '#c59b27' }}>서울 25개 자치구 →</strong>
-              <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>강남·서초·송파·마포·영등포·용산 전역</span>
+              <strong style={{ fontSize: '15.5px', color: '#fde047' }}>서울 25개 자치구 →</strong>
+              <span style={{ fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>강남·서초·송파·마포·영등포·용산 전역</span>
             </Link>
 
             <Link
               href="/regions/gyeonggi-south"
               style={{
                 textDecoration: 'none',
-                background: '#161f33',
+                background: '#0f1626',
                 border: '1px solid #1e293b',
                 color: '#ffffff',
-                padding: '12px',
-                borderRadius: '8px',
+                padding: '18px 16px',
+                borderRadius: '14px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '3px',
+                justifyContent: 'space-between',
+                gap: '6px',
               }}
             >
-              <strong style={{ fontSize: '14px', color: '#c59b27' }}>경기 남부 권역 →</strong>
-              <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>수원·분당·판교·동탄·평택·용인·안양</span>
+              <strong style={{ fontSize: '15.5px', color: '#fde047' }}>경기 남부 권역 →</strong>
+              <span style={{ fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>수원·분당·판교·동탄·평택·용인·안양</span>
             </Link>
 
             <Link
               href="/regions/gyeonggi-north"
               style={{
                 textDecoration: 'none',
-                background: '#161f33',
+                background: '#0f1626',
                 border: '1px solid #1e293b',
                 color: '#ffffff',
-                padding: '12px',
-                borderRadius: '8px',
+                padding: '18px 16px',
+                borderRadius: '14px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '3px',
+                justifyContent: 'space-between',
+                gap: '6px',
               }}
             >
-              <strong style={{ fontSize: '14px', color: '#c59b27' }}>경기 북부 권역 →</strong>
-              <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>일산·고양·파주·의정부·남양주·구리</span>
+              <strong style={{ fontSize: '15.5px', color: '#fde047' }}>경기 북부 권역 →</strong>
+              <span style={{ fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>일산·고양·파주·의정부·남양주·구리</span>
             </Link>
 
             <Link
               href="/regions/incheon-bucheon"
               style={{
                 textDecoration: 'none',
-                background: '#161f33',
+                background: '#0f1626',
                 border: '1px solid #1e293b',
                 color: '#ffffff',
-                padding: '12px',
-                borderRadius: '8px',
+                padding: '18px 16px',
+                borderRadius: '14px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '3px',
+                justifyContent: 'space-between',
+                gap: '6px',
               }}
             >
-              <strong style={{ fontSize: '14px', color: '#c59b27' }}>인천·부천 권역 →</strong>
-              <span style={{ fontSize: '11.5px', color: '#94a3b8' }}>부평·송도·청라·구월·부천 중동·상동</span>
+              <strong style={{ fontSize: '15.5px', color: '#fde047' }}>인천·부천 권역 →</strong>
+              <span style={{ fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>부평·송도·청라·구월·부천 중동·상동</span>
             </Link>
           </div>
         </section>
 
-        {/* 320개 전체 지역 및 키워드 링크 리스트 */}
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
+        {/* 전체 지역 및 키워드 링크 카드 그리드 (PC 2열 균등 카드 / 모바일 1열) */}
+        <div className="abam-sub-grid-2col">
           {GROUPS.map((g, idx) => {
             const matched = ALL_POOL.filter(kw => g.keys.some(k => kw.includes(k)));
             const unique = Array.from(new Set(matched));
@@ -221,17 +275,17 @@ export default function KeywordsPage() {
             if (unique.length === 0) return null;
 
             return (
-              <section key={idx} style={{ padding: '16px 0', borderBottom: '1px solid #1e293b' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                  <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+              <section key={idx} style={{ padding: '20px', background: '#0f1626', border: '1px solid #1e293b', borderRadius: '16px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', paddingBottom: '10px', borderBottom: '1px solid #1e293b' }}>
+                  <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#ffffff', margin: 0 }}>
                     {g.label}
                   </h2>
-                  <span style={{ fontSize: '11.5px', color: '#c59b27', fontWeight: 700, backgroundColor: 'rgba(197, 155, 39, 0.1)', padding: '2px 8px', borderRadius: '4px' }}>
-                    {unique.length}개 세부 안내
+                  <span style={{ fontSize: '11.5px', color: '#eec14b', fontWeight: 800, backgroundColor: 'rgba(238, 193, 75, 0.12)', padding: '3px 9px', borderRadius: '999px' }}>
+                    {unique.length}개 안내
                   </span>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 8px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
                   {unique.map((kw, kIdx) => {
                     const slug = encodeURIComponent(kw.replace(/\s+/g, '-'));
                     return (
@@ -242,11 +296,10 @@ export default function KeywordsPage() {
                           fontSize: '12.5px',
                           color: '#e2e8f0',
                           textDecoration: 'none',
-                          padding: '5px 9px',
-                          backgroundColor: '#161f33',
-                          border: '1px solid #1e293b',
-                          borderRadius: '6px',
-                          transition: 'background-color 0.15s ease',
+                          padding: '6px 10px',
+                          backgroundColor: '#162033',
+                          border: '1px solid #24324d',
+                          borderRadius: '7px',
                         }}
                       >
                         {kw}
@@ -258,21 +311,20 @@ export default function KeywordsPage() {
             );
           })}
 
-          {/* Any remaining keywords in pool not matched above */}
           {(() => {
             const leftovers = ALL_POOL.filter(k => !allGroupKeys.has(k));
             if (leftovers.length === 0) return null;
             return (
-              <section style={{ padding: '16px 0', borderBottom: '1px solid #1e293b' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                  <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+              <section style={{ padding: '20px', background: '#0f1626', border: '1px solid #1e293b', borderRadius: '16px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', paddingBottom: '10px', borderBottom: '1px solid #1e293b' }}>
+                  <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#ffffff', margin: 0 }}>
                     추가 추천 지역 및 테마
                   </h2>
-                  <span style={{ fontSize: '11.5px', color: '#c59b27', fontWeight: 700 }}>
-                    {leftovers.length}개 세부 안내
+                  <span style={{ fontSize: '11.5px', color: '#eec14b', fontWeight: 800, backgroundColor: 'rgba(238, 193, 75, 0.12)', padding: '3px 9px', borderRadius: '999px' }}>
+                    {leftovers.length}개 안내
                   </span>
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 8px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
                   {leftovers.map((kw, kIdx) => {
                     const slug = encodeURIComponent(kw.replace(/\s+/g, '-'));
                     return (
@@ -283,10 +335,10 @@ export default function KeywordsPage() {
                           fontSize: '12.5px',
                           color: '#e2e8f0',
                           textDecoration: 'none',
-                          padding: '5px 9px',
-                          backgroundColor: '#161f33',
-                          border: '1px solid #1e293b',
-                          borderRadius: '6px',
+                          padding: '6px 10px',
+                          backgroundColor: '#162033',
+                          border: '1px solid #24324d',
+                          borderRadius: '7px',
                         }}
                       >
                         {kw}
@@ -300,10 +352,10 @@ export default function KeywordsPage() {
         </div>
 
         {/* 푸터 */}
-        <footer style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #1e293b', fontSize: '11.5px', color: '#94a3b8', lineHeight: 1.65 }}>
+        <footer style={{ marginTop: '32px', paddingTop: '20px', borderTop: '1px solid #1e293b', fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.7 }}>
           <div><strong style={{ color: '#ffffff' }}>아밤 (Abam.kr)</strong> · 서울·경기·인천 1:1 방문 홈케어 공식 포털</div>
-          <div>예약 및 상담 직통: {PHONE_NUM} · 18:00 예약 접수 · 19:00 출발 · 05:00 마감</div>
-          <div>투명 정찰 요금제: A코스(로얄 타이) · B코스(힐링 아로마) · C코스(로얄 VIP) (60분 / 90분 / 120분) · 100% 현장 대면결제</div>
+          <div>예약 및 상담 직통: {PHONE_NUM} · 매일 18:00 ~ 익일 05:00 운영</div>
+          <div>투명 정찰 요금제: A코스(로얄 타이 60/90/120분) · B코스(힐링 아로마 60/90/120분) · C코스(스페셜 건식타이+힐링아로마 90/120분) · 100% 대면결제</div>
         </footer>
       </main>
 

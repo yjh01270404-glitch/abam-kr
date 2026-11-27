@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { fireAbamConversion } from '../lib/ads-config';
+import AbamCourseDropdown from './AbamCourseDropdown';
 
 interface Props {
   isOpen: boolean;
@@ -73,8 +74,8 @@ export default function AbamBookingGuideModal({
       const utc = now.getTime() + now.getTimezoneOffset() * 60000;
       const kstDate = new Date(utc + 9 * 3600000);
       const h = kstDate.getHours();
-      setIsOpenNow(h >= 18 || h < 4);
-      setIsLateNight(h >= 0 && h < 4);
+      setIsOpenNow(h >= 18 || h < 5);
+      setIsLateNight(h >= 0 && h < 5);
     };
     checkKst();
   }, [isOpen]);
@@ -135,9 +136,13 @@ export default function AbamBookingGuideModal({
     const lines = [
       '[아밤 문자예약]',
       `• 코스: ${course}`,
-      `• 주소(호수): ${cleanAddr}`,
-      `• 결제방식: ${finalPay} (100% 대면결제)`,
     ];
+    if (cleanAddr) {
+      lines.push(`• 주소(호수): ${cleanAddr}`);
+    } else {
+      lines.push('• 주소: 도착 주소는 문자 회신으로 안내');
+    }
+    lines.push(`• 결제방식: ${finalPay} (100% 대면결제)`);
     if (isHotelDetected) {
       lines.push('※ 숙박업소 1층 입구에서 픽업하겠습니다.');
     }
@@ -147,8 +152,13 @@ export default function AbamBookingGuideModal({
 
   const finalSummary = getSmsBody();
   const phone = '01066072239';
-  const sep = isIOS ? '&body=' : '?body=';
-  const nativeSmsHref = `sms:${phone}${sep}${encodeURIComponent(finalSummary)}`;
+  const getNativeSmsHref = () => {
+    const ua = typeof navigator !== 'undefined' ? (navigator.userAgent || '') : '';
+    const isApple = isIOS || /iPad|iPhone|iPod/.test(ua) || (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const sep = isApple ? '&body=' : '?body=';
+    return `sms:${phone}${sep}${encodeURIComponent(finalSummary)}`;
+  };
+  const nativeSmsHref = getNativeSmsHref();
 
   const logAbamInquiry = (method: string, summaryText: string) => {
     fireAbamConversion(method, 110000);
@@ -164,7 +174,7 @@ export default function AbamBookingGuideModal({
               method,
               course,
               placeType: isHotelDetected ? 'hotel' : 'home',
-              addr: cleanAddr,
+              addr: cleanAddr || '문자문의시 안내',
               pay: finalPay,
               summary: summaryText,
             }),
@@ -175,11 +185,6 @@ export default function AbamBookingGuideModal({
   };
 
   const handleProceedToConfirm = () => {
-    if (!cleanAddr || cleanAddr === (regionHint || '').trim() || !/\d/.test(cleanAddr)) {
-      setErrorMsg('방문하실 상세 주소와 호수(예: 역삼동 OO빌라 302호 / 신라스테이 804호)를 입력해 주세요.');
-      addrInputRef.current?.focus();
-      return;
-    }
     setErrorMsg(null);
     setSentNotice(false);
     setStep('confirm');
@@ -269,10 +274,10 @@ export default function AbamBookingGuideModal({
                 }}
               >
                 {isLateNight
-                  ? '⚡ 심야 실시간 배차중 (04시까지)'
+                  ? '⚡ 심야 실시간 배차중 (05시까지)'
                   : isOpenNow
                   ? '🟢 실시간 영업중 · 25~35분 도착'
-                  : '🌙 영업시간 18:00~04:00'}
+                  : '🌙 영업시간 18:00~05:00'}
               </span>
               <span
                 style={{
@@ -349,40 +354,12 @@ export default function AbamBookingGuideModal({
                   </label>
                   <span style={{ fontSize: '11px', fontWeight: 800, color: '#cbd5e1' }}>전원 20대 관리사 · 1:1 전담</span>
                 </div>
-                <select
-                  id="abam-modal-course"
-                  name="course"
+                <AbamCourseDropdown
                   value={course}
-                  onChange={(e) => setCourse(e.target.value)}
-                  style={{
-                    width: '100%',
-                    boxSizing: 'border-box',
-                    padding: '10px 11px',
-                    backgroundColor: '#1e293b',
-                    border: '1.5px solid #c59b27',
-                    borderRadius: '9px',
-                    color: '#ffffff',
-                    fontSize: '13.5px',
-                    fontWeight: 700,
-                    outline: 'none',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <optgroup label="── A코스 · 타이 건식 지압 ──">
-                    <option value="A코스 · 타이 60분 (8만)">A코스 · 타이 60분 — 80,000원</option>
-                    <option value="A코스 · 타이 90분 (10만)">A코스 · 타이 90분 — 100,000원 (추천)</option>
-                    <option value="A코스 · 타이 120분 (12만)">A코스 · 타이 120분 — 120,000원</option>
-                  </optgroup>
-                  <optgroup label="── B코스 · 힐링 아로마 스웨디시 ──">
-                    <option value="B코스 · 아로마 60분 (9만)">B코스 · 아로마 60분 — 90,000원</option>
-                    <option value="B코스 · 아로마 90분 (11만)">B코스 · 아로마 90분 — 110,000원 (BEST 인기1위)</option>
-                    <option value="B코스 · 아로마 120분 (14만)">B코스 · 아로마 120분 — 140,000원</option>
-                  </optgroup>
-                  <optgroup label="── C코스 · 스페셜 더블케어 (타이+아로마) ──">
-                    <option value="C코스 · 스페셜 90분 (12만)">C코스 · 스페셜 90분 — 120,000원 (VIP 추천)</option>
-                    <option value="C코스 · 스페셜 120분 (16만)">C코스 · 스페셜 120분 — 160,000원 (풀코스)</option>
-                  </optgroup>
-                </select>
+                  onChange={(val) => setCourse(val)}
+                  selectId="abam-modal-course"
+                  selectName="course"
+                />
               </div>
 
               {/* 2. 방문 주소 (호수까지) */}
@@ -439,8 +416,8 @@ export default function AbamBookingGuideModal({
                   }}
                   placeholder={
                     placeType === 'hotel'
-                      ? '예: 역삼동 신라스테이 804호 / OO모텔 502호 (호수까지)'
-                      : '예: 강남구 역삼동 123-45 OO빌라 302호 (호수까지)'
+                      ? '예: 역삼동 신라스테이 804호 / OO모텔 502호 (문자로 주셔도 무방)'
+                      : '예: 역삼동 OO빌라 302호 (문자로 주셔도 무방)'
                   }
                   style={{
                     width: '100%',
@@ -455,6 +432,27 @@ export default function AbamBookingGuideModal({
                     outline: 'none',
                   }}
                 />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '5px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setAddr('문자로 상세주소 전달')}
+                    style={{
+                      fontSize: '11px',
+                      color: '#93c5fd',
+                      backgroundColor: 'rgba(56,189,248,0.15)',
+                      border: '1px solid rgba(56,189,248,0.4)',
+                      borderRadius: '6px',
+                      padding: '3px 8px',
+                      cursor: 'pointer',
+                      fontWeight: 800,
+                    }}
+                  >
+                    💬 주소는 문자로 전달하기
+                  </button>
+                  <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                    입력을 원치 않으시면 비워두셔도 됩니다
+                  </span>
+                </div>
                 {/* 호텔·모텔 및 숙박업소 1층 입구 픽업 필수 표시 */}
                 <div
                   style={{
@@ -569,6 +567,28 @@ export default function AbamBookingGuideModal({
                 gap: '7px',
               }}
             >
+              <a
+                href={`sms:01066072239${isIOS ? '&body=' : '?body='}${encodeURIComponent(isLateNight ? '[아밤 심야예약] 지금 바로 방문 가능한가요? 도착 예상시간 안내 부탁드립니다.' : '[아밤 예약문의] 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
+                style={{
+                  width: '100%',
+                  height: '42px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  background: 'rgba(56, 189, 248, 0.14)',
+                  border: '1.5px solid #38bdf8',
+                  borderRadius: '10px',
+                  color: '#38bdf8',
+                  fontSize: '13.5px',
+                  fontWeight: 900,
+                  textDecoration: 'none',
+                  boxSizing: 'border-box',
+                }}
+              >
+                <span>⚡</span>
+                <span>[1초 직통] "지금 바로 가능한가요?" 문자 문의</span>
+              </a>
               <button
                 type="button"
                 onClick={handleProceedToConfirm}
@@ -629,6 +649,26 @@ export default function AbamBookingGuideModal({
                 아래 입력하신 내용을 확인하시고 <strong style={{ color: '#fde047' }}>[확인 · 문자 보내기]</strong>를 누르시면 예약 문자가 바로 준비됩니다.
               </p>
 
+              {isLateNight && (
+                <div
+                  style={{
+                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                    border: '1px solid #10b981',
+                    borderRadius: '8px',
+                    padding: '8px 11px',
+                    fontSize: '12px',
+                    color: '#6ee7b7',
+                    lineHeight: 1.4,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <span>🌙</span>
+                  <strong>심야 즉시 배차 가동 중: 전송 즉시 담당 기사가 배차되어 25~35분 내 신속 도착합니다.</strong>
+                </div>
+              )}
+
               <div
                 style={{
                   backgroundColor: '#0b1120',
@@ -647,7 +687,7 @@ export default function AbamBookingGuideModal({
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '7px' }}>
                   <span style={{ color: '#94a3b8', fontWeight: 700, flexShrink: 0 }}>방문 주소(호수)</span>
-                  <strong style={{ color: '#ffffff', textAlign: 'right' }}>{cleanAddr}</strong>
+                  <strong style={{ color: '#ffffff', textAlign: 'right' }}>{cleanAddr || '문자로 안내 예정'}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
                   <span style={{ color: '#94a3b8', fontWeight: 700, flexShrink: 0 }}>결제 방식</span>
