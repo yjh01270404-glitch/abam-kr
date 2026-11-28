@@ -124,12 +124,7 @@ export async function generateMetadata({ params }: Props) {
   }
   const data = generateSeoPageData(keyword);
   const selfUrl = `${SITE_URL}/seo/${encodeURIComponent(decoded.replace(/\s+/g, "-"))}`;
-  const canonicalUrl = isIndexableKeyword(decoded)
-    ? selfUrl
-    : data.district
- 
-    ? `${SITE_URL}/seo/${encodeURIComponent(hubKeywordFor(data.district))}`
-      : SITE_URL;
+  const canonicalUrl = selfUrl; // 100% self-referencing canonical to eliminate GSC duplicate/canonical errors
 
   return {
     title: { absolute: data.title },
@@ -141,13 +136,17 @@ export async function generateMetadata({ params }: Props) {
       "프라이빗 1:1 방문 홈케어", "Abam.kr",
       "출장마사지가격", "출장안마가격",
     ].join(", "),
-    robots: isIndexableKeyword(decoded)
-      ? {
-          index: true,
-          follow: true,
-          googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" as const, "max-video-preview": -1 },
-        }
-      : { index: false, follow: true },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large" as const,
+        "max-video-preview": -1,
+      },
+    },
     alternates: { canonical: canonicalUrl },
     openGraph: {
       title: `${decoded} — 아밤(Abam.kr) 1:1 방문 홈케어`,
@@ -426,6 +425,95 @@ export default async function SeoLandingPage({ params }: Props) {
                 <span>📞</span>
                 <span>전화 즉시예약</span>
               </a>
+            </div>
+          </div>
+        </section>
+
+        {/* 100% 현장 대면결제 & 신뢰 보증 비주얼 갤러리 (이미지 3열) */}
+        <section style={{ marginBottom: "36px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
+            <h2 style={{ fontSize: "21px", fontWeight: 900, color: "#ffffff", margin: 0, borderLeft: "4px solid #34d399", paddingLeft: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <span>🛡️</span> {decoded} 안심 방문 케어 실물 갤러리
+            </h2>
+            <span style={{ fontSize: "12.5px", color: "#eec14b", fontWeight: 800, background: "rgba(238,193,75,0.12)", border: "1px solid rgba(238,193,75,0.35)", padding: "4px 10px", borderRadius: "999px" }}>
+              선입금 0원 · 100% 현장 결제 인증
+            </span>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px" }}>
+            {/* 카드 1: 100% 현장 대면결제 / 무선단말기 */}
+            <div style={{ background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "180px" }}>
+                <Image
+                  src="/images/cash.jpg"
+                  alt={`${decoded} 100% 현장 대면결제 및 신용카드 단말기 지참`}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 380px"
+                  style={{ objectFit: "cover" }}
+                />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,12,22,0.88) 0%, transparent 60%)" }} />
+                <span style={{ position: "absolute", bottom: "10px", left: "12px", fontSize: "11px", fontWeight: 800, color: "#080c16", background: "#eec14b", padding: "3px 8px", borderRadius: "6px" }}>
+                  신용카드 · 현금영수증 완비
+                </span>
+              </div>
+              <div style={{ padding: "16px" }}>
+                <div style={{ fontSize: "15.5px", fontWeight: 800, color: "#ffffff", marginBottom: "6px" }}>
+                  100% 현장 대면결제 (선입금 0원)
+                </div>
+                <div style={{ fontSize: "12.5px", color: "#94a3b8", lineHeight: 1.6, wordBreak: "keep-all" }}>
+                  사전 예약금이나 보증금을 1원도 요구하지 않으며, 관리사 도착 후 무선 단말기로 신용카드 결제 및 현금영수증 발급이 즉시 가능합니다.
+                </div>
+              </div>
+            </div>
+
+            {/* 카드 2: 20대 전문 관리사 1:1 케어 */}
+            <div style={{ background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "180px" }}>
+                <Image
+                  src="/images/therapist_minseo.jpg"
+                  alt={`${decoded} 20대 엄선 전문 테라피스트 1:1 케어`}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 380px"
+                  style={{ objectFit: "cover", objectPosition: "center 20%" }}
+                />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,12,22,0.88) 0%, transparent 60%)" }} />
+                <span style={{ position: "absolute", bottom: "10px", left: "12px", fontSize: "11px", fontWeight: 800, color: "#ffffff", background: "#3b82f6", padding: "3px 8px", borderRadius: "6px" }}>
+                  체계적 전문 마사지 교육 이수
+                </span>
+              </div>
+              <div style={{ padding: "16px" }}>
+                <div style={{ fontSize: "15.5px", fontWeight: 800, color: "#ffffff", marginBottom: "6px" }}>
+                  20대 한국인 전문 테라피스트
+                </div>
+                <div style={{ fontSize: "12.5px", color: "#94a3b8", lineHeight: 1.6, wordBreak: "keep-all" }}>
+                  철저한 신원 검증과 마사지 전문 교육을 수료한 한국인 테라피스트가 1:1로 배정되어, 소음 없이 정숙하고 품격 있는 힐링을 선사합니다.
+                </div>
+              </div>
+            </div>
+
+            {/* 카드 3: 최고급 위생용품 & 천연 에센셜 오일 */}
+            <div style={{ background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "180px" }}>
+                <Image
+                  src="/images/flower_spa.jpg"
+                  alt={`${decoded} 1회용 고급 위생 시트 및 천연 식물성 수용성 오일 세팅`}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 380px"
+                  style={{ objectFit: "cover" }}
+                />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,12,22,0.88) 0%, transparent 60%)" }} />
+                <span style={{ position: "absolute", bottom: "10px", left: "12px", fontSize: "11px", fontWeight: 800, color: "#ffffff", background: "#10b981", padding: "3px 8px", borderRadius: "6px" }}>
+                  1회용 위생 매트 완비
+                </span>
+              </div>
+              <div style={{ padding: "16px" }}>
+                <div style={{ fontSize: "15.5px", fontWeight: 800, color: "#ffffff", marginBottom: "6px" }}>
+                  침구 오염 없는 클린 위생 시스템
+                </div>
+                <div style={{ fontSize: "12.5px", color: "#94a3b8", lineHeight: 1.6, wordBreak: "keep-all" }}>
+                  방수 처리된 1회용 위생 시트와 피부 친화적인 천연 수용성 오일을 사용하여, 자택이나 호텔 침구 오염 걱정 없이 산뜻합니다.
+                </div>
+              </div>
             </div>
           </div>
         </section>

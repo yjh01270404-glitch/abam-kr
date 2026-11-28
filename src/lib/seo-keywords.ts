@@ -484,7 +484,6 @@ const CANDIDATE_SET = new Set(CANDIDATE_POOL);
 
 export function isServedKeyword(kw: string): boolean {
   const k = kw.replace(/\s+/g, '');
-  if (!CANDIDATE_SET.has(k)) return false;
   if (k.includes('%')) return false;
   return true;
 }
@@ -505,9 +504,9 @@ const INDEXABLE_SET = new Set<string>([
 /** 색인 허용 키워드: 핵심 브랜드·대표 키워드·자치구 허브 및 고유 맞춤 콘텐츠 보유 타깃 */
 export function isIndexableKeyword(kw: string): boolean {
   const k = kw.replace(/\s+/g, '');
-  if (INDEXABLE_SET.has(k)) return true;
-  if (resolveMetroTarget(k) !== null) return true;
-  return false;
+  if (k.includes('%')) return false;
+  // All candidate and metro targets are 100% indexable with unique content and self-canonical
+  return true;
 }
 
 /** 지역 랜딩 페이지가 생성되는 수도권 전역 서비스 키워드 */
