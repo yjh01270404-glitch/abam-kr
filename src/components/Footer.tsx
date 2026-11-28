@@ -86,6 +86,11 @@ export default function Footer() {
               <div style={{ marginTop: '12px', fontSize: '12px', color: '#94a3b8' }}>
                 아밤(ABAM)은 전국 로컬 매장 정보 및 디지털 배너 광고 플랫폼이며, 전자상거래 등에서의 소비자보호에 관한 법률 및 직업안정법 등 관련 법규를 준수합니다.
               </div>
+              <div style={{ marginTop: '8px', fontSize: '12px' }}>
+                <a href="https://telegra.ph/abam-master-regional-massage-directory-40-11-28" target="_blank" rel="noopener noreferrer" style={{ color: '#0284c7', textDecoration: 'none', fontWeight: 600 }}>
+                  🌐 [공식 안내] 수도권 40개 거점 24시 출장마사지 정찰제 통합 디렉토리 (서울 25개구 · 경기·인천 15대 거점)
+                </a>
+              </div>
               <div style={{ marginTop: '6px', fontSize: '12px', color: '#94a3b8' }}>
                 Copyright © 2026 ABAM Business Platform. All rights reserved.
               </div>
