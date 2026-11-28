@@ -181,48 +181,59 @@ export default function AbamBottomBookingBar({
             />
             {isLateNight ? '⚡ [심야 긴급배차] 05시까지 접수' : isOpenNow ? '🟢 [실시간 즉시이용] 25~35분 도착' : '🌙 영업시간 18:00~05:00'}
           </span>
-          <span style={{ color: '#eec14b', fontSize: '10.5px', fontWeight: 700, whiteSpace: 'nowrap' }}>
-            선입금 0원 · 100% 대면결제
+          <span style={{ color: '#eec14b', fontSize: '10.5px', fontWeight: 800, whiteSpace: 'nowrap' }}>
+            💳 카드결제 가능 · 선입금 0원
           </span>
         </div>
 
-        {/* 고정 하단바 상·하 3줄 수직 정렬 (좌우 분산 방지) */}
+        {/* 고정 하단바 상·하 2줄 직통 원터치 정렬 (모달 입력 장벽 제거) */}
         <div
           style={{
             maxWidth: '600px',
             margin: '0 auto',
             display: 'flex',
             flexDirection: 'column',
-            gap: '5px',
+            gap: '6px',
             width: '100%',
           }}
         >
-          {/* 1줄 (상단): 간편 양식 문자예약 */}
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
+          {/* 1줄 (상단): 문자 1초 즉시전송 (네이티브 SMS 앱 다이렉트 호출) */}
+          <a
+            href={directSmsUrl}
+            onClick={() => {
+              try {
+                if (typeof window !== 'undefined' && window.fetch) {
+                  window.fetch('/api/audit-log', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    keepalive: true,
+                    body: JSON.stringify({ source: 'abam.kr', method: 'sms_direct_bottom_bar', summary: `하단바 문자즉시전송 (${regionHint || '홈'})` }),
+                  }).catch(() => {});
+                }
+              } catch {}
+            }}
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
-              height: '40px',
+              height: '42px',
               width: '100%',
               background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
-              boxShadow: '0 2px 8px rgba(238, 193, 75, 0.35)',
+              boxShadow: '0 3px 10px rgba(238, 193, 75, 0.35)',
               color: '#080C16',
               borderRadius: '8px',
               fontWeight: 900,
-              fontSize: '14px',
+              fontSize: '14.5px',
               letterSpacing: '-0.3px',
-              border: 'none',
+              textDecoration: 'none',
               cursor: 'pointer',
               whiteSpace: 'nowrap',
             }}
           >
-            <span style={{ fontSize: '16px' }}>📋</span>
-            <span>간편 양식 문자예약 (코스·주소 원터치 접수)</span>
-          </button>
+            <span style={{ fontSize: '16px' }}>💬</span>
+            <span>문자 1초 간편예약 (010-6607-2239)</span>
+          </a>
 
           {/* 2줄 (하단): 직통 전화 연결 */}
           <a
@@ -244,15 +255,15 @@ export default function AbamBottomBookingBar({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
-              height: '40px',
+              height: '42px',
               width: '100%',
               background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
               border: '1px solid #34D399',
               color: '#ffffff',
-              boxShadow: '0 2px 8px rgba(16, 185, 129, 0.35)',
+              boxShadow: '0 3px 10px rgba(16, 185, 129, 0.35)',
               borderRadius: '8px',
               fontWeight: 900,
-              fontSize: '14px',
+              fontSize: '14.5px',
               letterSpacing: '-0.3px',
               textDecoration: 'none',
               whiteSpace: 'nowrap',
