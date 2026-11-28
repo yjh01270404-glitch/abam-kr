@@ -83,6 +83,16 @@ export default function AbamBottomBookingBar({
 
     const handleOpenModalEvent = (ev: Event) => {
       const detail = (ev as CustomEvent).detail;
+      const isMobile = typeof window !== 'undefined' && (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+      if (isMobile) {
+        const course = detail?.course || 'B코스 · 아로마 90분 (11만)';
+        const region = detail?.region || regionHint || '서울·경기 전지역';
+        const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const sep = isApple ? '&body=' : '?body=';
+        const msg = `[아밤 빠른예약]\n• 코스: ${course}\n• 지역: ${region}\n• 결제: 100% 도착 시 대면결제 (선입금 0원)\n\n지금 바로 이용 가능한가요?`;
+        window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
+        return;
+      }
       setSelectedCourse(detail?.course || undefined);
       setSelectedRegion(detail?.region || regionHint || undefined);
       setSelectedAddr(detail?.addr || undefined);
@@ -96,10 +106,20 @@ export default function AbamBottomBookingBar({
       const target = (ev.target as HTMLElement)?.closest?.('[data-abam-course], [data-abam-open-modal]') as HTMLElement | null;
       if (!target) return;
       ev.preventDefault();
-      const courseAttr = target.getAttribute('data-abam-course');
-      const regionAttr = target.getAttribute('data-abam-region');
-      setSelectedCourse(courseAttr || undefined);
-      setSelectedRegion(regionAttr || regionHint || undefined);
+      const courseAttr = target.getAttribute('data-abam-course') || 'B코스 · 아로마 90분 (11만)';
+      const regionAttr = target.getAttribute('data-abam-region') || regionHint || '서울·경기 전지역';
+
+      const isMobile = typeof window !== 'undefined' && (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+      if (isMobile) {
+        const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const sep = isApple ? '&body=' : '?body=';
+        const msg = `[아밤 빠른예약]\n• 코스: ${courseAttr}\n• 지역: ${regionAttr}\n• 결제: 100% 도착 시 대면결제 (선입금 0원)\n\n지금 바로 이용 가능한가요?`;
+        window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
+        return;
+      }
+
+      setSelectedCourse(courseAttr);
+      setSelectedRegion(regionAttr);
       setSelectedAddr(undefined);
       setIsModalOpen(true);
     };
