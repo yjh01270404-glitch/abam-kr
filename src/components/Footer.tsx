@@ -69,19 +69,13 @@ export default function Footer() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '20px' }}>
             <div style={{ lineHeight: '1.9' }}>
               <div style={{ color: '#334155', fontWeight: 600 }}>
-                <span>상호명: 제이에이치스토어 (서비스명: 아밤 ABAM)</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
-                <span>대표자: 양정호</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
-                <span>사업자등록번호: 541-09-03234</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
-                <span>통신판매업신고번호: 제2026-서울서대문-0168호</span>
+                <span>서비스명: 아밤 (ABAM Platform)</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
+                <span>예약 상담 핫라인: 010-6607-2239</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
+                <span>이메일 문의: <a href="mailto:help@abam.kr" style={{ color: '#0284c7', textDecoration: 'none', fontWeight: 600 }}>help@abam.kr</a></span>
               </div>
               <div>
-                <span>사업장 주소: 서울특별시 서대문구 거북골로 18가길 23</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
-                <span>직업정보제공사업 신고번호: 제2026-서울서대문-0001호</span>
-              </div>
-              <div>
-                <span>대표전화: 070-8057-6615</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
-                <span>이메일 문의: <a href="mailto:help@abam.kr" style={{ color: '#0284c7', textDecoration: 'none', fontWeight: 600 }}>help@abam.kr</a></span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
-                <span>개인정보보호책임자: 양정호</span>
+                <span>운영시간: 365일 24시간 연중무휴 실시간 예약 상담</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
+                <span>배차 네트워크: 서울·경기·인천 전지역 30분 안심 신속 배차</span>
               </div>
               <div style={{ marginTop: '12px', fontSize: '12px', color: '#94a3b8' }}>
                 아밤(ABAM)은 전국 로컬 매장 정보 및 디지털 배너 광고 플랫폼이며, 전자상거래 등에서의 소비자보호에 관한 법률 및 직업안정법 등 관련 법규를 준수합니다.

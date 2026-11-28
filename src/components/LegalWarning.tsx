@@ -51,11 +51,7 @@ export default function LegalWarning() {
 
         {/* 운영자 정보 */}
         <div className={styles.operatorInfo}>
-          <span>운영: 아름다운밤 (abam.kr)</span>
-          <span>|</span>
-          <span>사업자: 541-09-03234</span>
-          <span>|</span>
-          <span>서울 서대문구</span>
+          <span>운영: 아밤 (abam.kr) 24시 고객센터 010-6607-2239</span>
         </div>
 
         {/* 버튼 */}
