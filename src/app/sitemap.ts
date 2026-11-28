@@ -1,11 +1,12 @@
 import { MetadataRoute } from 'next';
 import { DISTRICTS } from '../lib/region-data';
+import { SEOUL_ALL_DONGS, GYEONGGI_ALL_DONGS } from '../lib/seoul-gyeonggi-metro-db';
 import { GUIDES } from '../lib/guides';
 
 const BASE_URL = 'https://abam.kr';
 const LAST_MODIFIED = new Date();
 
-// ── 1. 핵심 허브 & 규정 페이지 (Priority 1.0) ──────────────
+// ── 1. 핵심 메인 & 규정 페이지 (Priority 1.0) ──────────────
 const CORE_PAGES: MetadataRoute.Sitemap = [
   { url: BASE_URL,                              lastModified: LAST_MODIFIED, changeFrequency: 'always',  priority: 1.0 },
   { url: `${BASE_URL}/keywords`,                lastModified: LAST_MODIFIED, changeFrequency: 'daily',   priority: 0.95 },
@@ -20,11 +21,35 @@ const CORE_PAGES: MetadataRoute.Sitemap = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // ── 2. 수도권 56개 전 핵심 자치구·거점 고유 지역 랜딩 페이지 (Priority 0.95) ──
-  // 구글 서치 콘솔 '크롤링됨 - 미색인' 방지를 위해 100% 고유 가이드가 결합된 핵심 지역 페이지 우선 탑재
-  const districtPages: MetadataRoute.Sitemap = [];
   const addedUrls = new Set<string>();
 
+  // ── 2. 전국 최상위 마스터 검색어 (Priority 1.0) ──────────────
+  const masterKeywords = [
+    '출장마사지',
+    '출장안마',
+    '출장홈타이',
+    '홈타이',
+    '서울출장마사지',
+    '서울출장안마',
+    '서울홈타이',
+    '경기출장마사지',
+    '인천출장마사지',
+    '아밤출장마사지'
+  ];
+
+  const masterPages: MetadataRoute.Sitemap = masterKeywords.map((k) => {
+    const url = `${BASE_URL}/seo/${encodeURIComponent(k)}`;
+    addedUrls.add(url);
+    return {
+      url,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: 'always',
+      priority: 1.0,
+    };
+  });
+
+  // ── 3. 수도권 56개 전 핵심 자치구·시·군 거점 허브 (Priority 0.95) ──
+  const districtPages: MetadataRoute.Sitemap = [];
   for (const d of DISTRICTS) {
     const primaryKw = `${d.short}출장마사지`;
     const secondaryKw = `${d.short}홈타이`;
@@ -43,28 +68,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // ── 3. 전국 최상위 마스터 검색어 (Priority 1.0) ──────────────
-  const masterKeywords = [
-    '출장마사지',
-    '출장안마',
-    '출장홈타이',
-    '홈타이',
-    '서울출장마사지',
-    '서울출장안마',
-    '서울홈타이',
-    '경기출장마사지',
-    '인천출장마사지',
-    '아밤출장마사지'
-  ];
+  // ── 4. 서울 234개 + 경기 267개 = 총 501개 전역 핵심 동(Dong) 롱테일 (Priority 0.9) ──
+  // 고객이 실제로 투숙/거주하는 구체적인 '동 단위' 검색어 전수 커버
+  const dongPages: MetadataRoute.Sitemap = [];
+  const allDongs = [...SEOUL_ALL_DONGS, ...GYEONGGI_ALL_DONGS];
 
-  const masterPages: MetadataRoute.Sitemap = masterKeywords.map((k) => ({
-    url: `${BASE_URL}/seo/${encodeURIComponent(k)}`,
-    lastModified: LAST_MODIFIED,
-    changeFrequency: 'always',
-    priority: 1.0,
-  }));
+  for (const dong of allDongs) {
+    const dongKw = `${dong}출장마사지`;
+    const url = `${BASE_URL}/seo/${encodeURIComponent(dongKw)}`;
+    if (!addedUrls.has(url)) {
+      addedUrls.add(url);
+      dongPages.push({
+        url,
+        lastModified: LAST_MODIFIED,
+        changeFrequency: 'daily',
+        priority: 0.9,
+      });
+    }
+  }
 
-  // ── 4. 실전 안심 이용 가이드 페이지 (Priority 0.85) ──────────────
+  // ── 5. 실전 안심 이용 가이드 페이지 (Priority 0.85) ──────────────
   const guidePages: MetadataRoute.Sitemap = GUIDES.map((g) => ({
     url: `${BASE_URL}/guide/${g.slug}`,
     lastModified: LAST_MODIFIED,
@@ -72,5 +95,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...CORE_PAGES, ...masterPages, ...districtPages, ...guidePages];
+  return [...CORE_PAGES, ...masterPages, ...districtPages, ...dongPages, ...guidePages];
 }
