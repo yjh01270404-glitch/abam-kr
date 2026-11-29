@@ -89,7 +89,7 @@ export default function AbamBottomBookingBar({
         const region = detail?.region || regionHint || '서울·경기 전지역';
         const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         const sep = isApple ? '&body=' : '?body=';
-        const msg = `[아밤 빠른예약]\n• 코스: ${course}\n• 지역: ${region}\n• 결제: 100% 도착 시 대면결제 (선입금 0원)\n\n지금 바로 이용 가능한가요?`;
+        const msg = `안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: ${course}\n- 지역: ${region}\n- 결제: 현장결제\n\n지금 바로 가능한가요? 도착 예상시간 안내 부탁드립니다.`;
         window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
         return;
       }
@@ -113,7 +113,7 @@ export default function AbamBottomBookingBar({
       if (isMobile) {
         const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         const sep = isApple ? '&body=' : '?body=';
-        const msg = `[아밤 빠른예약]\n• 코스: ${courseAttr}\n• 지역: ${regionAttr}\n• 결제: 100% 도착 시 대면결제 (선입금 0원)\n\n지금 바로 이용 가능한가요?`;
+        const msg = `안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: ${courseAttr}\n- 지역: ${regionAttr}\n- 결제: 현장결제\n\n지금 바로 가능한가요? 도착 예상시간 안내 부탁드립니다.`;
         window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
         return;
       }
@@ -338,7 +338,7 @@ export default function AbamBottomBookingBar({
             const sep = isApple ? '&body=' : '?body=';
             const courseText = selectedCourse || '타이 60분 (8만)';
             const regionText = selectedRegion || regionHint || '서울·경기 전지역';
-            const msg = `[아밤 빠른예약]\n• 코스: ${courseText}\n• 지역: ${regionText}\n• 결제: 100% 도착 시 대면결제 (선입금 0원)\n\n지금 바로 이용 가능한가요?`;
+            const msg = `안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: ${courseText}\n- 지역: ${regionText}\n- 결제: 현장결제\n\n지금 바로 가능한가요? 도착 예상시간 안내 부탁드립니다.`;
             window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
           }}
           style={{

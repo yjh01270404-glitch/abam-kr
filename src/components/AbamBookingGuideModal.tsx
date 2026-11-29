@@ -134,19 +134,19 @@ export default function AbamBookingGuideModal({
 
   const getSmsBody = () => {
     const lines = [
-      '[아밤 문자예약]',
-      `• 코스: ${course}`,
+      '안녕하세요, 예약 문의드립니다.',
+      `- 희망 코스: ${course}`,
     ];
     if (cleanAddr) {
-      lines.push(`• 주소(호수): ${cleanAddr}`);
+      lines.push(`- 방문 위치: ${cleanAddr}`);
     } else {
-      lines.push('• 주소: 도착 주소는 문자 회신으로 안내');
+      lines.push('- 방문 위치: 문자 상담 시 안내');
     }
-    lines.push(`• 결제방식: ${finalPay} (100% 대면결제)`);
+    lines.push(`- 결제: 현장 ${finalPay}`);
     if (isHotelDetected) {
-      lines.push('※ 숙박업소 1층 입구에서 픽업하겠습니다.');
+      lines.push('- 숙소 로비 또는 객실');
     }
-    lines.push('지금 방문 가능한가요?');
+    lines.push('지금 바로 이용 가능한가요? 도착 예상시간 부탁드립니다.');
     return lines.join('\n');
   };
 
@@ -568,7 +568,7 @@ export default function AbamBookingGuideModal({
               }}
             >
               <a
-                href={`sms:01066072239${isIOS ? '&body=' : '?body='}${encodeURIComponent(isLateNight ? '[아밤 심야예약] 지금 바로 방문 가능한가요? 도착 예상시간 안내 부탁드립니다.' : '[아밤 예약문의] 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
+                href={`sms:01066072239${isIOS ? '&body=' : '?body='}${encodeURIComponent('안녕하세요, 예약 문의드립니다. 지금 바로 방문 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
                 style={{
                   width: '100%',
                   height: '42px',
