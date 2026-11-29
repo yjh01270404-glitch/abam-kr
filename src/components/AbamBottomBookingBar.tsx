@@ -331,7 +331,16 @@ export default function AbamBottomBookingBar({
 
         <button
           type="button"
-          onClick={() => setIsModalOpen(true)}
+          data-abam-course={selectedCourse || '타이 60분 (8만)'}
+          data-abam-region={selectedRegion || regionHint || '서울·경기 전지역'}
+          onClick={() => {
+            const isApple = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+            const sep = isApple ? '&body=' : '?body=';
+            const courseText = selectedCourse || '타이 60분 (8만)';
+            const regionText = selectedRegion || regionHint || '서울·경기 전지역';
+            const msg = `[아밤 빠른예약]\n• 코스: ${courseText}\n• 지역: ${regionText}\n• 결제: 100% 도착 시 대면결제 (선입금 0원)\n\n지금 바로 이용 가능한가요?`;
+            window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
+          }}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -350,8 +359,8 @@ export default function AbamBottomBookingBar({
             boxShadow: '0 4px 14px rgba(238, 193, 75, 0.35)',
           }}
         >
-          <span>📋</span>
-          <span>양식 문자예약</span>
+          <span>💬</span>
+          <span>1-Tap 문자예약</span>
         </button>
 
         <a
