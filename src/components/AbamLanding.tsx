@@ -108,7 +108,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   };
 
   const copyBookingSlip = () => {
-    const text = `[아밤 문자예약]\n• 코스: B코스 90분 (11만)\n• 주소(호수): [방문 상세주소 및 호수]\n• 결제방식: [현금 / 계좌이체 / 카드] (100% 대면결제)`;
+    const text = `안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: B코스 90분 (11만)\n- 방문위치: \n- 결제: 현장결제\n\n지금 바로 가능한가요? 도착 예상시간 부탁드립니다.`;
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
@@ -494,7 +494,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                       {/* 2. 문자 간편예약 (클릭 시 필요한 양식이 완성된 문자창이 바로 열림) */}
                       <a
-                        href={`sms:${cleanPhone}${isIOS ? '&body=' : '?body='}${encodeURIComponent('[아밤 빠른예약]\n• 코스: B코스 아로마 90분 (11만)\n• 방문주소: [자택/호텔명 호수 기재]\n• 공동현관 비번: \n• 결제: 현금 / 계좌이체 (선입금X 대면결제)\n\n지금 바로 방문 가능한가요?')}`}
+                        href={`sms:${cleanPhone}${isIOS ? '&body=' : '?body='}${encodeURIComponent('안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: B코스 아로마 90분 (11만)\n- 방문위치: \n- 결제: 현장결제\n\n지금 바로 방문 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
                         onClick={() => {
                           try { fireAbamConversion('sms'); } catch (err) {}
                         }}
@@ -2134,7 +2134,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
               <a
                 className="abam-hero-btn-sms w-full"
                 style={{ height: '44px', background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)', border: '1px solid #38BDF8', color: '#ffffff', fontSize: '14px', textDecoration: 'none' }}
-                href={`sms:${cleanPhone}?body=${encodeURIComponent('[아밤 문의] 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
+                href={`sms:${cleanPhone}?body=${encodeURIComponent('안녕하세요, 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
               >
                 <span className="material-symbols-outlined text-[20px]">chat</span>
                 <span>💬 일반 1:1 문자문의</span>
@@ -2278,7 +2278,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     <span>📋</span> 간편 양식 문자예약
                   </button>
                   <a
-                    href={`sms:${cleanPhone}?body=${encodeURIComponent('[아밤 문의] 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
+                    href={`sms:${cleanPhone}?body=${encodeURIComponent('안녕하세요, 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
                     className="abam-footer-btn-sms"
                     style={{ height: '40px', background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)', border: '1px solid #38BDF8', color: '#ffffff', textDecoration: 'none', fontSize: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', width: '100%' }}
                   >

@@ -54,8 +54,8 @@ export default function AbamBottomBookingBar({
   const cleanPhone = phone.replace(/[^0-9]/g, '') || '01066072239';
 
   const defaultSmsMsg = isLateNight
-    ? '[아밤 심야예약] 지금 바로 방문 가능한가요? 도착 예상시간과 가능한 코스 안내 부탁드립니다.'
-    : '[아밤 예약문의] 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
+    ? '안녕하세요, 심야 홈케어 예약 문의드립니다. 지금 바로 방문 가능한가요? 도착 예상시간과 가능한 코스 안내 부탁드립니다.'
+    : '안녕하세요, 홈케어 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
   const isIOSUser = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
   const smsDirectSep = isIOSUser ? '&body=' : '?body=';
   const directSmsUrl = `sms:${cleanPhone}${smsDirectSep}${encodeURIComponent(defaultSmsMsg)}`;
