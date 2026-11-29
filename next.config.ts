@@ -62,18 +62,20 @@ const nextConfig: NextConfig = {
     unoptimized: true,
     formats: ['image/avif', 'image/webp'],
   },
-  async redirects() {
+  async rewrites() {
     return [
       {
         source: '/official/rates',
-        destination: '/#courses',
-        permanent: false,
+        destination: '/',
       },
       {
         source: '/official/:path*',
-        destination: '/#courses',
-        permanent: false,
+        destination: '/',
       },
+    ];
+  },
+  async redirects() {
+    return [
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.abam.kr' }],
