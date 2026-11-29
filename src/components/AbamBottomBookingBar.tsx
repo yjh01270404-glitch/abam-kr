@@ -393,10 +393,6 @@ export default function AbamBottomBookingBar({
         onClose={() => setIsModalOpen(false)}
         initialCourse={selectedCourse}
         regionHint={selectedRegion || regionHint}
-        initialAddr={selectedAddr}
-        initialPlaceType={selectedPlaceType}
-        initialPayType={selectedPayType}
-        startStep={selectedStartStep}
       />
     </>
   );
