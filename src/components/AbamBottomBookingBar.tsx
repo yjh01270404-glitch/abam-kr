@@ -17,7 +17,7 @@ export function openDirectAbamSms(
   initialAddr?: string,
   placeType?: 'home' | 'hotel',
   payType?: '현금' | '계좌이체' | '카드',
-  startStep?: 'form' | 'confirm',
+  startStep?: 'ask_address' | 'form' | 'confirm',
 ) {
   if (typeof window === 'undefined') return;
   window.dispatchEvent(
@@ -28,7 +28,7 @@ export function openDirectAbamSms(
         addr: initialAddr || undefined,
         placeType,
         payType,
-        startStep,
+        startStep: startStep || 'ask_address',
       },
     }),
   );
@@ -46,19 +46,12 @@ export default function AbamBottomBookingBar({
   const [selectedAddr, setSelectedAddr] = useState<string | undefined>(undefined);
   const [selectedPlaceType, setSelectedPlaceType] = useState<'home' | 'hotel' | undefined>(undefined);
   const [selectedPayType, setSelectedPayType] = useState<'현금' | '계좌이체' | '카드' | undefined>(undefined);
-  const [selectedStartStep, setSelectedStartStep] = useState<'form' | 'confirm' | undefined>(undefined);
+  const [selectedStartStep, setSelectedStartStep] = useState<'ask_address' | 'form' | 'confirm' | undefined>(undefined);
   const [toast, setToast] = useState<string | null>(null);
   const [isOpenNow, setIsOpenNow] = useState<boolean>(true);
   const [isLateNight, setIsLateNight] = useState<boolean>(false);
 
   const cleanPhone = phone.replace(/[^0-9]/g, '') || '01066072239';
-
-  const defaultSmsMsg = isLateNight
-    ? '안녕하세요, 심야 홈케어 예약 문의드립니다. 지금 바로 방문 가능한가요? 도착 예상시간과 가능한 코스 안내 부탁드립니다.'
-    : '안녕하세요, 홈케어 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
-  const isIOSUser = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
-  const smsDirectSep = isIOSUser ? '&body=' : '?body=';
-  const directSmsUrl = `sms:${cleanPhone}${smsDirectSep}${encodeURIComponent(defaultSmsMsg)}`;
 
   useEffect(() => {
     const checkKst = () => {
@@ -83,22 +76,12 @@ export default function AbamBottomBookingBar({
 
     const handleOpenModalEvent = (ev: Event) => {
       const detail = (ev as CustomEvent).detail;
-      const isMobile = typeof window !== 'undefined' && (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
-      if (isMobile) {
-        const course = detail?.course || 'B코스 · 아로마 90분 (11만)';
-        const region = detail?.region || regionHint || '서울·경기 전지역';
-        const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        const sep = isApple ? '&body=' : '?body=';
-        const msg = `안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: ${course}\n- 지역: ${region}\n- 결제: 현장결제\n\n지금 바로 가능한가요? 도착 예상시간 안내 부탁드립니다.`;
-        window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
-        return;
-      }
       setSelectedCourse(detail?.course || undefined);
       setSelectedRegion(detail?.region || regionHint || undefined);
       setSelectedAddr(detail?.addr || undefined);
       setSelectedPlaceType(detail?.placeType || undefined);
       setSelectedPayType(detail?.payType || undefined);
-      setSelectedStartStep(detail?.startStep || undefined);
+      setSelectedStartStep(detail?.startStep || 'ask_address');
       setIsModalOpen(true);
     };
 
@@ -109,18 +92,10 @@ export default function AbamBottomBookingBar({
       const courseAttr = target.getAttribute('data-abam-course') || 'B코스 · 아로마 90분 (11만)';
       const regionAttr = target.getAttribute('data-abam-region') || regionHint || '서울·경기 전지역';
 
-      const isMobile = typeof window !== 'undefined' && (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
-      if (isMobile) {
-        const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        const sep = isApple ? '&body=' : '?body=';
-        const msg = `안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: ${courseAttr}\n- 지역: ${regionAttr}\n- 결제: 현장결제\n\n지금 바로 가능한가요? 도착 예상시간 안내 부탁드립니다.`;
-        window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
-        return;
-      }
-
       setSelectedCourse(courseAttr);
       setSelectedRegion(regionAttr);
       setSelectedAddr(undefined);
+      setSelectedStartStep('ask_address');
       setIsModalOpen(true);
     };
 
@@ -217,20 +192,15 @@ export default function AbamBottomBookingBar({
             width: '100%',
           }}
         >
-          {/* 1줄 (상단): 문자 1초 즉시전송 (네이티브 SMS 앱 다이렉트 호출) */}
-          <a
-            href={directSmsUrl}
+          {/* 1줄 (상단): 문자 간편예약 (선택권 모달 호출: 주소입력 or 지금가능여부) */}
+          <button
+            type="button"
             onClick={() => {
-              try {
-                if (typeof window !== 'undefined' && window.fetch) {
-                  window.fetch('/api/audit-log', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    keepalive: true,
-                    body: JSON.stringify({ source: 'abam.kr', method: 'sms_direct_bottom_bar', summary: `하단바 문자즉시전송 (${regionHint || '홈'})` }),
-                  }).catch(() => {});
-                }
-              } catch {}
+              setSelectedCourse('B코스 · 아로마 90분 (11만)');
+              setSelectedRegion(regionHint || '서울·경기 전지역');
+              setSelectedAddr(undefined);
+              setSelectedStartStep('ask_address');
+              setIsModalOpen(true);
             }}
             style={{
               display: 'flex',
@@ -242,18 +212,18 @@ export default function AbamBottomBookingBar({
               background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
               boxShadow: '0 3px 10px rgba(238, 193, 75, 0.35)',
               color: '#080C16',
+              border: 'none',
               borderRadius: '8px',
               fontWeight: 900,
               fontSize: '14.5px',
               letterSpacing: '-0.3px',
-              textDecoration: 'none',
               cursor: 'pointer',
               whiteSpace: 'nowrap',
             }}
           >
             <span style={{ fontSize: '16px' }}>💬</span>
-            <span>문자 1초 간편예약 (010-6607-2239)</span>
-          </a>
+            <span>문자 간편예약 (주소입력 / 즉시문의)</span>
+          </button>
 
           {/* 2줄 (하단): 직통 전화 연결 */}
           <a
@@ -334,12 +304,11 @@ export default function AbamBottomBookingBar({
           data-abam-course={selectedCourse || '타이 60분 (8만)'}
           data-abam-region={selectedRegion || regionHint || '서울·경기 전지역'}
           onClick={() => {
-            const isApple = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
-            const sep = isApple ? '&body=' : '?body=';
-            const courseText = selectedCourse || '타이 60분 (8만)';
-            const regionText = selectedRegion || regionHint || '서울·경기 전지역';
-            const msg = `안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: ${courseText}\n- 지역: ${regionText}\n- 결제: 현장결제\n\n지금 바로 가능한가요? 도착 예상시간 안내 부탁드립니다.`;
-            window.location.href = `sms:01066072239${sep}${encodeURIComponent(msg)}`;
+            setSelectedCourse(selectedCourse || '타이 60분 (8만)');
+            setSelectedRegion(selectedRegion || regionHint || '서울·경기 전지역');
+            setSelectedAddr(undefined);
+            setSelectedStartStep('ask_address');
+            setIsModalOpen(true);
           }}
           style={{
             display: 'inline-flex',

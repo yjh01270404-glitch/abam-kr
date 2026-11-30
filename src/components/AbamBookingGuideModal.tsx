@@ -14,7 +14,7 @@ interface Props {
   initialAddr?: string;
   initialPlaceType?: 'home' | 'hotel';
   initialPayType?: '현금' | '계좌이체' | '카드';
-  startStep?: 'form' | 'confirm';
+  startStep?: 'ask_address' | 'form' | 'confirm';
 }
 
 const COURSE_MAP: Record<string, string> = {
@@ -54,7 +54,7 @@ export default function AbamBookingGuideModal({
   initialPayType,
   startStep,
 }: Props) {
-  const [step, setStep] = useState<'form' | 'confirm'>('form');
+  const [step, setStep] = useState<'ask_address' | 'form' | 'confirm'>('ask_address');
   const [course, setCourse] = useState('B코스 · 아로마 90분 (11만)');
   const [placeType, setPlaceType] = useState<'home' | 'hotel'>('home');
   const [addr, setAddr] = useState('');
@@ -93,7 +93,7 @@ export default function AbamBookingGuideModal({
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      setStep(startStep || 'form');
+      setStep(startStep || 'ask_address');
       setErrorMsg(null);
       setSentNotice(false);
       if (initialCourse) {
@@ -294,7 +294,11 @@ export default function AbamBookingGuideModal({
               </span>
             </div>
             <h2 id="abam-modal-title" style={{ fontSize: '16.5px', fontWeight: 900, margin: 0, color: '#ffffff' }}>
-              {step === 'form' ? '문자 간편 예약 신청' : '입력하신 예약 내용이 맞으신가요?'}
+              {step === 'ask_address'
+                ? '방문 주소를 먼저 입력하시겠습니까?'
+                : step === 'form'
+                ? '문자 예약 양식 (방문 주소 입력)'
+                : '입력하신 예약 내용이 맞으신가요?'}
             </h2>
           </div>
           <button
@@ -317,7 +321,136 @@ export default function AbamBookingGuideModal({
           </button>
         </div>
 
-        {step === 'form' ? (
+        {step === 'ask_address' ? (
+          <div
+            style={{
+              padding: '22px 18px 24px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '14px',
+            }}
+          >
+            <div style={{ textAlign: 'center', marginBottom: '4px' }}>
+              <div style={{ fontSize: '38px', marginBottom: '8px' }}>📍</div>
+              <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '0 0 6px 0' }}>
+                방문 주소를 먼저 입력하시겠습니까?
+              </h3>
+              <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0, lineHeight: 1.5 }}>
+                동·호수 또는 호텔명을 입력하시면<br />
+                가장 가까운 매니저의 <strong style={{ color: '#fde047' }}>정확한 도착 예상시간</strong>을 문자로 바로 안내해 드립니다.
+              </p>
+            </div>
+
+            <div
+              style={{
+                backgroundColor: 'rgba(238, 193, 75, 0.08)',
+                border: '1px solid rgba(238, 193, 75, 0.25)',
+                borderRadius: '10px',
+                padding: '10px 12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                fontSize: '12.5px',
+                color: '#fef08a',
+              }}
+            >
+              <span>희망 코스:</span>
+              <strong style={{ color: '#ffffff' }}>{course}</strong>
+            </div>
+
+            {/* 1. 네, 주소 입력하고 예약하기 */}
+            <button
+              type="button"
+              onClick={() => setStep('form')}
+              style={{
+                width: '100%',
+                padding: '15px 12px',
+                background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
+                color: '#080C16',
+                border: 'none',
+                borderRadius: '12px',
+                fontWeight: 900,
+                fontSize: '16px',
+                cursor: 'pointer',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '3px',
+                boxShadow: '0 4px 16px rgba(238, 193, 75, 0.4)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span>📝</span>
+                <span>네, 주소 입력할게요</span>
+              </div>
+              <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#1e293b' }}>
+                (동·호수/호텔명 기재 후 정확한 배차 확인)
+              </span>
+            </button>
+
+            {/* 2. 아니요, 지금 가능한지 먼저 문의 */}
+            <button
+              type="button"
+              onClick={() => {
+                logAbamInquiry('quick_sms_no_addr', '주소 없이 가능여부 빠른문의');
+                const isApple = isIOS || (typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)));
+                const sep = isApple ? '&body=' : '?body=';
+                const quickMsg = '안녕하세요, 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
+                try {
+                  if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(quickMsg).catch(() => {});
+                  }
+                } catch {}
+                window.location.href = `sms:01066072239${sep}${encodeURIComponent(quickMsg)}`;
+                onClose();
+              }}
+              style={{
+                width: '100%',
+                padding: '14px 12px',
+                background: '#1e293b',
+                color: '#38bdf8',
+                border: '1.5px solid #38bdf8',
+                borderRadius: '12px',
+                fontWeight: 800,
+                fontSize: '14.5px',
+                cursor: 'pointer',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '3px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span>💬</span>
+                <span>아니요, 지금 가능한지 먼저 문의</span>
+              </div>
+              <span style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8' }}>
+                (주소 없이 "지금 이용 가능한가요?" 바로 전송)
+              </span>
+            </button>
+
+            {/* 3. 전화 연결 */}
+            <a
+              href="tel:01066072239"
+              onClick={handleCallClick}
+              style={{
+                textAlign: 'center',
+                color: '#6ee7b7',
+                fontSize: '13px',
+                fontWeight: 800,
+                textDecoration: 'none',
+                padding: '6px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '5px',
+              }}
+            >
+              <span>📞</span>
+              <span>빠른 전화 상담 연결: 010-6607-2239</span>
+            </a>
+          </div>
+        ) : step === 'form' ? (
           <>
             <div
               style={{
@@ -567,31 +700,23 @@ export default function AbamBookingGuideModal({
                 gap: '7px',
               }}
             >
-              <a
-                href={`sms:01066072239${isIOS ? '&body=' : '?body='}${encodeURIComponent('안녕하세요, 예약 문의드립니다. 지금 바로 방문 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
-                style={{
-                  width: '100%',
-                  height: '42px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  background: 'rgba(56, 189, 248, 0.14)',
-                  border: '1.5px solid #38bdf8',
-                  borderRadius: '10px',
-                  color: '#38bdf8',
-                  fontSize: '13.5px',
-                  fontWeight: 900,
-                  textDecoration: 'none',
-                  boxSizing: 'border-box',
-                }}
-              >
-                <span>⚡</span>
-                <span>[1초 직통] "지금 바로 가능한가요?" 문자 문의</span>
-              </a>
+              {/* 1. 방문 주소 포함하여 문자 전송 (메인 액션) */}
               <button
                 type="button"
-                onClick={handleProceedToConfirm}
+                onClick={() => {
+                  const smsBody = getSmsBody();
+                  logAbamInquiry('sms_with_address', smsBody);
+                  try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                      navigator.clipboard.writeText(smsBody).catch(() => {});
+                    }
+                  } catch {}
+                  const ua = typeof navigator !== 'undefined' ? (navigator.userAgent || '') : '';
+                  const isApple = isIOS || /iPad|iPhone|iPod/.test(ua) || (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                  const sep = isApple ? '&body=' : '?body=';
+                  window.location.href = `sms:01066072239${sep}${encodeURIComponent(smsBody)}`;
+                  onClose();
+                }}
                 style={{
                   width: '100%',
                   height: '48px',
@@ -609,28 +734,78 @@ export default function AbamBookingGuideModal({
                   boxShadow: '0 4px 16px rgba(238, 193, 75, 0.4)',
                 }}
               >
-                <span>예약하기 (입력 내용 확인)</span>
+                <span>✓ 방문 주소 포함하여 문자 전송</span>
               </button>
-              <a
-                href="tel:01066072239"
-                onClick={handleCallClick}
+
+              {/* 2. 주소 없이 가능 여부만 먼저 문의 (대안 액션) */}
+              <button
+                type="button"
+                onClick={() => {
+                  logAbamInquiry('quick_sms_from_form', '주소 없이 가능여부 문의');
+                  const isApple = isIOS || (typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)));
+                  const sep = isApple ? '&body=' : '?body=';
+                  const quickMsg = '안녕하세요, 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
+                  try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                      navigator.clipboard.writeText(quickMsg).catch(() => {});
+                    }
+                  } catch {}
+                  window.location.href = `sms:01066072239${sep}${encodeURIComponent(quickMsg)}`;
+                  onClose();
+                }}
                 style={{
-                  height: '38px',
+                  width: '100%',
+                  height: '42px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '5px',
-                  background: '#1e293b',
-                  border: '1px solid #334155',
-                  color: '#6ee7b7',
-                  borderRadius: '9px',
-                  fontWeight: 800,
-                  fontSize: '12.5px',
-                  textDecoration: 'none',
+                  gap: '6px',
+                  background: 'rgba(56, 189, 248, 0.14)',
+                  border: '1.5px solid #38bdf8',
+                  borderRadius: '10px',
+                  color: '#38bdf8',
+                  fontSize: '13.5px',
+                  fontWeight: 900,
+                  cursor: 'pointer',
+                  boxSizing: 'border-box',
                 }}
               >
-                📞 통화를 원하시면 전화 연결 (010-6607-2239)
-              </a>
+                <span>💬</span>
+                <span>주소 없이 "지금 가능한가요?" 바로 문의</span>
+              </button>
+
+              {/* 3. 처음 선택 화면으로 돌아가기 */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '2px' }}>
+                <button
+                  type="button"
+                  onClick={() => setStep('ask_address')}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#94a3b8',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    padding: '4px',
+                    textDecoration: 'underline',
+                  }}
+                >
+                  ← 처음 선택으로 돌아가기
+                </button>
+                <a
+                  href="tel:01066072239"
+                  onClick={handleCallClick}
+                  style={{
+                    color: '#6ee7b7',
+                    fontWeight: 800,
+                    fontSize: '12px',
+                    textDecoration: 'none',
+                    padding: '4px',
+                  }}
+                >
+                  📞 전화 010-6607-2239
+                </a>
+              </div>
             </div>
           </>
         ) : (

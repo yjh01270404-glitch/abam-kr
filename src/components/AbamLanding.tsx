@@ -492,11 +492,12 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         <span>지금 바로 전화상담 ({formattedPhone})</span>
                       </a>
 
-                      {/* 2. 문자 간편예약 (클릭 시 필요한 양식이 완성된 문자창이 바로 열림) */}
-                      <a
-                        href={`sms:${cleanPhone}${isIOS ? '&body=' : '?body='}${encodeURIComponent('안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: B코스 아로마 90분 (11만)\n- 방문위치: \n- 결제: 현장결제\n\n지금 바로 방문 가능한가요? 도착 예상시간 안내 부탁드립니다.')}`}
+                      {/* 2. 문자 간편예약 (클릭 시 주소입력/즉시문의 선택 모달 열림) */}
+                      <button
+                        type="button"
                         onClick={() => {
                           try { fireAbamConversion('sms'); } catch (err) {}
+                          openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'ask_address');
                         }}
                         style={{
                           width: '100%',
@@ -511,13 +512,13 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                           borderRadius: '12px',
                           fontWeight: 900,
                           fontSize: '15px',
-                          textDecoration: 'none',
+                          cursor: 'pointer',
                           boxShadow: '0 4px 16px rgba(238, 193, 75, 0.35)',
                         }}
                       >
                         <span style={{ fontSize: '17px' }}>💬</span>
-                        <span>문자로 30초 간편 예약하기 (양식 자동완성)</span>
-                      </a>
+                        <span>문자로 30초 간편 예약하기 (선택 모달)</span>
+                      </button>
                     </div>
 
                     {/* 하단 안심 보증 한줄 (100% 대면결제 정찰제) */}
