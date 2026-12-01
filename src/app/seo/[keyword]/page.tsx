@@ -125,6 +125,7 @@ export async function generateMetadata({ params }: Props) {
   const data = generateSeoPageData(keyword);
   const selfUrl = `${SITE_URL}/seo/${encodeURIComponent(decoded.replace(/\s+/g, "-"))}`;
   const canonicalUrl = selfUrl; // 100% self-referencing canonical to eliminate GSC duplicate/canonical errors
+  const canIndex = isIndexableKeyword(decoded);
 
   return {
     title: { absolute: data.title },
@@ -137,10 +138,10 @@ export async function generateMetadata({ params }: Props) {
       "출장마사지가격", "출장안마가격",
     ].join(", "),
     robots: {
-      index: true,
+      index: canIndex,
       follow: true,
       googleBot: {
-        index: true,
+        index: canIndex,
         follow: true,
         "max-snippet": -1,
         "max-image-preview": "large" as const,

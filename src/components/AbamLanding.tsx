@@ -13,7 +13,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   const formattedPhone = c.contact.phone || '010-6607-2239';
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [showAllLinks, setShowAllLinks] = useState(false);
+  const [showAllLinks, setShowAllLinks] = useState(true);
   const [scheduleState, setScheduleState] = useState<{
     isOpen: boolean; // 18:00 ~ 03:59 영업시간
     isLateNight: boolean; // 00:00 ~ 03:59 심야 집중 배차
@@ -1862,7 +1862,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-primary text-[18px]">travel_explore</span>
                     <span className="text-[13px] md:text-[14px] font-bold text-white">
-                      수도권 전지역·도로명·호텔·단지별 바로가기 ({areaLinks.length}개)
+                      서울·경기 핵심 거점 허브 바로가기 ({areaLinks.length}개)
                     </span>
                     <Link
                       href="/keywords"
@@ -1882,11 +1882,10 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(115px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(125px, 1fr))',
                     gap: '8px',
-                    maxHeight: showAllLinks ? '12000px' : '110px',
-                    overflow: 'hidden',
-                    transition: 'max-height 0.3s ease',
+                    maxHeight: showAllLinks ? 'none' : '124px',
+                    overflow: showAllLinks ? 'visible' : 'hidden',
                   }}
                 >
                   {areaLinks.map((link) => {

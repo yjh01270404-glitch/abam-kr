@@ -34,8 +34,8 @@ export default function Footer() {
                 <Link href="/seo/판교역로출장마사지" style={{ color: '#475569', textDecoration: 'none' }}>판교·동탄대로 출장마사지</Link>
                 <Link href="/seo/콘래드호텔출장마사지" style={{ color: '#475569', textDecoration: 'none' }}>5성급 호텔 인룸 케어</Link>
                 <Link href="/seo/반포자이출장마사지" style={{ color: '#475569', textDecoration: 'none' }}>수도권 대단지 아파트 홈케어</Link>
-                <Link href="/business" style={{ color: '#475569', textDecoration: 'none' }}>전국 매장 디렉토리</Link>
-                <Link href="/community" style={{ color: '#475569', textDecoration: 'none' }}>자주 묻는 질문 (FAQ)</Link>
+                <Link href="/regions/seoul" style={{ color: '#475569', textDecoration: 'none' }}>서울 25개구 권역 안내</Link>
+                <Link href="/guide" style={{ color: '#475569', textDecoration: 'none' }}>이용 안내 및 FAQ</Link>
               </div>
             </div>
 

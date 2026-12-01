@@ -490,25 +490,38 @@ export function isServedKeyword(kw: string): boolean {
   return CANDIDATE_SET.has(k);
 }
 
-// 색인(indexable) 대상: 브랜드 + 대표(헤드) 키워드 + 자치구/주요 도시 허브 1개씩만 색인.
-// (2026-11-22) 666개 전면 색인 시 페이지 간 본문 유사도 90~97% → 구글 '도어웨이/대량 생성 콘텐츠'로 판단되어
-// 사이트 전체 자연노출이 억제되는 문제 해결. 나머지 변형 키워드 페이지는 계속 서비스(광고 랜딩 정상)되며
-// noindex,follow + 해당 자치구 허브로 canonical 처리됩니다.
+// 색인(indexable) 대상: 브랜드 + 대표(헤드) 키워드 + 56개 시·군·구 허브(출장마사지·홈타이) + 주요 상권·맞춤 가이드만 색인.
+// Competitor 도어웨이(COMPETITOR_SEO) 및 1,900+ 중복 동·도로명 페이지는 200 OK로 정상 서비스하되 noindex, follow 처리해
+// 크롤링 예산 낭비와 중복 문서 평가를 차단합니다.
 const GYEONGGI_HUBS = ['판교출장마사지', '일산출장마사지', '동탄출장마사지', '수원출장마사지', '분당출장마사지', '부천출장마사지', '안양출장마사지', '김포출장마사지', '평택출장마사지', '하남출장마사지', '파주출장마사지', '의정부출장마사지'];
+const CORE_COMMERCIAL_HUBS = [
+  '강남출장안마', '역삼출장마사지', '선릉출장마사지', '반포출장마사지', '잠실출장마사지',
+  '홍대출장마사지', '이태원출장마사지', '여의도출장마사지', '성수출장마사지', '건대출장마사지',
+  '명동출장마사지', '마곡출장마사지', '신림출장마사지', '사당출장마사지', '천호출장마사지',
+  '인계동출장마사지', '구리출장마사지', '산본출장마사지', '화성출장마사지',
+  '인천출장마사지', '송도출장마사지', '청라출장마사지', '구월동출장마사지', '부평출장마사지',
+];
+const BESPOKE_GUIDES = [
+  '콘래드호텔출장마사지', '콘래드호텔출장안마',
+  '신라호텔출장마사지', '신라호텔출장안마',
+  '조선팰리스출장마사지', '조선팰리스호텔출장안마',
+  '시그니엘출장마사지', '시그니엘호텔출장안마',
+  '반포자이출장마사지', '아크로리버파크출장마사지', '래미안원베일리출장마사지',
+];
 const INDEXABLE_SET = new Set<string>([
   ...ABAM_BRAND_SEO,
   ...HEAD_TERMS,
-  ...DISTRICTS.map((d) => hubKeywordFor(d)),
+  ...DISTRICTS.flatMap((d) => [hubKeywordFor(d), `${d.short}출장마사지`, `${d.short}홈타이`]),
   ...GYEONGGI_HUBS,
-  ...CANDIDATE_POOL.filter((k) => resolveMetroTarget(k) !== null),
+  ...CORE_COMMERCIAL_HUBS,
+  ...BESPOKE_GUIDES,
 ].map((k) => k.replace(/\s+/g, '')).filter((k) => CANDIDATE_SET.has(k)));
 
-/** 색인 허용 키워드: 핵심 브랜드·대표 키워드·자치구 허브 및 고유 맞춤 콘텐츠 보유 타깃 */
+/** 색인 허용 키워드: 핵심 브랜드·대표 키워드·시군구 허브 및 고유 맞춤 콘텐츠 보유 타깃 */
 export function isIndexableKeyword(kw: string): boolean {
   const k = kw.replace(/\s+/g, '');
   if (k.includes('%')) return false;
-  // All candidate and metro targets are 100% indexable with unique content and self-canonical
-  return true;
+  return CANDIDATE_SET.has(k) && INDEXABLE_SET.has(k);
 }
 
 /** 지역 랜딩 페이지가 생성되는 수도권 전역 서비스 키워드 */
