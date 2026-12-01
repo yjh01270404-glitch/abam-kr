@@ -480,12 +480,14 @@ const CANDIDATE_POOL: string[] = Array.from(
     '구디출장마사지', '정자동출장마사지', '서현출장마사지', '판교출장마사지', '일산출장마사지', '동탄출장마사지',
   ]),
 );
-const CANDIDATE_SET = new Set(CANDIDATE_POOL);
+const CANDIDATE_SET = new Set(CANDIDATE_POOL.map((k) => k.replace(/\s+/g, '')));
 
 export function isServedKeyword(kw: string): boolean {
   const k = kw.replace(/\s+/g, '');
   if (k.includes('%')) return false;
-  return true;
+  // 서울·경기 서비스 키워드 풀에 등록된 것만 페이지로 제공한다.
+  // (임의 슬러그, 예: /seo/예천출장마사지 · /seo/경포대출장마사지 같은 서비스 불가 지역은 200 페이지를 만들지 않고 홈으로 영구 이동)
+  return CANDIDATE_SET.has(k);
 }
 
 // 색인(indexable) 대상: 브랜드 + 대표(헤드) 키워드 + 자치구/주요 도시 허브 1개씩만 색인.
