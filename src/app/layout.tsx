@@ -159,20 +159,43 @@ export default function RootLayout({
               gtag('config', 'AW-17531598852');
               if (typeof document !== 'undefined') {
                 document.addEventListener('click', function(e) {
+                  if (e.defaultPrevented) return;
                   var target = e.target && e.target.closest ? e.target.closest('a') : null;
                   if (!target) return;
+                  if (target.getAttribute('data-no-conv') === '1' || (target.closest && target.closest('[data-no-conv="1"]'))) return;
                   var href = target.getAttribute('href') || '';
                   var sendTarget = window.__ABAM_AW_SEND_TO || 'AW-17531598852/I8qyCL-Vg7odEITw26dB';
+                  var now = Date.now();
+                  if (typeof window.__abamLastConvAt === 'number' && (now - window.__abamLastConvAt) < 2500) return;
+
+                  var method = '';
+                  var label = '';
                   if (href.startsWith('tel:')) {
-                    gtag('event', 'conversion', { 'send_to': sendTarget, 'event_category': 'lead', 'event_label': 'phone_call', 'value': 110000, 'currency': 'KRW' });
-                    gtag('event', 'generate_lead', { 'method': 'phone', 'value': 110000, 'currency': 'KRW' });
+                    var digits = href.replace(/[^0-9]/g, '');
+                    if (digits.indexOf('66072239') === -1) return;
+                    method = 'phone';
+                    label = 'phone_call';
                   } else if (href.startsWith('sms:')) {
-                    gtag('event', 'conversion', { 'send_to': sendTarget, 'event_category': 'lead', 'event_label': 'sms_booking', 'value': 110000, 'currency': 'KRW' });
-                    gtag('event', 'generate_lead', { 'method': 'sms', 'value': 110000, 'currency': 'KRW' });
-                  } else if (href.includes('wa.me')) {
-                    gtag('event', 'conversion', { 'send_to': sendTarget, 'event_category': 'lead', 'event_label': 'whatsapp_booking', 'value': 110000, 'currency': 'KRW' });
-                    gtag('event', 'generate_lead', { 'method': 'whatsapp', 'value': 110000, 'currency': 'KRW' });
+                    var bodyMatch = /[?&]body=([^&#]+)/.exec(href);
+                    var decodedBody = '';
+                    try { decodedBody = bodyMatch ? decodeURIComponent(bodyMatch[1]).trim() : ''; } catch (err) {}
+                    if (decodedBody.length < 8) return;
+                    method = 'sms';
+                    label = 'sms_booking';
+                  } else if (href.includes('wa.me') || href.includes('api.whatsapp.com')) {
+                    var textMatch = /[?&]text=([^&#]+)/.exec(href);
+                    var decodedText = '';
+                    try { decodedText = textMatch ? decodeURIComponent(textMatch[1]).trim() : ''; } catch (err) {}
+                    if (decodedText.length < 8) return;
+                    method = 'whatsapp';
+                    label = 'whatsapp_booking';
+                  } else {
+                    return;
                   }
+
+                  window.__abamLastConvAt = now;
+                  gtag('event', 'conversion', { 'send_to': sendTarget, 'transaction_id': 'abam_dom_' + now, 'event_category': 'lead', 'event_label': label, 'value': 110000, 'currency': 'KRW' });
+                  gtag('event', 'generate_lead', { 'method': method, 'value': 110000, 'currency': 'KRW' });
                 });
               }
             `,

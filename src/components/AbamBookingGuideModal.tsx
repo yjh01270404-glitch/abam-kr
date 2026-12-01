@@ -160,8 +160,8 @@ export default function AbamBookingGuideModal({
   };
   const nativeSmsHref = getNativeSmsHref();
 
-  const logAbamInquiry = (method: string, summaryText: string) => {
-    fireAbamConversion(method, 110000);
+  const logAbamInquiry = (method: string, summaryText: string, prefilledText?: string) => {
+    fireAbamConversion(method, 110000, prefilledText ?? summaryText);
     try {
       if (typeof window !== 'undefined' && window.fetch) {
         window
@@ -392,10 +392,10 @@ export default function AbamBookingGuideModal({
             <button
               type="button"
               onClick={() => {
-                logAbamInquiry('quick_sms_no_addr', '주소 없이 가능여부 빠른문의');
                 const isApple = isIOS || (typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)));
                 const sep = isApple ? '&body=' : '?body=';
                 const quickMsg = '안녕하세요, 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
+                logAbamInquiry('quick_sms_no_addr', '주소 없이 가능여부 빠른문의', quickMsg);
                 try {
                   if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(quickMsg).catch(() => {});
@@ -741,10 +741,10 @@ export default function AbamBookingGuideModal({
               <button
                 type="button"
                 onClick={() => {
-                  logAbamInquiry('quick_sms_from_form', '주소 없이 가능여부 문의');
                   const isApple = isIOS || (typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)));
                   const sep = isApple ? '&body=' : '?body=';
                   const quickMsg = '안녕하세요, 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
+                  logAbamInquiry('quick_sms_from_form', '주소 없이 가능여부 문의', quickMsg);
                   try {
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                       navigator.clipboard.writeText(quickMsg).catch(() => {});

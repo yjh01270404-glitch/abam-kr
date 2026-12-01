@@ -492,11 +492,10 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         <span>지금 바로 전화상담 ({formattedPhone})</span>
                       </a>
 
-                      {/* 2. 문자 간편예약 (클릭 시 주소입력/즉시문의 선택 모달 열림) */}
+                      {/* 2. 문자 간편예약 (클릭 시 주소입력/즉시문의 선택 모달 열림 - 모달 오픈 시 전환 미집계) */}
                       <button
                         type="button"
                         onClick={() => {
-                          try { fireAbamConversion('sms'); } catch (err) {}
                           openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'ask_address');
                         }}
                         style={{

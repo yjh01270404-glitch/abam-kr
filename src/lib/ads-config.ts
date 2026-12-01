@@ -1,24 +1,40 @@
 export const ABAM_AW_ID = 'AW-17531598852';
 export const ABAM_AW_SEND_TO = 'AW-17531598852/I8qyCL-Vg7odEITw26dB';
 
-export function fireAbamConversion(method: string, value = 110000) {
+const CONV_DEDUP_MS = 2500;
+
+export function fireAbamConversion(method: string, value = 110000, prefilledText?: string): boolean {
   try {
-    if (typeof window !== 'undefined') {
-      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof w.gtag === 'function') {
-        w.gtag('event', 'conversion', {
-          send_to: ABAM_AW_SEND_TO,
-          event_category: 'lead',
-          event_label: `abam_${method}`,
-          value,
-          currency: 'KRW',
-        });
-        w.gtag('event', 'generate_lead', {
-          method,
-          value,
-          currency: 'KRW',
-        });
-      }
+    if (typeof window === 'undefined') return false;
+    if ((method === 'sms' || method.startsWith('sms') || method.startsWith('quick_sms')) && prefilledText !== undefined && prefilledText.trim().length < 8) {
+      return false;
+    }
+    const w = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      __abamLastConvAt?: number;
+    };
+    const now = Date.now();
+    if (typeof w.__abamLastConvAt === 'number' && now - w.__abamLastConvAt < CONV_DEDUP_MS) {
+      return false;
+    }
+    w.__abamLastConvAt = now;
+    if (typeof w.gtag === 'function') {
+      const txId = `abam_${method}_${now}`;
+      w.gtag('event', 'conversion', {
+        send_to: ABAM_AW_SEND_TO,
+        transaction_id: txId,
+        event_category: 'lead',
+        event_label: `abam_${method}`,
+        value,
+        currency: 'KRW',
+      });
+      w.gtag('event', 'generate_lead', {
+        method,
+        value,
+        currency: 'KRW',
+      });
+      return true;
     }
   } catch {}
+  return false;
 }
