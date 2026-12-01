@@ -56,7 +56,7 @@ export async function GET() {
     desc: g.description,
   }));
 
-  const seoItems = INDEXABLE_KEYWORDS.slice(0, 34).map((kw) => {
+  const seoItems = INDEXABLE_KEYWORDS.slice(0, 120).map((kw) => {
     const data = generateSeoPageData(kw);
     const url = `${baseUrl}/seo/${encodeURIComponent(kw.replace(/\s+/g, '-'))}`;
     return {

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { DISTRICTS } from '../lib/region-data';
 import { GUIDES } from '../lib/guides';
-import { isServedKeyword } from '../lib/seo-keywords';
+import { INDEXABLE_KEYWORDS, isServedKeyword } from '../lib/seo-keywords';
 
 const BASE_URL = 'https://abam.kr';
 // 매 빌드마다 바뀌는 new Date() 를 쓰면 모든 URL 이 매번 "방금 수정"으로 보여 구글이 lastmod 를 무시한다.
@@ -10,8 +10,9 @@ const LAST_MODIFIED = new Date('2026-12-02T00:00:00+09:00');
 
 // ── 1. 핵심 메인 & 규정 페이지 ──────────────
 const CORE_PAGES: MetadataRoute.Sitemap = [
-  { url: BASE_URL,                              lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 1.0 },
+  { url: `${BASE_URL}/`,                         lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 1.0 },
   { url: `${BASE_URL}/keywords`,                lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
+  { url: `${BASE_URL}/official/rates`,          lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/seoul`,           lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/gyeonggi-south`,  lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/gyeonggi-north`,  lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
@@ -25,9 +26,7 @@ const CORE_PAGES: MetadataRoute.Sitemap = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const addedUrls = new Set<string>();
 
-  // 사이트맵에는 "실제로 200 으로 응답하는" 서울·경기 허브 페이지만 넣는다.
-  // (동 단위 500여 개 롱테일은 구글이 '발견됨 - 색인 안 됨'으로 밀어내고 있어 사이트맵에서 제외.
-  //  페이지 자체는 그대로 접속 가능하며 내부 링크로 계속 연결된다.)
+  // 사이트맵에는 실제 200 응답 + 고유 가이드가 갖춰진 대표 허브·상권·호텔·단지 페이지를 포함한다.
   const pushSeo = (list: MetadataRoute.Sitemap, kw: string, priority: number) => {
     if (!isServedKeyword(kw)) return;
     const url = `${BASE_URL}/seo/${encodeURIComponent(kw)}`;
@@ -42,6 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '출장안마',
     '출장홈타이',
     '홈타이',
+    '홈마사지',
+    '서울홈마사지',
     '서울출장마사지',
     '서울출장안마',
     '서울홈타이',
@@ -59,7 +60,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pushSeo(districtPages, `${d.short}홈타이`, 0.85);
   }
 
-  // ── 4. 실전 안심 이용 가이드 ──────────────
+  // ── 4. 나머지 색인 허용 핵심 상권·호텔·단지·헤드 키워드 전체 ──────────────
+  const additionalIndexablePages: MetadataRoute.Sitemap = [];
+  for (const k of INDEXABLE_KEYWORDS) {
+    pushSeo(additionalIndexablePages, k, 0.85);
+  }
+
+  // ── 5. 실전 안심 이용 가이드 ──────────────
   const guidePages: MetadataRoute.Sitemap = GUIDES.map((g) => ({
     url: `${BASE_URL}/guide/${g.slug}`,
     lastModified: LAST_MODIFIED,
@@ -67,5 +74,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...CORE_PAGES, ...masterPages, ...districtPages, ...guidePages];
+  return [...CORE_PAGES, ...masterPages, ...districtPages, ...additionalIndexablePages, ...guidePages];
 }

@@ -4,11 +4,11 @@ import AbamLanding from '../components/AbamLanding';
 import { KO } from '../lib/landing-content';
 
 export const metadata: Metadata = {
-  title: '⚡[전원20대·선입금0원] 서울·경기 출장마사지 홈타이 아밤 | 100% 대면결제',
+  title: '서울·경기·인천 출장마사지 · 홈타이·홈마사지 1위 아밤 | 선입금 0원 100% 대면결제',
   description:
-    '⭐평점 4.9 (리뷰 376개) | ☎ 010-6607-2239 전원 20대 전문 관리사 서울 25개구·경기 전지역 30분 도착 보장! 예약금·선입금 일절 없는 100% 대면결제. A코스(로얄 타이) 8만·B코스(힐링 아로마) 9만·C코스(스페셜 건식타이+힐링아로마) 12만 정찰제.',
+    '평점 4.9 (리뷰 376개) | ☎ 010-6607-2239 서울 25개구·경기·인천 30분 도착! 전원 20대 관리사 · 예약금·선입금 0원 100% 현장 대면결제. 타이 8만·아로마 9만·스페셜 12만 정찰제.',
   alternates: {
-    canonical: 'https://abam.kr',
+    canonical: 'https://abam.kr/',
   },
 };
 

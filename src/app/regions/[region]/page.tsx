@@ -430,6 +430,51 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
           </div>
         </section>
 
+        {/* 정찰 코스 안내 & 서울·수도권 전 거점 한눈에 보기 (내부 링크 밀도 및 정보성 강화) */}
+        <section style={{ marginBottom: '32px', background: '#0f1626', border: '1px solid #1e293b', borderRadius: '14px', padding: '22px 20px' }}>
+          <h2 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '0 0 12px', borderLeft: '4px solid #eec14b', paddingLeft: '12px' }}>
+            {hub.name} 공식 정찰 요금 &amp; 100% 후불 대면결제 원칙
+          </h2>
+          <p style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 14px', wordBreak: 'keep-all' }}>
+            아밤(Abam.kr)은 {hub.name} 전역 어디든 추가 출장비·심야할증·선입금 예약금 없이 20~35분 내 1:1 방문 케어를 제공합니다. <strong>A코스(로얄 타이)</strong> 60분 8만 · 90분 10만 · 120분 12만, <strong>B코스(힐링 아로마)</strong> 60분 9만 · 90분 11만 · 120분 14만, <strong>C코스(스페셜 건식타이+아로마)</strong> 90분 12만 · 120분 16만 정찰제입니다.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
+            {[
+              '강남출장마사지', '서초출장마사지', '송파출장마사지', '강동출장마사지', '마포출장마사지',
+              '용산출장마사지', '영등포출장마사지', '영등포출장안마', '성동출장마사지', '광진출장마사지',
+              '동작출장마사지', '관악출장마사지', '서대문출장마사지', '은평출장마사지', '종로출장마사지',
+              '중구출장마사지', '동대문출장마사지', '성북출장마사지', '강북출장마사지', '도봉출장마사지',
+              '노원출장마사지', '중랑출장마사지', '강서출장마사지', '양천출장마사지', '구로출장마사지', '금천출장마사지',
+            ].map((kw) => (
+              <Link
+                key={kw}
+                href={`/seo/${encodeURIComponent(kw)}`}
+                style={{ fontSize: '12px', color: '#fde68a', background: '#162038', border: '1px solid #2b3a58', borderRadius: '999px', padding: '5px 11px', textDecoration: 'none', fontWeight: 700 }}
+              >
+                {kw}
+              </Link>
+            ))}
+          </div>
+          <div style={{ fontSize: '13px', fontWeight: 800, color: '#94a3b8', marginBottom: '8px' }}>
+            주요 5성급 호텔 · 상권 · 홈타이 인기 가이드
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {[
+              '홈타이', '홈마사지', '서울홈마사지', '콘래드호텔출장마사지', '신라호텔출장마사지',
+              '조선팰리스출장마사지', '시그니엘출장마사지', '수원출장마사지', '분당출장마사지',
+              '판교출장마사지', '일산출장마사지', '동탄출장마사지', '송도출장마사지', '부천출장마사지',
+            ].map((kw) => (
+              <Link
+                key={kw}
+                href={`/seo/${encodeURIComponent(kw)}`}
+                style={{ fontSize: '12px', color: '#cbd5e1', background: '#11192c', border: '1px solid #24324d', borderRadius: '999px', padding: '5px 11px', textDecoration: 'none', fontWeight: 600 }}
+              >
+                {kw}
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* 다른 지역 안내 바로가기 */}
         <section style={{ padding: '22px 20px', background: '#0f1626', border: '1px solid #1e293b', borderRadius: '14px' }}>
           <div style={{ fontSize: '15px', fontWeight: 900, color: '#ffffff', marginBottom: '12px' }}>수도권 인접 권역 허브 바로가기</div>
