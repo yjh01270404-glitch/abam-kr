@@ -547,12 +547,21 @@ export function generateSeoPageData(keyword: string) {
   const isCompetitor = /도도|스피드|나비|황제|에이스|원출장|원홈타이|로얄|스타|퀸|엔젤|달콤|시크릿|미라클|애플|골드|마통|마사지몬|하이타이|다누워|마캉스|비교|순위|업체/.test(kw);
   const isPrimaryRank1 = /출장마사지1위|출장안마1위/.test(kw) || kw === '출장마사지' || kw === '출장안마';
   const metroTarget = resolveMetroTarget(kw);
+  const isDistrictHub = Boolean(
+    district && (kw.includes(district.short) || kw.includes(district.gu.replace(/[구시군]$/, '')))
+  );
+  const useSpecificMetroSeo = Boolean(
+    metroTarget &&
+      (metroTarget.category === 'hotel' ||
+        metroTarget.category === 'apartment' ||
+        (metroTarget.category === 'dong' && !isDistrictHub && !isPrimaryRank1 && !isAbamBrand && !isCompetitor))
+  );
 
   let title = '';
   let description = '';
   let h1 = '';
 
-  if (metroTarget) {
+  if (useSpecificMetroSeo) {
     title = `${metroTarget.name} 출장마사지 8만원~ | ${metroTarget.parentArea} 20분 안심 대면결제 아밤`;
     description = `☎ 010-6607-2239 | ${metroTarget.name} 출장마사지 — ${metroTarget.parentArea} 전역 1:1 방문 맞춤 케어! 선입금·예약금 없는 100% 대면결제, 타이 8만원~ 아로마 9만원~ 투명 정찰제.`;
     h1 = `${metroTarget.name} 출장마사지 — 선입금 0원 대면결제 아밤 [Abam.kr]`;
@@ -625,28 +634,47 @@ export interface UniqueSeoSections {
 export function generateUniqueSeoSections(keyword: string): UniqueSeoSections {
   const data = generateSeoPageData(keyword);
   const kw = data.keyword;
+  const d = data.district;
+  const isDistrictHub = Boolean(
+    d && (kw.includes(d.short) || kw.includes(d.gu.replace(/[구시군]$/, '')))
+  );
   const metroTarget = resolveMetroTarget(kw);
+  const useSpecificMetroContent = Boolean(
+    metroTarget &&
+      (metroTarget.category === 'hotel' ||
+        metroTarget.category === 'apartment' ||
+        (metroTarget.category === 'dong' && !isDistrictHub))
+  );
 
-  if (metroTarget) {
+  if (useSpecificMetroContent) {
+    const mergedLandmarks = Array.from(
+      new Set([...(metroTarget.landmarks || []), ...(d?.local?.landmarks?.slice(0, 3) || [])])
+    );
+    const mergedTips = [
+      metroTarget.trafficNotes,
+      metroTarget.stayType,
+      ...(d?.local?.tips?.slice(0, 2) || []),
+    ].filter(Boolean);
+    const mergedIntros = [
+      ...metroTarget.introParagraphs,
+      ...(d?.local?.intro ? d.local.intro.split('\n').filter(Boolean).slice(0, 2) : []),
+      `무엇보다 아밤(Abam.kr)은 ${metroTarget.name} 이용 시 예약금·보증금 등의 사전 입금을 절대 요구하지 않으며, 현장에 도착해 눈으로 확인하신 후 현금·계좌이체·카드로 결제하는 100% 대면결제만을 엄격히 준수합니다.`,
+    ];
     return {
       summaryTitle: `${metroTarget.name} 1:1 방문 케어 및 ${metroTarget.parentArea} 배차 안내`,
-      introParagraphs: [
-        ...metroTarget.introParagraphs,
-        `무엇보다 아밤(Abam.kr)은 ${metroTarget.name} 이용 시 예약금·보증금 등의 사전 입금을 절대 요구하지 않으며, 현장에 도착해 눈으로 확인하신 후 현금·계좌이체·카드로 결제하는 100% 대면결제만을 엄격히 준수합니다.`
-      ],
+      introParagraphs: mergedIntros,
       dispatchHighlightTitle: `${metroTarget.name} 특화 신속 배차 및 이용 환경 (${metroTarget.trafficNotes})`,
       dispatchBullets: metroTarget.dispatchBullets,
       courseMatchTitle: `${metroTarget.name} 고객 추천 정찰제 코스`,
-      courseMatchText: `${metroTarget.name} 고객님들께서는 주로 하루의 피로를 깊숙이 풀어주는 '타이 90분(10만 원)' 또는 '아로마 90분(11만 원)', 전신 힐링 '스페셜 120분(16만 원)'을 가장 많이 선택하십니다. 전 코스는 주·야간 추가 할증 없이 정찰제로 운영됩니다.`,
+      courseMatchText: `${metroTarget.name} (${d?.stay || metroTarget.stayType}) 고객님들께서는 주로 하루의 피로를 깊숙이 풀어주는 '타이 90분(10만 원)' 또는 '아로마 90분(11만 원)', 전신 힐링 '스페셜 120분(16만 원)'을 가장 많이 선택하십니다. 전 코스는 주·야간 추가 할증 없이 정찰제로 운영됩니다.`,
       accessChecklistTitle: `${metroTarget.name} 안심 입실 및 이용 체크포인트`,
       accessChecklist: metroTarget.accessChecklist,
-      landmarks: metroTarget.landmarks,
-      tips: [metroTarget.trafficNotes, metroTarget.stayType],
-      faqs: metroTarget.faqs
+      landmarks: mergedLandmarks,
+      tips: mergedTips,
+      faqs: metroTarget.faqs,
     };
   }
 
-  const d = data.district;
   const isHotel = /호텔|모텔|숙소|레지던스/.test(kw);
   const isPostpay = /선입금|대면결제|사기/.test(kw);
   const isNight = /심야|야간|새벽|24/.test(kw);
@@ -697,41 +725,38 @@ export function generateUniqueSeoSections(keyword: string): UniqueSeoSections {
           `[일정 변경 및 시간 조율] ${d.stations[0]} 및 ${d.areas[0]} 일대 퇴근길·심야 교통 상황에 따라 예상 도착 시각을 문자로 투명하게 실시간 안내해 드립니다.`,
         ];
 
+    const landmarksText = d.local?.landmarks?.slice(0, 4).join('·') || d.stations.slice(0, 3).join('·');
     return {
       summaryTitle: `${cityPrefix} (${d.short}) ${kw} 지역 특화 배차 및 상권 분석`,
       introParagraphs: safeIntro,
       dispatchHighlightTitle: `${d.gu} 거점별 실시간 출발 동선 및 평균 도착 시간 (${d.eta})`,
       dispatchBullets,
       courseMatchTitle: `${d.gu} 고객 선호도 기반 ${kw} 추천 코스 가이드`,
-      courseMatchText: `${d.gu} 고객님들께서는 ${d.note} 특성상 목·어깨·승모근의 묵직한 피로를 시원하게 풀어주는 '타이(60분 8만 원 / 90분 10만 원 / 120분 12만 원)', '아로마(60분 9만 원 / 90분 11만 원 / 120분 14만 원)', 그리고 두 가지를 결합한 '스페셜(90분 12만 원 / 120분 16만 원)' 선택 비중이 가장 높습니다. 모든 코스는 정찰제로 운영되며 현장에서도 컨디션에 따라 상담 후 선택하실 수 있습니다.`,
-      accessChecklistTitle: `${d.gu} 자택 · 호텔 방문 시 원활한 입실을 위한 3가지 체크포인트`,
+      courseMatchText: `${mainStations} 및 ${subAreas} 일대 고객님들께서는 ${d.note} 특성상 장시간 긴장으로 뭉친 목·어깨·허리를 풀어주는 '타이(60분 8만 원 / 90분 10만 원 / 120분 12만 원)', 숙면과 순환 케어에 적합한 '아로마(60분 9만 원 / 90분 11만 원 / 120분 14만 원)', 지압과 오일을 결합한 '스페셜(90분 12만 원 / 120분 16만 원)'을 가장 많이 선택하십니다. ${d.stay} 환경에서도 1회용 위생 시트와 수용성 천연 오일을 지참해 쾌적하게 진행합니다.`,
+      accessChecklistTitle: `${d.gu} 자택 · 호텔 방문 시 원활한 입실을 위한 체크포인트`,
       accessChecklist,
       landmarks: d.local?.landmarks,
       tips: d.local?.tips,
       faqs: [
         {
-          q: `지금 바로 방문 예약이 가능한가요? 영업시간과 마지막 마감 시간은 어떻게 되나요?`,
-          a: `네, 100% 방문 가능합니다. ${d.gu} 권역은 매일 저녁 18:00부터 익일 새벽 05:00 마감까지 ${mainStations} 및 ${subAreas} 전역에 전담 이동팀이 상시 대기하여 즉시 배차됩니다.`,
+          q: `${d.gu} (${subAreas}) 일대 지금 바로 방문 예약이 가능한가요?`,
+          a: `네, 매일 저녁 18:00부터 익일 새벽 05:00 마감까지 ${mainStations} 및 ${landmarksText} 인접 상시 이동팀이 대기하고 있어 평균 ${d.eta} 이내 신속하게 배차됩니다.`,
         },
         {
-          q: `선입금이나 예약금을 요구하지 않는 진짜 100% 대면결제가 맞나요?`,
-          a: `네, 단 1원도 없습니다. 아밤(Abam.kr)은 ${d.gu} 현장에 관리사가 직접 도착 시 대면결제하는 100% 대면결제 원칙만을 준수합니다. 어떠한 경우에도 사전 계좌이체나 보증금을 요구하지 않습니다.`,
+          q: `${d.short} 방문 홈케어 이용 시 선입금이나 예약금을 먼저 보내야 하나요?`,
+          a: `단 1원도 요구하지 않습니다. 아밤(Abam.kr)은 ${cityPrefix} 전역 100% 현장 대면결제 원칙을 고수하며, 관리사가 도착한 후 현장에서 현금·계좌이체·카드로 안전하게 결제하시면 됩니다.`,
         },
         {
-          q: `예약 시 주소나 전화번호 등 개인정보가 웹사이트나 서버에 기록으로 남나요?`,
-          a: `일절 남지 않습니다. 예약 상담 및 배차에 필요한 최소한의 주소 정보는 관리사 도착 및 케어 완료 즉시 복구 불가능하게 파기되며, 서버나 데이터베이스에 고객님의 개인정보를 영구 보관하거나 기록하지 않는 100% 안심 비밀보장 시스템으로 운영됩니다.`,
+          q: `${d.gu} 내 호텔·오피스텔·아파트 주차나 출입 보안은 어떻게 진행되나요?`,
+          a: `${d.stay} 특성에 맞춰 사전 조율합니다. 호텔·모텔 등 카드키 보안 숙소는 1층 로비에서 대면 후 동행 입실하며, 아파트·오피스텔은 공동현관 출입 방법만 알려주시면 조용하고 빠르게 방문합니다.`,
         },
         {
-          q: `${d.gu}에 있는 호텔, 모텔, 오피스텔, 원룸 등 어떤 장소든 방문이 가능한가요?`,
-          a: `네, 고객님이 머무시는 모든 공간에 방문 가능합니다. ${d.stay} 등 카드키 보안이 있는 숙소의 경우 도착 연락 후 1층 로비에서 대면결제를 마치고 관리사와 함께 객실로 편안하게 입실하시면 됩니다.`,
+          q: `${cityPrefix} 방문 시 정찰 금액 외 심야 할증이나 출장비가 추가되나요?`,
+          a: `추가 출장비나 심야 할증은 0원입니다. ${d.areas.slice(0, 4).join(', ')} 전 구역 동일하게 타이(8만~12만)·아로마(9만~14만)·스페셜(12만~16만) 홈페이지 정찰 금액 그대로 이용하실 수 있습니다.`,
         },
         {
-          q: `${d.short} 지역 방문 시 정찰 가격 외에 심야 할증이나 출장비가 붙나요?`,
-          a: `추가 비용은 0원입니다. ${cityPrefix} 전 지역 어디든 출장비·교통비·심야 할증은 일절 없으며, 홈페이지에 명시된 타이(8만~12만)·아로마(9만~14만)·스페셜(12만~16만) 정찰 금액만 대면결제하시면 됩니다.`,
-        },
-        {
-          q: `${d.gu}에서 ${kw} 부르면 실제로 도착까지 얼마나 걸리나요?`,
-          a: `${d.gu} 내 ${d.stations.slice(0, 3).join(', ')} 인근에 상주하는 전담 이동팀이 배차되어 평균 ${d.eta} 내외로 도착합니다. 퇴근길이나 심야 피크타임에는 30~50분 전 미리 예약해 주시면 원하시는 시간에 오차 없이 방문합니다.`,
+          q: `${d.gu} 방문 케어 후 개인정보나 주소 기록이 남을까 봐 걱정됩니다.`,
+          a: `배차 및 방문 안내에 사용된 최소 연락 내역은 관리사 도착 및 케어 종료 즉시 폐기되며 웹사이트나 서버 DB에 영구 보관하지 않습니다.`,
         },
       ],
     };

@@ -335,7 +335,7 @@ export default async function SeoLandingPage({ params }: Props) {
               </div>
               <div style={{ position: "absolute", bottom: "16px", left: "18px", right: "18px", color: "#ffffff" }}>
                 <div style={{ fontSize: "12.5px", fontWeight: 800, color: "#fde047", marginBottom: "4px" }}>
-                  {data.region} 자택 · 오피스텔 · 호텔 25~35분 신속 방문
+                  {district ? `${district.city ? `${district.city} ` : "서울특별시 "}${district.gu} (${district.areas.slice(0, 3).join("·")}) 평균 ${district.eta} 방문` : `${data.region} 자택 · 오피스텔 · 호텔 25~35분 신속 방문`}
                 </div>
                 <h1 style={{ fontSize: "clamp(20px, 2.3vw, 28px)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.3, margin: 0, color: "#ffffff", wordBreak: "keep-all" }}>
                   {data.h1}
@@ -344,7 +344,7 @@ export default async function SeoLandingPage({ params }: Props) {
             </div>
 
             <div style={{ padding: "16px 18px", background: "#0f1626", borderTop: "1px solid #1e293b", display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center", justifyContent: "space-between", fontSize: "12.5px", color: "#cbd5e1" }}>
-              <span>⚡ 평균 25~35분 신속 도착</span>
+              <span>⚡ {district ? `평균 ${district.eta} 도착` : "평균 25~35분 신속 도착"}</span>
               <span>•</span>
               <span>🏨 호텔·모텔 1층 로비 픽업</span>
               <span>•</span>
@@ -732,6 +732,23 @@ export default async function SeoLandingPage({ params }: Props) {
                   </div>
                 ))}
               </div>
+            </div>
+
+            <div style={{ marginTop: "14px", background: "#141d31", border: "1px solid #263552", borderRadius: "12px", padding: "16px" }}>
+              <h3 style={{ fontSize: "14.5px", fontWeight: 800, color: "#fde047", margin: "0 0 8px 0" }}>
+                {unique.courseMatchTitle}
+              </h3>
+              <p style={{ fontSize: "13px", color: "#cbd5e1", lineHeight: 1.68, margin: "0 0 12px 0", wordBreak: "keep-all" }}>
+                {unique.courseMatchText}
+              </p>
+              <h4 style={{ fontSize: "13.5px", fontWeight: 800, color: "#34d399", margin: "0 0 8px 0" }}>
+                {unique.accessChecklistTitle}
+              </h4>
+              <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "6px", fontSize: "12.5px", color: "#cbd5e1", lineHeight: 1.6 }}>
+                {unique.accessChecklist.map((item, idx) => (
+                  <li key={idx} style={{ wordBreak: "keep-all" }}>{item}</li>
+                ))}
+              </ul>
             </div>
           </div>
 
