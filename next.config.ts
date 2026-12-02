@@ -87,6 +87,36 @@ const nextConfig: NextConfig = {
         destination: '/guide/late-night-massage',
         permanent: true,
       },
+      {
+        source: '/010-6607-2239',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/010-6607-2239/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/xn--3f5bzjx4c020a',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/xn--3f5bzjx4c020a/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/%EC%A0%84%ED%99%94%EC%98%88%EC%95%BD',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/plugin/:path*',
+        destination: '/',
+        permanent: true,
+      },
       ...LEGACY_REDIRECT_SOURCES.map((source) => ({
         source,
         destination: '/',

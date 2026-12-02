@@ -12,7 +12,6 @@ const LAST_MODIFIED = new Date('2026-12-02T00:00:00+09:00');
 const CORE_PAGES: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/`,                         lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 1.0 },
   { url: `${BASE_URL}/keywords`,                lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
-  { url: `${BASE_URL}/official/rates`,          lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/seoul`,           lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/gyeonggi-south`,  lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/gyeonggi-north`,  lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
