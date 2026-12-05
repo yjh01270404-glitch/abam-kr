@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { DISTRICTS } from '../lib/region-data';
 import { GUIDES } from '../lib/guides';
-import { INDEXABLE_KEYWORDS, isServedKeyword } from '../lib/seo-keywords';
+import { INDEXABLE_KEYWORDS, isIndexableKeyword } from '../lib/seo-keywords';
 
 const BASE_URL = 'https://abam.kr';
 // 매 빌드마다 바뀌는 new Date() 를 쓰면 모든 URL 이 매번 "방금 수정"으로 보여 구글이 lastmod 를 무시한다.
@@ -25,9 +25,9 @@ const CORE_PAGES: MetadataRoute.Sitemap = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const addedUrls = new Set<string>();
 
-  // 사이트맵에는 실제 200 응답 + 고유 가이드가 갖춰진 대표 허브·상권·호텔·단지 페이지를 포함한다.
+  // 사이트맵에는 "문서당 대표 URL 1개"만 넣는다. (서비스어 변형 301 · 상권 canonical 통합 URL 은 제외)
   const pushSeo = (list: MetadataRoute.Sitemap, kw: string, priority: number) => {
-    if (!isServedKeyword(kw)) return;
+    if (!isIndexableKeyword(kw)) return;
     const url = `${BASE_URL}/seo/${encodeURIComponent(kw)}`;
     if (addedUrls.has(url)) return;
     addedUrls.add(url);
@@ -36,17 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // ── 2. 대표 마스터 검색어 ──────────────
   const masterKeywords = [
-    '출장마사지',
-    '출장안마',
-    '출장홈타이',
-    '홈타이',
-    '홈마사지',
-    '서울홈마사지',
     '서울출장마사지',
-    '서울출장안마',
-    '서울홈타이',
     '경기출장마사지',
     '인천출장마사지',
+    '호텔출장마사지',
+    '출장마사지가격표',
+    '심야출장마사지',
+    '대면결제출장마사지',
     '아밤출장마사지',
   ];
   const masterPages: MetadataRoute.Sitemap = [];

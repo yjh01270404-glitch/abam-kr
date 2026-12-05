@@ -11,6 +11,8 @@ import {
   isServedKeyword,
   hubKeywordFor,
   generateUniqueSeoSections,
+  canonicalPathFor,
+  redirectPathFor,
 } from "../../../lib/seo-keywords";
 import { DISTRICTS } from "../../../lib/region-data";
 import { findGeoLocation } from "../../../lib/geo-coords";
@@ -124,8 +126,11 @@ export async function generateMetadata({ params }: Props) {
   }
   const data = generateSeoPageData(keyword);
   const selfUrl = `${SITE_URL}/seo/${encodeURIComponent(decoded.replace(/\s+/g, "-"))}`;
-  const canonicalUrl = selfUrl; // 100% self-referencing canonical to eliminate GSC duplicate/canonical errors
-  const canIndex = isIndexableKeyword(decoded);
+  // 같은 의도의 변형 페이지(안마·홈타이 등)·하위 상권 페이지는 대표 URL 로 canonical 통합한다.
+  const canonPath = canonicalPathFor(decoded);
+  const canonicalUrl = canonPath === "/" ? `${SITE_URL}/` : `${SITE_URL}${canonPath}`;
+  const consolidated = canonicalUrl !== selfUrl;
+  const canIndex = isIndexableKeyword(decoded) || (consolidated && canonPath !== "/");
 
   return {
     title: { absolute: data.title },
@@ -184,10 +189,14 @@ export default async function SeoLandingPage({ params }: Props) {
   if (!isServedKeyword(decoded)) {
     permanentRedirect('/');
   }
+  const variantRedirect = redirectPathFor(decoded);
+  if (variantRedirect) {
+    permanentRedirect(variantRedirect);
+  }
   const data = generateSeoPageData(keyword);
   const district = data.district;
   const unique = generateUniqueSeoSections(decoded);
-  const canonicalUrl = `${SITE_URL}/seo/${encodeURIComponent(decoded.replace(/\s+/g, "-"))}`;
+  const canonicalUrl = `${SITE_URL}${canonicalPathFor(decoded)}`;
 
   const hubLinks = DISTRICTS.map((d) => hubKeywordFor(d)).filter((k) => k !== decoded);
   const relatedKeywords = Array.from(

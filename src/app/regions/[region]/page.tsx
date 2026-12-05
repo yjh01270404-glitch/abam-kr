@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import AbamBrandLogo from '../../../components/AbamBrandLogo';
 import AbamBottomBookingBar from '../../../components/AbamBottomBookingBar';
 import RegionLiveStatusBanner from '../../../components/RegionLiveStatusBanner';
+import { variantTarget } from '../../../lib/seo-keywords';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400;
@@ -441,11 +442,11 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
             {[
               '강남출장마사지', '서초출장마사지', '송파출장마사지', '강동출장마사지', '마포출장마사지',
-              '용산출장마사지', '영등포출장마사지', '영등포출장안마', '성동출장마사지', '광진출장마사지',
+              '용산출장마사지', '영등포출장마사지', '성동출장마사지', '광진출장마사지',
               '동작출장마사지', '관악출장마사지', '서대문출장마사지', '은평출장마사지', '종로출장마사지',
               '중구출장마사지', '동대문출장마사지', '성북출장마사지', '강북출장마사지', '도봉출장마사지',
               '노원출장마사지', '중랑출장마사지', '강서출장마사지', '양천출장마사지', '구로출장마사지', '금천출장마사지',
-            ].map((kw) => (
+            ].filter((kw) => variantTarget(kw) === null).map((kw) => (
               <Link
                 key={kw}
                 href={`/seo/${encodeURIComponent(kw)}`}
@@ -460,10 +461,11 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {[
-              '홈타이', '홈마사지', '서울홈마사지', '콘래드호텔출장마사지', '신라호텔출장마사지',
+              '서울출장마사지', '호텔출장마사지', '출장마사지가격표', '심야출장마사지', '대면결제출장마사지',
+              '콘래드호텔출장마사지', '신라호텔출장마사지',
               '조선팰리스출장마사지', '시그니엘출장마사지', '수원출장마사지', '분당출장마사지',
-              '판교출장마사지', '일산출장마사지', '동탄출장마사지', '송도출장마사지', '부천출장마사지',
-            ].map((kw) => (
+              '일산출장마사지', '동탄출장마사지', '송도출장마사지', '부천출장마사지',
+            ].filter((kw) => variantTarget(kw) === null).map((kw) => (
               <Link
                 key={kw}
                 href={`/seo/${encodeURIComponent(kw)}`}

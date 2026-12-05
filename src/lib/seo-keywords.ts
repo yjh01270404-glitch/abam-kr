@@ -511,14 +511,102 @@ const BESPOKE_GUIDES = [
   '시그니엘출장마사지', '시그니엘호텔출장안마',
   '반포자이출장마사지', '아크로리버파크출장마사지', '래미안원베일리출장마사지',
 ];
+// ─────────────────────────────────────────────────────────────────────────────
+// 키워드 변형 통합 규칙 (2026-12-06 실측 근거)
+//  - 같은 지역의 "출장마사지/출장안마/홈타이" 변형 페이지는 본문이 89~94% 동일(5-gram Jaccard),
+//    일반 헤드 키워드 77개는 서로 88% 동일 → 구글이 "크롤링됨/발견됨 - 색인 미생성",
+//    "중복, 다른 표준 선택" 으로 분류하던 직접 원인.
+//  - 해결: 검색 의도(문서)당 대표 URL 1개만 색인·사이트맵 대상으로 두고,
+//    단순 서비스어 변형은 대표 URL로 301, 상권(하위 지역) 페이지는 상위 구 페이지로 canonical 통합.
+//  - 변형의 검색어(안마·홈타이)는 대표 페이지의 title/H1/본문에 함께 포함시켜 흡수한다.
+// ─────────────────────────────────────────────────────────────────────────────
+const INTENT_REPS = new Set<string>([
+  '서울출장마사지', '경기출장마사지', '인천출장마사지',
+  '호텔출장마사지', '출장마사지가격표', '심야출장마사지', '대면결제출장마사지',
+  '아밤출장마사지',
+]);
+const HEAD_SET = new Set<string>(HEAD_TERMS.map((k) => k.replace(/\s+/g, '')));
+const REGION_GENERIC_REST = ['홈마사지', '출장안마', '홈타이', '출장홈타이', '출장서비스', '마사지추천', '출장홈케어', '홈케어'];
+
+// 상권·역세권·랜드마크 페이지 → 상위 구/시 대표 페이지 (canonical 통합, 200 유지)
+const SUBAREA_PARENT: Record<string, string> = {
+  '역삼출장마사지': '강남출장마사지', '논현출장마사지': '강남출장마사지', '선릉출장마사지': '강남출장마사지',
+  '테헤란로출장마사지': '강남출장마사지', '강남대로출장마사지': '강남출장마사지',
+  '반포출장마사지': '서초출장마사지',
+  '아크로리버파크출장마사지': '반포자이출장마사지', '래미안원베일리출장마사지': '반포자이출장마사지',
+  '잠실출장마사지': '송파출장마사지', '홍대출장마사지': '마포출장마사지', '이태원출장마사지': '용산출장마사지',
+  '여의도출장마사지': '영등포출장마사지', '광화문출장마사지': '종로출장마사지',
+  '명동출장마사지': '중구출장마사지', '을지로출장마사지': '중구출장마사지',
+  '광교출장마사지': '수원출장마사지', '인계동출장마사지': '수원출장마사지',
+  '판교출장마사지': '분당출장마사지', '판교역로출장마사지': '분당출장마사지',
+  '천호출장마사지': '강동출장마사지', '성수출장마사지': '성동출장마사지', '건대출장마사지': '광진출장마사지',
+  '사당출장마사지': '동작출장마사지', '신림출장마사지': '관악출장마사지', '신촌출장마사지': '서대문출장마사지',
+  '마곡출장마사지': '강서출장마사지', '산본출장마사지': '군포출장마사지', '모란출장마사지': '성남출장마사지',
+  '송탄출장마사지': '평택출장마사지', '고덕출장마사지': '평택출장마사지',
+};
+
+function variantTargetOnce(k: string): string | null {
+  if (INTENT_REPS.has(k)) return null;
+  if (/^(아밤|아름다운밤)/.test(k)) return '아밤출장마사지';
+  if (/^왓포/.test(k)) return 'HOME';
+  if (/추천업체|비교|순위/.test(k)) return 'HOME';
+  const geo = k.match(/^(서울|경기|인천)(.+)$/);
+  if (geo && REGION_GENERIC_REST.includes(geo[2])) return `${geo[1]}출장마사지`;
+  if (/가격|비용|요금/.test(k)) return '출장마사지가격표';
+  if (/심야|야간|새벽/.test(k)) return '심야출장마사지';
+  if (/대면결제|선입금/.test(k)) return '대면결제출장마사지';
+  if (/^(호텔|비즈니스호텔|호텔룸|호텔객실)/.test(k)) return '호텔출장마사지';
+  const m = k.match(/^(.+?)(출장안마|출장홈타이|출장홈케어|홈타이|홈마사지|홈케어|출장서비스)$/);
+  if (m) {
+    const cand = `${m[1]}출장마사지`;
+    if (CANDIDATE_SET.has(cand)) return cand;
+    const cand2 = `${m[1].replace(/호텔$/, '')}출장마사지`;
+    if (CANDIDATE_SET.has(cand2)) return cand2;
+  }
+  if (HEAD_SET.has(k)) return 'HOME';
+  return null;
+}
+
+/** 서비스어만 다른 변형이면 대표 키워드('HOME' = 메인 페이지)를, 이미 대표이면 null */
+export function variantTarget(kw: string): string | null {
+  const k = kw.replace(/\s+/g, '');
+  if (!CANDIDATE_SET.has(k)) return null;
+  let cur = variantTargetOnce(k);
+  if (!cur) return null;
+  for (let i = 0; i < 3 && cur !== 'HOME'; i++) {
+    const nxt = variantTargetOnce(cur);
+    if (!nxt || nxt === cur) break;
+    cur = nxt;
+  }
+  return cur;
+}
+
+/** 301 이동 경로. 변형이 아니면 null */
+export function redirectPathFor(kw: string): string | null {
+  const t = variantTarget(kw);
+  if (!t) return null;
+  return t === 'HOME' ? '/' : `/seo/${encodeURIComponent(t)}`;
+}
+
+/** canonical 경로(상권 페이지는 상위 구 페이지로 통합) */
+export function canonicalPathFor(kw: string): string {
+  const k = kw.replace(/\s+/g, '');
+  const t = variantTarget(k);
+  let base = t ?? k;
+  if (base === 'HOME') return '/';
+  if (SUBAREA_PARENT[base]) base = SUBAREA_PARENT[base];
+  return `/seo/${encodeURIComponent(base)}`;
+}
+
 const INDEXABLE_SET = new Set<string>([
   ...ABAM_BRAND_SEO,
   ...HEAD_TERMS,
+  ...INTENT_REPS,
   ...DISTRICTS.flatMap((d) => [hubKeywordFor(d), `${d.short}출장마사지`, `${d.short}홈타이`]),
   ...GYEONGGI_HUBS,
   ...CORE_COMMERCIAL_HUBS,
   ...BESPOKE_GUIDES,
-].map((k) => k.replace(/\s+/g, '')).filter((k) => CANDIDATE_SET.has(k)));
+].map((k) => k.replace(/\s+/g, '')).filter((k) => CANDIDATE_SET.has(k) && variantTarget(k) === null && !SUBAREA_PARENT[k]));
 
 /** 색인 허용 키워드: 핵심 브랜드·대표 키워드·시군구 허브 및 고유 맞춤 콘텐츠 보유 타깃 */
 export function isIndexableKeyword(kw: string): boolean {
@@ -582,9 +670,12 @@ export function generateSeoPageData(keyword: string) {
     h1 = `대한민국 ${kw} 1위 — 아밤 100% 대면결제`;
   } else if (district) {
     const place = region.replace(/서울 |경기 /, '');
-    title = `${kw} 8만원~ | ${district.short} ${district.eta} 방문 선입금 0원 대면결제 아밤`;
-    description = `☎ 010-6607-2239 | ${district.gu} ${kw} — 8만원~ 선입금 없는 100% 대면결제 아밤(Abam.kr). ${district.stations.slice(0, 3).join('·')} 및 ${district.areas.slice(0, 3).join('·')} 인근 호텔·자택 1:1 방문 맞춤 케어. 평균 ${district.eta} 신속 도착.`;
-    h1 = `${district.gu} ${kw} — 선입금 0원 대면결제 아밤 [Abam.kr]`;
+    // 대표 구/시 페이지는 안마·홈타이 변형 검색어까지 title/H1/설명에서 함께 흡수한다.
+    const synBase = kw.endsWith('출장마사지') ? kw.replace(/출장마사지$/, '') : '';
+    const synTitle = synBase ? `${synBase}출장마사지·출장안마·홈타이` : kw;
+    title = `${synTitle} 8만원~ | ${district.short} ${district.eta} 방문 선입금 0원 대면결제 아밤`;
+    description = `☎ 010-6607-2239 | ${district.gu} ${synTitle} — 8만원~ 선입금 없는 100% 대면결제 아밤(Abam.kr). ${district.stations.slice(0, 3).join('·')} 및 ${district.areas.slice(0, 3).join('·')} 인근 호텔·자택 1:1 방문 맞춤 케어. 평균 ${district.eta} 신속 도착.`;
+    h1 = `${district.gu} ${synTitle} — 선입금 0원 대면결제 아밤 [Abam.kr]`;
   } else if (isCoursePage) {
     title = `${kw} 1위 아밤 [Abam] | 서울·경기 ${course} 대면결제`;
     description = `${kw} — 서울·경기 1위 아밤(Abam.kr). ${course} 60·90·120분 투명 정찰제, 서울·경기 전역 자택·호텔 1:1 방문 맞춤 케어. 선입금 0원 100% 대면결제.`;
@@ -765,7 +856,7 @@ export function generateUniqueSeoSections(keyword: string): UniqueSeoSections {
     };
   }
 
-  return {
+  const generic: UniqueSeoSections = {
     summaryTitle: `${kw} 핵심 이용 가이드 및 서울·경기 선입금 0원 대면결제 표준 시스템`,
     introParagraphs: [
       `"${kw}" 키워드로 신뢰할 수 있는 프리미엄 방문 홈케어를 찾고 계신다면, 선입금·예약금 0원의 100% 대면결제 원칙과 검증된 20대 전문 테라피스트 라인업을 갖춘 아밤(Abam.kr)이 가장 안전하고 명쾌한 해답을 드립니다. 서울특별시 25개 자치구 전역과 경기도 핵심 도시(수원·분당·판교·일산·부천·동탄·평택·안양·용인·김포·하남·남양주 등) 어디서나 동일한 정찰 요금과 특급 호텔 스파 수준의 테라피를 제공합니다.`,
@@ -826,4 +917,134 @@ export function generateUniqueSeoSections(keyword: string): UniqueSeoSections {
       },
     ],
   };
+  return withIntentSections(kw, generic);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 대표(의도별) 페이지 전용 고유 본문 — 서비스어 변형 페이지를 통합하는 대신
+// 각 대표 URL 이 서로 다른 정보를 갖도록 실제 운영 기준(요금·시간·절차·권역 데이터)으로 구성한다.
+// ─────────────────────────────────────────────────────────────────────────────
+function regionLines(city: '서울' | '경기' | '인천') {
+  return DISTRICTS
+    .filter((x) => (city === '서울' ? !x.city || x.city === '서울' : x.city === city))
+    .map((x) => ({
+      label: `${x.gu} (${x.short}출장마사지)`,
+      detail: `${x.stations.slice(0, 3).join('·')} 인근 · 평균 ${x.eta} · ${x.stay}`,
+    }));
+}
+
+function withIntentSections(kw: string, base: UniqueSeoSections): UniqueSeoSections {
+  const k = kw.replace(/\s+/g, '');
+  if (k === '서울출장마사지' || k === '경기출장마사지' || k === '인천출장마사지') {
+    const city = k.slice(0, 2) as '서울' | '경기' | '인천';
+    const lines = regionLines(city);
+    const cityName = city === '서울' ? '서울 25개 자치구' : city === '경기' ? '경기도 주요 시·군' : '인천광역시 주요 권역';
+    return {
+      ...base,
+      summaryTitle: `${cityName} 출장마사지·출장안마·홈타이 권역별 도착 시간과 이용 환경`,
+      introParagraphs: [
+        `${k.replace('출장마사지', '')} 지역에서 출장마사지·출장안마·홈타이를 찾으신다면 아래 권역별 안내에서 가까운 거점의 역세권, 평균 도착 시간, 이용 환경을 먼저 확인하세요. 아밤(Abam.kr)은 ${cityName} 전역을 거점별로 나누어 운영하며, 권역마다 이동 동선과 숙박·주거 환경이 달라 도착 시간 안내도 권역별로 따로 드립니다.`,
+        ...base.introParagraphs.slice(1),
+      ],
+      dispatchHighlightTitle: `${cityName} 권역별 거점·역세권·평균 도착 시간 (${lines.length}개 권역)`,
+      dispatchBullets: lines.length ? lines : base.dispatchBullets,
+    };
+  }
+  if (k === '호텔출장마사지') {
+    return {
+      ...base,
+      summaryTitle: '호텔 출장마사지·출장안마 — 1층 로비 대면결제 후 동행 입실 절차',
+      introParagraphs: [
+        '호텔 투숙 중에 출장마사지·출장안마를 이용하실 때 가장 중요한 것은 카드키 보안 엘리베이터와 프런트 출입 절차입니다. 아밤은 5성급 호텔부터 비즈니스호텔·부티크호텔·레지던스·모텔까지 서울·경기·인천 숙소 어디서나 같은 절차로 방문합니다.',
+        '관리사가 호텔에 도착하면 먼저 안내 문자를 드리고, 고객님이 1층 로비로 내려오셔서 대면결제를 마친 뒤 관리사와 함께 객실로 올라가시는 방식입니다. 접수 때 호텔명과 객실번호를 알려주시면 되고, 예약금·보증금 등 사전 입금은 요구하지 않습니다.',
+        '코스는 A코스 로얄 타이(60분 8만 원~), B코스 힐링 아로마(60분 9만 원~), C코스 스페셜(90분 12만 원~) 모두 호텔에서 동일한 정찰 요금이며 출장비·심야 할증이 없습니다.',
+      ],
+      dispatchHighlightTitle: '호텔 이용 시 접수부터 입실까지 4단계',
+      dispatchBullets: [
+        { label: '1. 접수', detail: '호텔명·객실번호·희망 코스와 시간을 전화 또는 문자 간편예약으로 알려주세요.' },
+        { label: '2. 도착 안내', detail: '관리사 도착 직전에 문자로 로비 도착 시각을 안내해 드립니다.' },
+        { label: '3. 1층 로비 대면결제', detail: '로비에서 현금·계좌이체·카드(사전 고지) 중 편한 방법으로 현장 결제합니다.' },
+        { label: '4. 동행 입실', detail: '카드키 보안이 있는 호텔은 고객님과 함께 엘리베이터를 이용해 객실로 이동합니다.' },
+        { label: '호텔별 상세 안내', detail: '콘래드·신라·조선팰리스·시그니엘 등 주요 호텔은 호텔명 전용 안내 페이지에서 확인할 수 있습니다.' },
+      ],
+      faqs: [
+        { q: '객실번호는 언제 알려드리나요?', a: '예약 접수 때 호텔명과 객실번호를 알려주세요. 관리사 도착 후에는 1층 로비에서 대면결제를 마치고 함께 객실로 이동합니다.' },
+        { q: '모텔·레지던스·비즈니스호텔도 같은 방식인가요?', a: '네. 숙소 등급과 관계없이 서울·경기·인천 지역 숙소는 동일한 로비 대면결제 후 동행 입실 절차로 방문합니다.' },
+        { q: '호텔 이용 시 추가 출장비나 심야 할증이 있나요?', a: '없습니다. 정찰 요금(타이 8만~12만 원, 아로마 9만~14만 원, 스페셜 12만~16만 원) 그대로이며 사전 입금은 받지 않습니다.' },
+        { q: '운영 시간은 어떻게 되나요?', a: '매일 18:00부터 익일 05:00까지 운영합니다. 숙소 위치에 따라 평균 20~35분 내외로 도착합니다.' },
+      ],
+    };
+  }
+  if (k === '출장마사지가격표') {
+    return {
+      ...base,
+      summaryTitle: '출장마사지·출장안마·홈타이 정찰 가격표 — 코스별 시간별 요금',
+      introParagraphs: [
+        '아밤의 요금은 코스와 시간만으로 정해지는 100% 정찰제입니다. 방문 지역, 심야 시간대, 숙소 종류에 따른 추가 요금이 없고, 예약금·선입금도 받지 않으며 관리사가 도착한 뒤 현장에서 결제합니다.',
+        '아래 표의 금액이 안내된 전부이며, 현장에서 옵션을 강요하거나 요금을 추가로 청구하지 않습니다.',
+      ],
+      dispatchHighlightTitle: '코스별·시간별 정찰 요금',
+      dispatchBullets: [
+        { label: 'A코스 · 로얄 타이 (건식 지압)', detail: '60분 80,000원 / 90분 100,000원 / 120분 120,000원' },
+        { label: 'B코스 · 힐링 아로마 스웨디시', detail: '60분 90,000원 / 90분 110,000원 / 120분 140,000원' },
+        { label: 'C코스 · 스페셜 (건식 타이 + 힐링 아로마)', detail: '90분 120,000원 / 120분 160,000원' },
+        { label: '추가 비용', detail: '출장비 0원 · 심야 할증 0원 · 예약금/선입금 0원' },
+        { label: '결제 방법', detail: '관리사 도착 후 현장 대면결제 (현금·계좌이체, 카드는 예약 시 사전 고지)' },
+      ],
+      faqs: [
+        { q: '가장 많이 선택하는 코스는 무엇인가요?', a: '타이 90분(10만 원)과 아로마 90분(11만 원)을 많이 선택하시며, 건식 지압과 아로마를 함께 받는 스페셜 코스도 있습니다.' },
+        { q: '지역이나 시간대에 따라 요금이 달라지나요?', a: '달라지지 않습니다. 서울·경기·인천 어디서나, 심야 시간대에도 동일한 정찰 요금입니다.' },
+        { q: '요금을 미리 입금해야 하나요?', a: '아니요. 사전 입금 없이 관리사가 도착한 뒤 현장에서 결제합니다.' },
+        { q: '코스는 어떻게 고르면 좋나요?', a: '뭉친 근육을 강하게 풀고 싶다면 타이, 숙면과 순환이 목적이면 아로마, 둘 다 원하면 스페셜을 권합니다.' },
+      ],
+    };
+  }
+  if (k === '심야출장마사지') {
+    return {
+      ...base,
+      summaryTitle: '심야·새벽 출장마사지 — 18:00~익일 05:00 운영 및 시간대별 이용 안내',
+      introParagraphs: [
+        '늦은 퇴근이나 새벽 귀가 후에 이용하시는 분들을 위해 아밤은 매일 18:00부터 익일 05:00까지 운영합니다. 심야 시간대에도 별도의 야간 할증이나 출장비가 없습니다.',
+        '거점과 이동 거리에 따라 도착 시간이 달라질 수 있어, 접수 때 예상 도착 시각을 문자로 먼저 알려드립니다.',
+      ],
+      dispatchHighlightTitle: '시간대별 이용 안내',
+      dispatchBullets: [
+        { label: '18:00 ~ 22:00', detail: '매일 18:00부터 예약을 접수합니다. 원하는 시간이 정해져 있다면 미리 접수하시는 것이 좋습니다.' },
+        { label: '22:00 ~ 02:00', detail: '접수 후 평균 20~35분 내외로 도착하며, 정확한 도착 시각은 문자로 안내합니다.' },
+        { label: '02:00 ~ 05:00', detail: '새벽 시간대도 정찰 요금 그대로 운영하며 마지막 접수는 05:00까지입니다.' },
+        { label: '숙소·자택 모두 가능', detail: '호텔·모텔은 1층 로비 대면결제 후 동행, 자택은 공동현관 출입 방법을 알려주세요.' },
+      ],
+      faqs: [
+        { q: '새벽에도 예약할 수 있나요?', a: '네. 매일 05:00까지 접수하며 요금은 낮 시간과 동일합니다.' },
+        { q: '심야 할증이 붙나요?', a: '붙지 않습니다. 시간대와 관계없이 코스별 정찰 요금만 적용됩니다.' },
+        { q: '예약은 몇 시부터 가능한가요?', a: '매일 18:00부터 접수하며 문자 간편예약 또는 전화로 가능합니다.' },
+        { q: '공동현관이 잠겨 있으면 어떻게 하나요?', a: '예약 시 출입 방법(비밀번호 또는 호출)을 미리 알려주시면 도착 즉시 조용히 입실합니다.' },
+      ],
+    };
+  }
+  if (k === '대면결제출장마사지') {
+    return {
+      ...base,
+      summaryTitle: '대면결제 출장마사지·출장안마 — 선입금 없이 현장에서 결제하는 안전 이용 절차',
+      introParagraphs: [
+        '출장마사지 이용에서 가장 흔한 피해는 예약금·보증금·출장비 명목으로 먼저 입금하게 한 뒤 연락이 끊기는 선입금 사기입니다. 아밤은 어떤 경우에도 사전 입금을 요구하지 않으며, 관리사가 고객님 위치에 도착한 뒤 현장에서 결제하는 대면결제만 운영합니다.',
+        '아래 체크리스트로 어느 업체든 선입금 요구가 있는지 먼저 확인해 보세요.',
+      ],
+      dispatchHighlightTitle: '안전한 이용을 위한 대면결제 체크리스트',
+      dispatchBullets: [
+        { label: '사전 입금 요구는 위험 신호', detail: '예약금·보증금·교통비·출장비 명목의 선입금을 요구하면 이용하지 않는 것이 안전합니다.' },
+        { label: '아밤의 결제 순서', detail: '접수 → 도착 안내 → 현장 도착 → 대면결제 → 케어 시작' },
+        { label: '결제 수단', detail: '현금·계좌이체, 카드는 예약 시 미리 알려주시면 준비합니다.' },
+        { label: '호텔·모텔', detail: '1층 로비에서 만나 결제한 뒤 함께 객실로 이동합니다.' },
+        { label: '정찰 요금 확인', detail: '타이 8만~12만 원 · 아로마 9만~14만 원 · 스페셜 12만~16만 원, 추가 비용 없음' },
+      ],
+      faqs: [
+        { q: '정말 예약금이 전혀 없나요?', a: '네, 단 1원도 받지 않습니다. 결제는 관리사 도착 후 현장에서만 이루어집니다.' },
+        { q: '현장에서 요금이 달라질 수 있나요?', a: '안내된 정찰 요금 외에 출장비·심야 할증·옵션 비용이 없습니다.' },
+        { q: '카드 결제도 되나요?', a: '카드 결제를 원하시면 예약 접수 때 미리 말씀해 주세요. 현금·계좌이체는 별도 요청 없이 가능합니다.' },
+        { q: '선입금을 요구받았다면 어떻게 하나요?', a: '입금하지 마시고 대면결제 업체를 이용하세요. 선입금 후 연락 두절 사례가 가장 흔한 피해 유형입니다.' },
+      ],
+    };
+  }
+  return base;
 }

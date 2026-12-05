@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { DISTRICTS } from '../lib/region-data';
+import { variantTarget } from '../lib/seo-keywords';
 import AbamLanding from '../components/AbamLanding';
 import { KO } from '../lib/landing-content';
 
@@ -38,7 +39,7 @@ const CORE_AREA_LINKS = Array.from(
     ...POPULAR_AREAS,
     ...DISTRICTS.flatMap((d) => [`${d.short}출장마사지`, `${d.short}홈타이`]),
   ]),
-);
+).filter((k) => variantTarget(k) === null); // 301 로 이동하는 변형 URL 은 내부 링크에서 제외 (대표 URL 만 연결)
 
 const homeJsonLd = {
   '@context': 'https://schema.org',
