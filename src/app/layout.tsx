@@ -171,7 +171,10 @@ export default function RootLayout({
                   var href = target.getAttribute('href') || '';
                   var sendTarget = window.__ABAM_AW_SEND_TO || 'AW-17531598852/I8qyCL-Vg7odEITw26dB';
                   var now = Date.now();
-                  if (typeof window.__abamLastConvAt === 'number' && (now - window.__abamLastConvAt) < 2500) return;
+                  var lastStored = 0;
+                  try { lastStored = Number(sessionStorage.getItem('abam_last_conv_at') || '0') || 0; } catch (err) {}
+                  var lastAt = Math.max(typeof window.__abamLastConvAt === 'number' ? window.__abamLastConvAt : 0, lastStored);
+                  if (lastAt > 0 && (now - lastAt) < 30000) return;
 
                   var method = '';
                   var label = '';
@@ -199,6 +202,7 @@ export default function RootLayout({
                   }
 
                   window.__abamLastConvAt = now;
+                  try { sessionStorage.setItem('abam_last_conv_at', String(now)); } catch (err) {}
                   gtag('event', 'conversion', { 'send_to': sendTarget, 'transaction_id': 'abam_dom_' + now, 'event_category': 'lead', 'event_label': label, 'value': 110000, 'currency': 'KRW' });
                   gtag('event', 'generate_lead', { 'method': method, 'value': 110000, 'currency': 'KRW' });
                 });

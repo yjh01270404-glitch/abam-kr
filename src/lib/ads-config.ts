@@ -1,7 +1,26 @@
 export const ABAM_AW_ID = 'AW-17531598852';
 export const ABAM_AW_SEND_TO = 'AW-17531598852/I8qyCL-Vg7odEITw26dB';
 
-const CONV_DEDUP_MS = 2500;
+const CONV_DEDUP_MS = 30000;
+const CONV_STORAGE_KEY = 'abam_last_conv_at';
+
+function readStoredConvAt(): number {
+  try {
+    const raw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(CONV_STORAGE_KEY) : null;
+    const parsed = raw ? Number(raw) : 0;
+    return Number.isFinite(parsed) ? parsed : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeStoredConvAt(ts: number): void {
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(CONV_STORAGE_KEY, String(ts));
+    }
+  } catch {}
+}
 
 export function fireAbamConversion(method: string, value = 110000, prefilledText?: string): boolean {
   try {
@@ -14,10 +33,12 @@ export function fireAbamConversion(method: string, value = 110000, prefilledText
       __abamLastConvAt?: number;
     };
     const now = Date.now();
-    if (typeof w.__abamLastConvAt === 'number' && now - w.__abamLastConvAt < CONV_DEDUP_MS) {
+    const lastAt = Math.max(typeof w.__abamLastConvAt === 'number' ? w.__abamLastConvAt : 0, readStoredConvAt());
+    if (lastAt > 0 && now - lastAt < CONV_DEDUP_MS) {
       return false;
     }
     w.__abamLastConvAt = now;
+    writeStoredConvAt(now);
     if (typeof w.gtag === 'function') {
       const txId = `abam_${method}_${now}`;
       w.gtag('event', 'conversion', {
