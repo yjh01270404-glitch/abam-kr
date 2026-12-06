@@ -523,15 +523,17 @@
   </div>
 
   <script>
-    // 브라우저 위치 신호 감지 (Local Intent 최적화)
+    // 이미 위치 권한이 허용된 브라우저에만 자동 안내 (미허용 시 무작정 팝업 요청 방지)
     try {
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(function(pos) {
-          var lat = pos.coords.latitude;
-          var lng = pos.coords.longitude;
-          var el = document.getElementById('geo-text');
-          if (el) el.innerHTML = "📍 <strong>현재 위치 주변</strong> 전문 매니저 실시간 배차 가능 (30분 도착)";
-        }, function(err) {});
+      if (navigator.geolocation && navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then(function(res) {
+          if (res && res.state === 'granted') {
+            navigator.geolocation.getCurrentPosition(function() {
+              var el = document.getElementById('geo-text');
+              if (el) el.innerHTML = "📍 <strong>현재 위치 주변</strong> 전문 매니저 실시간 배차 가능 (30분 도착)";
+            }, function() {});
+          }
+        }).catch(function() {});
       }
     } catch(e) {}
   </script>
