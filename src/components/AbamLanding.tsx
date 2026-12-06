@@ -64,9 +64,15 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   const [heroCashChange, setHeroCashChange] = useState<'exact' | 'needChange'>('exact');
   const [heroError, setHeroError] = useState<string | null>(null);
 
+  const OUT_OF_CAPITAL_RE = /부산|해운대|서면|광안리|대구|동성로|수성구|대전|둔산|유성|광주|상무지구|울산|삼산|세종|제주|서귀포|천안|아산|청주|충주|전주|군산|익산|여수|순천|목포|포항|경주|구미|안동|창원|마산|진해|김해|양산|춘천|원주|강릉|속초|당진|서산|충남|충북|전남|전북|경남|경북|강원/i;
+
   const handleHeroSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = heroAddr.trim();
+    if (clean && OUT_OF_CAPITAL_RE.test(clean)) {
+      setHeroError('죄송합니다. 아밤은 서울·경기·인천 수도권 전지역만 직영 운영하며 지방·타지역 출장은 불가합니다.');
+      return;
+    }
     setHeroError(null);
     openDirectAbamSms(
       heroCourse,
@@ -96,6 +102,10 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   const handleQuickSmsSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = quickAddr.trim();
+    if (clean && OUT_OF_CAPITAL_RE.test(clean)) {
+      setQuickError('죄송합니다. 아밤은 서울·경기·인천 수도권 전지역만 직영 운영하며 지방·타지역 출장은 불가합니다.');
+      return;
+    }
     setQuickError(null);
     openDirectAbamSms(
       quickCourse,
@@ -492,11 +502,11 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         <span>지금 바로 전화상담 ({formattedPhone})</span>
                       </a>
 
-                      {/* 2. 문자 간편예약 (클릭 시 주소입력/즉시문의 선택 모달 열림 - 모달 오픈 시 전환 미집계) */}
+                      {/* 2. 원터치 문자 간편예약 */}
                       <button
                         type="button"
                         onClick={() => {
-                          openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'ask_address');
+                          openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form');
                         }}
                         style={{
                           width: '100%',
@@ -516,7 +526,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         }}
                       >
                         <span style={{ fontSize: '17px' }}>💬</span>
-                        <span>문자로 30초 간편 예약하기 (선택 모달)</span>
+                        <span>원터치 문자 바로예약 (서울·경기·인천)</span>
                       </button>
                     </div>
 

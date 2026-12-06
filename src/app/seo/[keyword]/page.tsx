@@ -439,89 +439,89 @@ export default async function SeoLandingPage({ params }: Props) {
           </div>
         </section>
 
-        {/* 100% 현장 대면결제 & 신뢰 보증 비주얼 갤러리 (이미지 3열) */}
+        {/* {decoded} 현장 이용 신뢰 안내 갤러리 (이미지 3열) */}
         <section style={{ marginBottom: "36px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
             <h2 style={{ fontSize: "21px", fontWeight: 900, color: "#ffffff", margin: 0, borderLeft: "4px solid #34d399", paddingLeft: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
-              <span>🛡️</span> {decoded} 안심 방문 케어 실물 갤러리
+              <span>🛡️</span> {decoded} 현장 결제·위생 안내 ({district ? district.gu : data.region})
             </h2>
             <span style={{ fontSize: "12.5px", color: "#eec14b", fontWeight: 800, background: "rgba(238,193,75,0.12)", border: "1px solid rgba(238,193,75,0.35)", padding: "4px 10px", borderRadius: "999px" }}>
-              선입금 0원 · 100% 현장 결제 인증
+              {district ? `${district.eta} 내 방문 · 대면결제` : "예약금 0원 · 대면결제"}
             </span>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "16px" }}>
-            {/* 카드 1: 100% 현장 대면결제 / 무선단말기 */}
+            {/* 카드 1 */}
             <div style={{ background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
               <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "180px" }}>
                 <Image
                   src="/images/cash.jpg"
-                  alt={`${decoded} 100% 현장 대면결제 및 신용카드 단말기 지참`}
+                  alt={`${decoded} 현장 대면결제 및 카드 단말기 안내`}
                   fill
                   sizes="(max-width: 1023px) 100vw, 380px"
                   style={{ objectFit: "cover" }}
                 />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,12,22,0.88) 0%, transparent 60%)" }} />
                 <span style={{ position: "absolute", bottom: "10px", left: "12px", fontSize: "11px", fontWeight: 800, color: "#080c16", background: "#eec14b", padding: "3px 8px", borderRadius: "6px" }}>
-                  신용카드 · 현금영수증 완비
+                  현금·이체·카드 ({district ? district.gu : data.region})
                 </span>
               </div>
               <div style={{ padding: "16px" }}>
                 <div style={{ fontSize: "15.5px", fontWeight: 800, color: "#ffffff", marginBottom: "6px" }}>
-                  100% 현장 대면결제 (선입금 0원)
+                  {decoded} 선입금 0원 대면결제
                 </div>
                 <div style={{ fontSize: "12.5px", color: "#94a3b8", lineHeight: 1.6, wordBreak: "keep-all" }}>
-                  사전 예약금이나 보증금을 1원도 요구하지 않으며, 관리사 도착 후 무선 단말기로 신용카드 결제 및 현금영수증 발급이 즉시 가능합니다.
+                  {district ? `${district.gu}(${district.areas.slice(0, 3).join('·')})` : data.region} 도착 확인 후 현장에서 결제합니다. 카드 결제 시 접수 단계에서 미리 선택해 주세요.
                 </div>
               </div>
             </div>
 
-            {/* 카드 2: 20대 전문 관리사 1:1 케어 */}
+            {/* 카드 2 */}
             <div style={{ background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
               <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "180px" }}>
                 <Image
                   src="/images/therapist_minseo.jpg"
-                  alt={`${decoded} 20대 엄선 전문 테라피스트 1:1 케어`}
+                  alt={`${decoded} 20대 엄선 테라피스트 배정`}
                   fill
                   sizes="(max-width: 1023px) 100vw, 380px"
                   style={{ objectFit: "cover", objectPosition: "center 20%" }}
                 />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,12,22,0.88) 0%, transparent 60%)" }} />
                 <span style={{ position: "absolute", bottom: "10px", left: "12px", fontSize: "11px", fontWeight: 800, color: "#ffffff", background: "#3b82f6", padding: "3px 8px", borderRadius: "6px" }}>
-                  체계적 전문 마사지 교육 이수
+                  실기 검증 · 20대 1:1 케어
                 </span>
               </div>
               <div style={{ padding: "16px" }}>
                 <div style={{ fontSize: "15.5px", fontWeight: 800, color: "#ffffff", marginBottom: "6px" }}>
-                  20대 한국인 전문 테라피스트
+                  {district ? `${district.short} 전담 20대 테라피스트` : `${decoded} 전담 20대 관리사`}
                 </div>
                 <div style={{ fontSize: "12.5px", color: "#94a3b8", lineHeight: 1.6, wordBreak: "keep-all" }}>
-                  철저한 신원 검증과 마사지 전문 교육을 수료한 한국인 테라피스트가 1:1로 배정되어, 소음 없이 정숙하고 품격 있는 힐링을 선사합니다.
+                  {district ? `${district.stations.slice(0, 3).join('·')} 거점 인력이 1:1 정숙 케어를 진행합니다.` : "실기 교육을 수료한 20대 테라피스트가 1:1 정숙 케어를 진행합니다."}
                 </div>
               </div>
             </div>
 
-            {/* 카드 3: 최고급 위생용품 & 천연 에센셜 오일 */}
+            {/* 카드 3 */}
             <div style={{ background: "#0f1626", border: "1px solid #1e293b", borderRadius: "16px", overflow: "hidden", display: "flex", flexDirection: "column" }}>
               <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "180px" }}>
                 <Image
                   src="/images/flower_spa.jpg"
-                  alt={`${decoded} 1회용 고급 위생 시트 및 천연 식물성 수용성 오일 세팅`}
+                  alt={`${decoded} 1회용 위생 시트 및 천연 오일`}
                   fill
                   sizes="(max-width: 1023px) 100vw, 380px"
                   style={{ objectFit: "cover" }}
                 />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(8,12,22,0.88) 0%, transparent 60%)" }} />
                 <span style={{ position: "absolute", bottom: "10px", left: "12px", fontSize: "11px", fontWeight: 800, color: "#ffffff", background: "#10b981", padding: "3px 8px", borderRadius: "6px" }}>
-                  1회용 위생 매트 완비
+                  매 회 1회용 시트 새 개봉
                 </span>
               </div>
               <div style={{ padding: "16px" }}>
                 <div style={{ fontSize: "15.5px", fontWeight: 800, color: "#ffffff", marginBottom: "6px" }}>
-                  침구 오염 없는 클린 위생 시스템
+                  {district ? `${district.stay.split('·')[0]} 침구 보호 위생` : "1회용 위생 매트 & 수용성 오일"}
                 </div>
                 <div style={{ fontSize: "12.5px", color: "#94a3b8", lineHeight: 1.6, wordBreak: "keep-all" }}>
-                  방수 처리된 1회용 위생 시트와 피부 친화적인 천연 수용성 오일을 사용하여, 자택이나 호텔 침구 오염 걱정 없이 산뜻합니다.
+                  방수 1회용 시트와 수용성 천연 오일을 직접 지참해 {district ? `${district.gu} 숙소·자택` : "자택·호텔"} 침구 오염 없이 산뜻하게 마무리합니다.
                 </div>
               </div>
             </div>
@@ -759,6 +759,29 @@ export default async function SeoLandingPage({ params }: Props) {
                 ))}
               </ul>
             </div>
+
+            {district && (
+              <div style={{ marginTop: "14px", background: "#141d31", border: "1px solid rgba(52,211,153,0.3)", borderRadius: "12px", padding: "16px" }}>
+                <h3 style={{ fontSize: "14.5px", fontWeight: 800, color: "#34d399", margin: "0 0 10px 0" }}>
+                  {district.city ? `${district.city} ` : "서울특별시 "}{district.gu} 세부 생활권별 배차 · 입실 안내
+                </h3>
+                <p style={{ fontSize: "12.5px", color: "#cbd5e1", lineHeight: 1.65, margin: "0 0 10px 0", wordBreak: "keep-all" }}>
+                  {district.gu} 권역은 <strong style={{ color: "#ffffff" }}>{district.stations.join(" · ")}</strong> 교통축을 중심으로 {district.note}. {district.stay} 환경 특성상 도착 예상 시각은 평균 <strong style={{ color: "#fde047" }}>{district.eta}</strong> 수준으로 배차됩니다.
+                </p>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "8px" }}>
+                  {district.areas.map((areaName, aIdx) => (
+                    <div key={areaName} style={{ background: "#0e1526", border: "1px solid #22304d", borderRadius: "9px", padding: "9px 11px", fontSize: "12px", color: "#cbd5e1", lineHeight: 1.55, wordBreak: "keep-all" }}>
+                      <strong style={{ color: "#eec14b", display: "block", marginBottom: "2px" }}>{district.gu} {areaName}</strong>
+                      <span>
+                        {aIdx % 2 === 0
+                          ? `${areaName} 자택·오피스텔·숙소 도착 후 대면결제 (예약 시 공동현관/출구 번호 안내 권장)`
+                          : `${areaName} 일대 ${district.eta} 순환 이동 · ${district.stations[aIdx % district.stations.length] || district.short} 인접 우선 배차`}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* 우측: 자주 묻는 질문 카드 */}

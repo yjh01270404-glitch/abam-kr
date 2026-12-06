@@ -44,6 +44,21 @@ const COURSE_MAP: Record<string, string> = {
   '스페셜 120분 (160,000원)': 'C코스 · 스페셜 120분 (16만)',
 };
 
+type ServiceZone = '서울' | '경기' | '인천' | 'other';
+
+const OUT_OF_AREA_REGEX =
+  /부산|해운대|서면|광안리|대구|동성로|수성구|대전|둔산|유성|광주|상무지구|울산|삼산|세종|제주|서귀포|천안|아산|청주|충주|전주|군산|익산|여수|순천|목포|포항|경주|구미|안동|김천|창원|마산|진해|김해|양산|거제|진주|춘천|원주|강릉|속초|동해|당진|서산|논산|보령|충남|충북|전남|전북|경남|경북|강원/i;
+
+function inferZone(hint?: string, addr?: string): ServiceZone {
+  const s = `${hint || ''} ${addr || ''}`;
+  if (OUT_OF_AREA_REGEX.test(s)) return 'other';
+  if (/인천|송도|청라|부평|구월|주안|연수|미추홀|계양|영종/.test(s)) return '인천';
+  if (/경기|수원|분당|판교|성남|용인|일산|고양|부천|안양|평촌|범계|동탄|화성|평택|고덕|송탄|김포|파주|운정|하남|미사|구리|남양주|다산|별내|의정부|광명|시흥|군포|산본|의왕|안산|오산|이천/.test(s)) {
+    return '경기';
+  }
+  return '서울';
+}
+
 export default function AbamBookingGuideModal({
   isOpen,
   onClose,
@@ -54,7 +69,8 @@ export default function AbamBookingGuideModal({
   initialPayType,
   startStep,
 }: Props) {
-  const [step, setStep] = useState<'ask_address' | 'form' | 'confirm'>('ask_address');
+  const [step, setStep] = useState<'form' | 'confirm'>('form');
+  const [serviceZone, setServiceZone] = useState<ServiceZone>('서울');
   const [course, setCourse] = useState('B코스 · 아로마 90분 (11만)');
   const [placeType, setPlaceType] = useState<'home' | 'hotel'>('home');
   const [addr, setAddr] = useState('');
@@ -93,7 +109,8 @@ export default function AbamBookingGuideModal({
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      setStep(startStep || 'ask_address');
+      setStep(startStep === 'confirm' ? 'confirm' : 'form');
+      setServiceZone(inferZone(regionHint, initialAddr));
       setErrorMsg(null);
       setSentNotice(false);
       if (initialCourse) {
@@ -121,6 +138,7 @@ export default function AbamBookingGuideModal({
   if (!isOpen) return null;
 
   const cleanAddr = addr.trim();
+  const isOutOfArea = serviceZone === 'other' || OUT_OF_AREA_REGEX.test(cleanAddr);
   const isHotelDetected =
     placeType === 'hotel' ||
     /호텔|모텔|스테이|리조트|게스트|숙소|비즈니스|호스텔|inn|hotel|motel/i.test(cleanAddr);
@@ -132,21 +150,18 @@ export default function AbamBookingGuideModal({
         : '현금'
       : payType;
 
+  const zoneLabel = serviceZone === 'other' ? '수도권 외' : `${serviceZone} 권역`;
+
   const getSmsBody = () => {
     const lines = [
-      '안녕하세요, 예약 문의드립니다.',
+      '안녕하세요, 아밤 예약 확정 문의드립니다.',
+      `- 이용 권역: ${zoneLabel}`,
       `- 희망 코스: ${course}`,
+      `- 방문 형태: ${isHotelDetected ? '호텔·숙박업소 (1층 로비 대면결제 후 동행)' : '자택·오피스텔 (대면결제)'}`,
+      `- 방문 위치: ${cleanAddr || `${serviceZone} (상세 동·호수는 문자로 안내)`}`,
+      `- 현장 결제: ${finalPay} (선입금 0원)`,
+      '지금 바로 배차 가능할까요? 도착 예상시간 안내 부탁드립니다.',
     ];
-    if (cleanAddr) {
-      lines.push(`- 방문 위치: ${cleanAddr}`);
-    } else {
-      lines.push('- 방문 위치: 문자 상담 시 안내');
-    }
-    lines.push(`- 결제: 현장 ${finalPay}`);
-    if (isHotelDetected) {
-      lines.push('- 숙소 로비 또는 객실');
-    }
-    lines.push('지금 바로 이용 가능한가요? 도착 예상시간 부탁드립니다.');
     return lines.join('\n');
   };
 
@@ -161,6 +176,7 @@ export default function AbamBookingGuideModal({
   const nativeSmsHref = getNativeSmsHref();
 
   const logAbamInquiry = (method: string, summaryText: string, prefilledText?: string) => {
+    if (isOutOfArea) return;
     fireAbamConversion(method, 110000, prefilledText ?? summaryText);
     try {
       if (typeof window !== 'undefined' && window.fetch) {
@@ -172,9 +188,10 @@ export default function AbamBookingGuideModal({
             body: JSON.stringify({
               source: 'abam.kr',
               method,
+              serviceZone,
               course,
               placeType: isHotelDetected ? 'hotel' : 'home',
-              addr: cleanAddr || '문자문의시 안내',
+              addr: cleanAddr || `${serviceZone} 문자안내`,
               pay: finalPay,
               summary: summaryText,
             }),
@@ -184,14 +201,13 @@ export default function AbamBookingGuideModal({
     } catch {}
   };
 
-  const handleProceedToConfirm = () => {
-    setErrorMsg(null);
-    setSentNotice(false);
-    setStep('confirm');
-  };
-
-  const handleConfirmSmsSend = () => {
-    logAbamInquiry('sms_modal_confirmed', finalSummary);
+  const handleConfirmSmsSend = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isOutOfArea) {
+      e.preventDefault();
+      setErrorMsg('죄송합니다. 아밤은 서울·경기·인천 수도권 전지역만 운영하며 지방·타지역 출장은 불가합니다.');
+      return;
+    }
+    logAbamInquiry('sms_modal_confirmed', finalSummary, finalSummary);
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(finalSummary).catch(() => {});
@@ -201,14 +217,19 @@ export default function AbamBookingGuideModal({
     if (typeof window !== 'undefined') {
       window.dispatchEvent(
         new CustomEvent('abam-sms-toast', {
-          detail: '문자창으로 연결합니다. 전송 버튼을 눌러주세요! (010-6607-2239)',
+          detail: '문자창으로 연결합니다. 전송 버튼만 눌러주세요! (010-6607-2239)',
         }),
       );
     }
   };
 
-  const handleCallClick = () => {
-    logAbamInquiry('tel_modal', `전화통화클릭 (${cleanAddr || '미입력'} / ${course})`);
+  const handleCallClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isOutOfArea) {
+      e.preventDefault();
+      setErrorMsg('죄송합니다. 서울·경기·인천 수도권 외 지역은 전화 예약도 불가합니다.');
+      return;
+    }
+    logAbamInquiry('tel_modal', `전화통화클릭 (${zoneLabel} / ${cleanAddr || '미입력'} / ${course})`);
   };
 
   return (
@@ -294,11 +315,9 @@ export default function AbamBookingGuideModal({
               </span>
             </div>
             <h2 id="abam-modal-title" style={{ fontSize: '16.5px', fontWeight: 900, margin: 0, color: '#ffffff' }}>
-              {step === 'ask_address'
-                ? '방문 주소를 먼저 입력하시겠습니까?'
-                : step === 'form'
-                ? '문자 예약 양식 (방문 주소 입력)'
-                : '입력하신 예약 내용이 맞으신가요?'}
+              {step === 'confirm'
+                ? '입력하신 예약 내용이 맞으신가요?'
+                : '30초 원터치 간편예약 (서울·경기·인천 전용)'}
             </h2>
           </div>
           <button
@@ -321,136 +340,7 @@ export default function AbamBookingGuideModal({
           </button>
         </div>
 
-        {step === 'ask_address' ? (
-          <div
-            style={{
-              padding: '22px 18px 24px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '14px',
-            }}
-          >
-            <div style={{ textAlign: 'center', marginBottom: '4px' }}>
-              <div style={{ fontSize: '38px', marginBottom: '8px' }}>📍</div>
-              <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '0 0 6px 0' }}>
-                방문 주소를 먼저 입력하시겠습니까?
-              </h3>
-              <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0, lineHeight: 1.5 }}>
-                동·호수 또는 호텔명을 입력하시면<br />
-                가장 가까운 매니저의 <strong style={{ color: '#fde047' }}>정확한 도착 예상시간</strong>을 문자로 바로 안내해 드립니다.
-              </p>
-            </div>
-
-            <div
-              style={{
-                backgroundColor: 'rgba(238, 193, 75, 0.08)',
-                border: '1px solid rgba(238, 193, 75, 0.25)',
-                borderRadius: '10px',
-                padding: '10px 12px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: '12.5px',
-                color: '#fef08a',
-              }}
-            >
-              <span>희망 코스:</span>
-              <strong style={{ color: '#ffffff' }}>{course}</strong>
-            </div>
-
-            {/* 1. 네, 주소 입력하고 예약하기 */}
-            <button
-              type="button"
-              onClick={() => setStep('form')}
-              style={{
-                width: '100%',
-                padding: '15px 12px',
-                background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
-                color: '#080C16',
-                border: 'none',
-                borderRadius: '12px',
-                fontWeight: 900,
-                fontSize: '16px',
-                cursor: 'pointer',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '3px',
-                boxShadow: '0 4px 16px rgba(238, 193, 75, 0.4)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>📝</span>
-                <span>네, 주소 입력할게요</span>
-              </div>
-              <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#1e293b' }}>
-                (동·호수/호텔명 기재 후 정확한 배차 확인)
-              </span>
-            </button>
-
-            {/* 2. 아니요, 지금 가능한지 먼저 문의 */}
-            <button
-              type="button"
-              onClick={() => {
-                const isApple = isIOS || (typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)));
-                const sep = isApple ? '&body=' : '?body=';
-                const quickMsg = '안녕하세요, 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
-                logAbamInquiry('quick_sms_no_addr', '주소 없이 가능여부 빠른문의', quickMsg);
-                try {
-                  if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(quickMsg).catch(() => {});
-                  }
-                } catch {}
-                window.location.href = `sms:01066072239${sep}${encodeURIComponent(quickMsg)}`;
-                onClose();
-              }}
-              style={{
-                width: '100%',
-                padding: '14px 12px',
-                background: '#1e293b',
-                color: '#38bdf8',
-                border: '1.5px solid #38bdf8',
-                borderRadius: '12px',
-                fontWeight: 800,
-                fontSize: '14.5px',
-                cursor: 'pointer',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '3px',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>💬</span>
-                <span>아니요, 지금 가능한지 먼저 문의</span>
-              </div>
-              <span style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8' }}>
-                (주소 없이 "지금 이용 가능한가요?" 바로 전송)
-              </span>
-            </button>
-
-            {/* 3. 전화 연결 */}
-            <a
-              href="tel:01066072239"
-              onClick={handleCallClick}
-              style={{
-                textAlign: 'center',
-                color: '#6ee7b7',
-                fontSize: '13px',
-                fontWeight: 800,
-                textDecoration: 'none',
-                padding: '6px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '5px',
-              }}
-            >
-              <span>📞</span>
-              <span>빠른 전화 상담 연결: 010-6607-2239</span>
-            </a>
-          </div>
-        ) : step === 'form' ? (
+        {step === 'form' ? (
           <>
             <div
               style={{
@@ -478,6 +368,77 @@ export default function AbamBookingGuideModal({
                   ⚠️ {errorMsg}
                 </div>
               )}
+
+              {/* 0. 이용 권역 선택 (타 지역 자동 자가진단 필터) */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '5px' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 800, color: '#fde047' }}>
+                    0. 방문 권역 선택 (필수 확인)
+                  </span>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#34d399' }}>서울·경기·인천만 직영 운영</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '5px' }}>
+                  {(
+                    [
+                      { id: '서울', label: '서울 25구' },
+                      { id: '경기', label: '경기 전지역' },
+                      { id: '인천', label: '인천 권역' },
+                      { id: 'other', label: '지방·타지역' },
+                    ] as const
+                  ).map((z) => {
+                    const active = serviceZone === z.id;
+                    const isDanger = z.id === 'other';
+                    return (
+                      <button
+                        key={z.id}
+                        type="button"
+                        onClick={() => {
+                          setServiceZone(z.id);
+                          setErrorMsg(null);
+                        }}
+                        style={{
+                          backgroundColor: active
+                            ? isDanger
+                              ? 'rgba(239, 68, 68, 0.22)'
+                              : 'rgba(238, 193, 75, 0.22)'
+                            : '#1e293b',
+                          border: active
+                            ? isDanger
+                              ? '1.5px solid #ef4444'
+                              : '1.5px solid #eec14b'
+                            : '1px solid #334155',
+                          color: active ? (isDanger ? '#fca5a5' : '#fde047') : '#cbd5e1',
+                          fontSize: '11.5px',
+                          fontWeight: 800,
+                          padding: '8px 3px',
+                          borderRadius: '8px',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {z.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {isOutOfArea && (
+                  <div
+                    role="status"
+                    style={{
+                      marginTop: '7px',
+                      padding: '10px 12px',
+                      borderRadius: '9px',
+                      backgroundColor: 'rgba(239, 68, 68, 0.14)',
+                      border: '1.5px solid rgba(239, 68, 68, 0.55)',
+                      fontSize: '12px',
+                      lineHeight: 1.5,
+                      color: '#fecaca',
+                      fontWeight: 700,
+                    }}
+                  >
+                    ⛔ 죄송합니다. 아밤은 현장 20~35분 직영 도착 유지를 위해 <strong>[서울·경기·인천 수도권 전지역]</strong>만 운영합니다. (지방·충청·강원·경상·전라·제주 출장 불가)
+                  </div>
+                )}
+              </div>
 
               {/* 1. 코스 선택 */}
               <div>
@@ -688,7 +649,7 @@ export default function AbamBookingGuideModal({
               </div>
             </div>
 
-            {/* 하단 예약하기 버튼 */}
+            {/* 하단 원터치 문자 예약 버튼 */}
             <div
               style={{
                 flexShrink: 0,
@@ -700,112 +661,67 @@ export default function AbamBookingGuideModal({
                 gap: '7px',
               }}
             >
-              {/* 1. 방문 주소 포함하여 문자 전송 (메인 액션) */}
-              <button
-                type="button"
-                onClick={() => {
-                  const smsBody = getSmsBody();
-                  logAbamInquiry('sms_with_address', smsBody);
-                  try {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                      navigator.clipboard.writeText(smsBody).catch(() => {});
-                    }
-                  } catch {}
-                  const ua = typeof navigator !== 'undefined' ? (navigator.userAgent || '') : '';
-                  const isApple = isIOS || /iPad|iPhone|iPod/.test(ua) || (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-                  const sep = isApple ? '&body=' : '?body=';
-                  window.location.href = `sms:01066072239${sep}${encodeURIComponent(smsBody)}`;
-                  onClose();
-                }}
-                style={{
-                  width: '100%',
-                  height: '48px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
-                  color: '#080C16',
-                  border: 'none',
-                  borderRadius: '10px',
-                  fontWeight: 900,
-                  fontSize: '15.5px',
-                  cursor: 'pointer',
-                  boxShadow: '0 4px 16px rgba(238, 193, 75, 0.4)',
-                }}
-              >
-                <span>✓ 방문 주소 포함하여 문자 전송</span>
-              </button>
-
-              {/* 2. 주소 없이 가능 여부만 먼저 문의 (대안 액션) */}
-              <button
-                type="button"
-                onClick={() => {
-                  const isApple = isIOS || (typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)));
-                  const sep = isApple ? '&body=' : '?body=';
-                  const quickMsg = '안녕하세요, 예약 문의드립니다. 지금 바로 이용 가능한가요? 도착 예상시간 안내 부탁드립니다.';
-                  logAbamInquiry('quick_sms_from_form', '주소 없이 가능여부 문의', quickMsg);
-                  try {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                      navigator.clipboard.writeText(quickMsg).catch(() => {});
-                    }
-                  } catch {}
-                  window.location.href = `sms:01066072239${sep}${encodeURIComponent(quickMsg)}`;
-                  onClose();
-                }}
-                style={{
-                  width: '100%',
-                  height: '42px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  background: 'rgba(56, 189, 248, 0.14)',
-                  border: '1.5px solid #38bdf8',
-                  borderRadius: '10px',
-                  color: '#38bdf8',
-                  fontSize: '13.5px',
-                  fontWeight: 900,
-                  cursor: 'pointer',
-                  boxSizing: 'border-box',
-                }}
-              >
-                <span>💬</span>
-                <span>주소 없이 "지금 가능한가요?" 바로 문의</span>
-              </button>
-
-              {/* 3. 처음 선택 화면으로 돌아가기 */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '2px' }}>
+              {isOutOfArea ? (
                 <button
                   type="button"
-                  onClick={() => setStep('ask_address')}
+                  onClick={onClose}
                   style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#94a3b8',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    padding: '4px',
-                    textDecoration: 'underline',
-                  }}
-                >
-                  ← 처음 선택으로 돌아가기
-                </button>
-                <a
-                  href="tel:01066072239"
-                  onClick={handleCallClick}
-                  style={{
-                    color: '#6ee7b7',
+                    width: '100%',
+                    height: '46px',
+                    borderRadius: '10px',
+                    background: '#334155',
+                    border: '1px solid #475569',
+                    color: '#e2e8f0',
                     fontWeight: 800,
-                    fontSize: '12px',
-                    textDecoration: 'none',
-                    padding: '4px',
+                    fontSize: '14px',
+                    cursor: 'pointer',
                   }}
                 >
-                  📞 전화 010-6607-2239
-                </a>
-              </div>
+                  닫기 (수도권 외 출장 미운영)
+                </button>
+              ) : (
+                <>
+                  <a
+                    href={nativeSmsHref}
+                    onClick={handleConfirmSmsSend}
+                    style={{
+                      width: '100%',
+                      height: '48px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px',
+                      background: 'linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)',
+                      color: '#080C16',
+                      borderRadius: '10px',
+                      fontWeight: 900,
+                      fontSize: '15px',
+                      textDecoration: 'none',
+                      boxShadow: '0 4px 16px rgba(238, 193, 75, 0.45)',
+                    }}
+                  >
+                    <span>💬 [{serviceZone}] {course.split(' (')[0]} · 바로 문자 예약 전송</span>
+                  </a>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '2px' }}>
+                    <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>
+                      🛡️ 선입금 0원 · 도착 확인 후 대면결제
+                    </span>
+                    <a
+                      href="tel:01066072239"
+                      onClick={handleCallClick}
+                      style={{
+                        color: '#6ee7b7',
+                        fontWeight: 800,
+                        fontSize: '12px',
+                        textDecoration: 'none',
+                        padding: '4px',
+                      }}
+                    >
+                      📞 전화 010-6607-2239
+                    </a>
+                  </div>
+                </>
+              )}
             </div>
           </>
         ) : (

@@ -23,12 +23,12 @@ export function openDirectAbamSms(
   window.dispatchEvent(
     new CustomEvent('abam-open-booking-modal', {
       detail: {
-        course: initialCourse || '타이 60분 (8만)',
+        course: initialCourse || 'B코스 · 아로마 90분 (11만)',
         region: initialRegion || undefined,
         addr: initialAddr || undefined,
         placeType,
         payType,
-        startStep: startStep || 'ask_address',
+        startStep: startStep || 'form',
       },
     }),
   );
@@ -95,7 +95,7 @@ export default function AbamBottomBookingBar({
       setSelectedCourse(courseAttr);
       setSelectedRegion(regionAttr);
       setSelectedAddr(undefined);
-      setSelectedStartStep('ask_address');
+      setSelectedStartStep('form');
       setIsModalOpen(true);
     };
 
@@ -199,7 +199,7 @@ export default function AbamBottomBookingBar({
               setSelectedCourse('B코스 · 아로마 90분 (11만)');
               setSelectedRegion(regionHint || '서울·경기 전지역');
               setSelectedAddr(undefined);
-              setSelectedStartStep('ask_address');
+              setSelectedStartStep('form');
               setIsModalOpen(true);
             }}
             style={{
@@ -222,7 +222,7 @@ export default function AbamBottomBookingBar({
             }}
           >
             <span style={{ fontSize: '16px' }}>💬</span>
-            <span>문자 간편예약 (주소입력 / 즉시문의)</span>
+            <span>원터치 문자 바로예약 (선입금 0원)</span>
           </button>
 
           {/* 2줄 (하단): 직통 전화 연결 */}
@@ -301,13 +301,13 @@ export default function AbamBottomBookingBar({
 
         <button
           type="button"
-          data-abam-course={selectedCourse || '타이 60분 (8만)'}
+          data-abam-course={selectedCourse || 'B코스 · 아로마 90분 (11만)'}
           data-abam-region={selectedRegion || regionHint || '서울·경기 전지역'}
           onClick={() => {
-            setSelectedCourse(selectedCourse || '타이 60분 (8만)');
+            setSelectedCourse(selectedCourse || 'B코스 · 아로마 90분 (11만)');
             setSelectedRegion(selectedRegion || regionHint || '서울·경기 전지역');
             setSelectedAddr(undefined);
-            setSelectedStartStep('ask_address');
+            setSelectedStartStep('form');
             setIsModalOpen(true);
           }}
           style={{
