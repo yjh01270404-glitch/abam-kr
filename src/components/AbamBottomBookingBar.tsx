@@ -81,7 +81,7 @@ export default function AbamBottomBookingBar({
       setSelectedAddr(detail?.addr || undefined);
       setSelectedPlaceType(detail?.placeType || undefined);
       setSelectedPayType(detail?.payType || undefined);
-      setSelectedStartStep(detail?.startStep || 'ask_address');
+      setSelectedStartStep(detail?.startStep || 'form');
       setIsModalOpen(true);
     };
 

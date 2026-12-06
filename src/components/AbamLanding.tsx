@@ -77,10 +77,10 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     openDirectAbamSms(
       heroCourse,
       undefined,
-      clean || '도착 주소는 문자 회신으로 안내',
+      clean || undefined,
       heroPlaceType,
       heroPayType,
-      'confirm'
+      clean ? 'confirm' : 'form'
     );
   };
 
@@ -110,15 +110,15 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     openDirectAbamSms(
       quickCourse,
       undefined,
-      clean || '도착 주소는 문자 회신으로 안내',
+      clean || undefined,
       quickPlaceType,
       quickPay,
-      'confirm'
+      clean ? 'confirm' : 'form'
     );
   };
 
   const copyBookingSlip = () => {
-    const text = `안녕하세요, 홈케어 예약 문의드립니다.\n- 코스: B코스 90분 (11만)\n- 방문위치: \n- 결제: 현장결제\n\n지금 바로 가능한가요? 도착 예상시간 부탁드립니다.`;
+    const text = `안녕하세요, 아밤 예약 확정 문의드립니다.\n- 이용 권역: (서울 / 경기 / 인천)\n- 희망 코스: B코스 · 아로마 90분 (11만)\n- 방문 위치: \n- 현장 결제: 현금 (선입금 0원)`;
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
@@ -423,7 +423,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     {/* 상단 정찰제 핵심 요약 (군더더기 없는 가격 안내) */}
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '14px' }}>
                       <div
-                        onClick={() => openDirectAbamSms('A코스 · 로얄 건식 타이 60분 (8만)', undefined, undefined, 'home', '현금', 'confirm')}
+                        onClick={() => openDirectAbamSms('A코스 · 로얄 건식 타이 60분 (8만)', undefined, undefined, 'home', '현금', 'form')}
                         style={{
                           background: '#131b2e',
                           border: '1px solid #1e293b',
@@ -439,7 +439,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                       </div>
 
                       <div
-                        onClick={() => openDirectAbamSms('B코스 · 힐링 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'confirm')}
+                        onClick={() => openDirectAbamSms('B코스 · 힐링 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                         style={{
                           background: 'rgba(238, 193, 75, 0.08)',
                           border: '1.5px solid rgba(238, 193, 75, 0.6)',
@@ -457,7 +457,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                       </div>
 
                       <div
-                        onClick={() => openDirectAbamSms('C코스 · VIP 스페셜 90분 (12만)', undefined, undefined, 'home', '현금', 'confirm')}
+                        onClick={() => openDirectAbamSms('C코스 · VIP 스페셜 90분 (12만)', undefined, undefined, 'home', '현금', 'form')}
                         style={{
                           background: '#131b2e',
                           border: '1px solid #1e293b',
