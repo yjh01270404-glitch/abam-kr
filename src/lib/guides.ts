@@ -13,7 +13,9 @@ export type Guide = {
   sections: GuideSection[];
 };
 
-export const GUIDES: Guide[] = [
+import { GUIDE_EXTRA_SECTIONS } from './guides-extra';
+
+const BASE_GUIDES: Guide[] = [
     {
     slug: 'outcall-massage-platform-ranking-comparison',
     title: '출장마사지 순위의 진실과 올바른 선택 기준 — 100% 대면결제 아밤 [Abam.kr]',
@@ -327,6 +329,11 @@ export const GUIDES: Guide[] = [
     ],
   },
 ];
+
+export const GUIDES: Guide[] = BASE_GUIDES.map((g) => ({
+  ...g,
+  sections: [...g.sections, ...(GUIDE_EXTRA_SECTIONS[g.slug] ?? [])],
+}));
 
 export function getGuide(slug: string): Guide | undefined {
   return GUIDES.find((g) => g.slug === slug);
