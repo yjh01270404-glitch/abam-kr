@@ -7,6 +7,7 @@ import AbamBrandLogo from '../../../components/AbamBrandLogo';
 import AbamBottomBookingBar from '../../../components/AbamBottomBookingBar';
 import RegionLiveStatusBanner from '../../../components/RegionLiveStatusBanner';
 import { variantTarget } from '../../../lib/seo-keywords';
+import { getDistrictByShort } from '../../../lib/region-data';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400;
@@ -413,6 +414,41 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
                 </div>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* 지역별 상세 안내 (실제 생활권·역·숙박 환경 / 지역마다 고유 데이터) */}
+        <section style={{ marginBottom: '36px' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#ffffff', marginBottom: '8px', borderLeft: '4px solid #eec14b', paddingLeft: '12px' }}>
+            {hub.name} 지역별 생활권 · 교통 · 숙박 환경 안내
+          </h2>
+          <p style={{ fontSize: '13.5px', color: '#94a3b8', lineHeight: 1.7, margin: '0 0 16px', wordBreak: 'keep-all' }}>
+            지역마다 주거 형태와 숙박 환경, 이동 시간이 다릅니다. 아래는 지역별 주요 생활권과 가까운 역, 숙박 환경, 평균 방문 소요 시간입니다. 소요 시간은 평상시 기준이며 도로 상황에 따라 달라질 수 있어 예약 시 담당자가 현재 기준으로 다시 안내합니다.
+          </p>
+          <div className="abam-sub-grid-2col">
+            {hub.districts.map((d) => {
+              const info = getDistrictByShort(d.keyword.replace('출장마사지', ''));
+              if (!info) return null;
+              const firstPara = info.local?.intro ? info.local.intro.split('\n')[0] : '';
+              return (
+                <article key={d.keyword} style={{ background: '#0f1626', border: '1px solid #1e293b', borderRadius: '14px', padding: '18px 16px' }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: 900, color: '#fde047', margin: '0 0 8px' }}>{d.name} 출장마사지 이용 안내</h3>
+                  {firstPara && (
+                    <p style={{ fontSize: '13px', color: '#cbd5e1', lineHeight: 1.72, margin: '0 0 10px', wordBreak: 'keep-all' }}>{firstPara}</p>
+                  )}
+                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.75 }}>
+                    <li><strong>주요 생활권</strong>: {info.areas.join(', ')}</li>
+                    <li><strong>가까운 역</strong>: {info.stations.join(', ')}</li>
+                    <li><strong>숙박·주거 환경</strong>: {info.stay}</li>
+                    <li><strong>이용 특성</strong>: {info.note}</li>
+                    <li><strong>평균 방문 소요</strong>: {info.eta}</li>
+                    {info.local?.landmarks?.length ? (
+                      <li><strong>주변 랜드마크</strong>: {info.local.landmarks.slice(0, 4).join(', ')}</li>
+                    ) : null}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         </section>
 
