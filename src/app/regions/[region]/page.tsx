@@ -329,27 +329,6 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
                 <span>💬</span>
                 <span>문자 간편예약 양식 열기</span>
               </button>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                <a
-                  href="/vcard"
-                  download="Abam-HomeCare-01066072239.vcf"
-                  style={{
-                    height: '40px',
-                    borderRadius: '9px',
-                    border: '1px solid rgba(96,165,250,0.45)',
-                    background: 'rgba(30,58,138,0.32)',
-                    color: '#93c5fd',
-                    fontWeight: 800,
-                    fontSize: '12px',
-                    textDecoration: 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  📱 연락처 1초저장
-                </a>
-              </div>
               <a
                 href="tel:01066072239"
                 style={{
@@ -372,6 +351,27 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
                 <span>📞</span>
                 <span>010-6607-2239 전화 즉시예약</span>
               </a>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <a
+                  href="/vcard"
+                  download="Abam-HomeCare-01066072239.vcf"
+                  style={{
+                    height: '40px',
+                    borderRadius: '9px',
+                    border: '1px solid rgba(96,165,250,0.45)',
+                    background: 'rgba(30,58,138,0.32)',
+                    color: '#93c5fd',
+                    fontWeight: 800,
+                    fontSize: '12px',
+                    textDecoration: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  📱 연락처 1초저장
+                </a>
+              </div>
             </div>
           </div>
         </section>

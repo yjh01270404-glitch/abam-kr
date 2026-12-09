@@ -473,36 +473,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                       </div>
                     </div>
 
-                    {/* 핵심 메인 액션 2개 (전화 / 문자) */}
+                    {/* 핵심 메인 액션 2개 (문자 → 전화 순서 통일) */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
-                      {/* 1. 직통 전화 연결 (모바일 최우선) */}
-                      <a
-                        href={`tel:${cleanPhone}`}
-                        onClick={() => {
-                          try { fireAbamConversion('tel'); } catch (err) {}
-                        }}
-                        style={{
-                          width: '100%',
-                          height: '52px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '8px',
-                          background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-                          border: 'none',
-                          color: '#ffffff',
-                          borderRadius: '12px',
-                          fontWeight: 900,
-                          fontSize: '16.5px',
-                          textDecoration: 'none',
-                          boxShadow: '0 4px 16px rgba(16, 185, 129, 0.4)',
-                        }}
-                      >
-                        <span style={{ fontSize: '19px' }}>📞</span>
-                        <span>지금 바로 전화상담 ({formattedPhone})</span>
-                      </a>
-
-                      {/* 2. 원터치 문자 간편예약 */}
+                      {/* 1. 원터치 문자 간편예약 (모든 위치 공통: 문자 → 전화 순서) */}
                       <button
                         type="button"
                         onClick={() => {
@@ -510,7 +483,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         }}
                         style={{
                           width: '100%',
-                          height: '48px',
+                          height: '52px',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -520,7 +493,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                           color: '#080C16',
                           borderRadius: '12px',
                           fontWeight: 900,
-                          fontSize: '15px',
+                          fontSize: '16.5px',
                           cursor: 'pointer',
                           boxShadow: '0 4px 16px rgba(238, 193, 75, 0.35)',
                         }}
@@ -528,6 +501,33 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         <span style={{ fontSize: '17px' }}>💬</span>
                         <span>원터치 문자 바로예약 (서울·경기·인천)</span>
                       </button>
+
+                      {/* 2. 직통 전화 연결 */}
+                      <a
+                        href={`tel:${cleanPhone}`}
+                        onClick={() => {
+                          try { fireAbamConversion('tel'); } catch (err) {}
+                        }}
+                        style={{
+                          width: '100%',
+                          height: '48px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '8px',
+                          background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                          border: 'none',
+                          color: '#ffffff',
+                          borderRadius: '12px',
+                          fontWeight: 900,
+                          fontSize: '15px',
+                          textDecoration: 'none',
+                          boxShadow: '0 4px 16px rgba(16, 185, 129, 0.4)',
+                        }}
+                      >
+                        <span style={{ fontSize: '19px' }}>📞</span>
+                        <span>지금 바로 전화상담 ({formattedPhone})</span>
+                      </a>
                     </div>
 
                     {/* 하단 안심 보증 한줄 (100% 대면결제 정찰제) */}
