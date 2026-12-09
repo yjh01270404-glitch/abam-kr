@@ -6,7 +6,7 @@ import { INDEXABLE_KEYWORDS, isIndexableKeyword } from '../lib/seo-keywords';
 const BASE_URL = 'https://abam.kr';
 // 매 빌드마다 바뀌는 new Date() 를 쓰면 모든 URL 이 매번 "방금 수정"으로 보여 구글이 lastmod 를 무시한다.
 // 실제로 콘텐츠를 손본 날짜로 고정하고, 의미 있는 수정이 있을 때만 갱신한다.
-const LAST_MODIFIED = new Date('2026-12-02T00:00:00+09:00');
+const LAST_MODIFIED = new Date('2026-12-07T00:00:00+09:00');
 
 // ── 1. 핵심 메인 & 규정 페이지 ──────────────
 const CORE_PAGES: MetadataRoute.Sitemap = [
