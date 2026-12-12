@@ -2366,6 +2366,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
               <div className="text-[11px] text-[#64748B]">
                 독립 서비스 안내: 아밤(Abam.kr)은 독립적으로 운영되는 1:1 방문 홈케어 서비스이며, 사이트 내 언급된 호텔·아파트·상권 또는 타 브랜드와 제휴·공식 운영 관계가 없습니다.
               </div>
+              <div className="text-[11px] text-[#64748B]">
+                운영 사업자: 제이에이치스토어 · 대표자: 양정호 · 사업자등록번호: 541-09-03234 · 직통문의: 010-6607-2239
+              </div>
             </div>
             <div className="flex items-center gap-4 text-[#94A3B8] flex-wrap justify-center">
               <Link href="/terms" className="hover:text-primary transition-colors">이용약관</Link>

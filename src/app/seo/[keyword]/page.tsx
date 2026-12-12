@@ -846,6 +846,9 @@ export default async function SeoLandingPage({ params }: Props) {
           <div style={{ marginTop: "6px", color: "#64748b", fontSize: "11.5px" }}>
             독립 서비스 안내: 아밤(Abam.kr)은 독립적으로 운영되는 1:1 방문 홈케어 서비스이며, 본 페이지에 안내된 호텔·아파트·상권 또는 타 브랜드와 제휴·공식 운영 관계가 없습니다. 호텔 및 지역명은 방문 가능 구역 안내 목적에만 사용됩니다.
           </div>
+          <div style={{ marginTop: "4px", color: "#64748b", fontSize: "11.5px" }}>
+            운영 사업자: 제이에이치스토어 · 대표자: 양정호 · 사업자등록번호: 541-09-03234 · 직통문의: {PHONE_NUM}
+          </div>
         </footer>
 
       </main>
