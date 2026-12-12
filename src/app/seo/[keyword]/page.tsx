@@ -843,6 +843,9 @@ export default async function SeoLandingPage({ params }: Props) {
           </div>
           <div>예약 및 상담 직통: {PHONE_NUM} · 매일 18:00 ~ 익일 05:00 운영</div>
           <div>정찰 코스: A코스(로얄 타이 60/90/120분) · B코스(힐링 아로마 60/90/120분) · C코스(스페셜 건식타이+힐링아로마 90/120분)</div>
+          <div style={{ marginTop: "6px", color: "#64748b", fontSize: "11.5px" }}>
+            독립 서비스 안내: 아밤(Abam.kr)은 독립적으로 운영되는 1:1 방문 홈케어 서비스이며, 본 페이지에 안내된 호텔·아파트·상권 또는 타 브랜드와 제휴·공식 운영 관계가 없습니다. 호텔 및 지역명은 방문 가능 구역 안내 목적에만 사용됩니다.
+          </div>
         </footer>
 
       </main>

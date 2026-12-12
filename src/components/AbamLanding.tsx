@@ -2310,6 +2310,50 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
             </div>
           </div>
 
+          {/* 권역 허브 & 이용 가이드 내부 링크 (자연노출 크롤링 및 PageRank 전달) */}
+          <div className="pt-6 pb-2 border-b border-[#1E293B] space-y-2.5 text-[11.5px] text-[#94A3B8]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[#CBD5E1] font-bold">권역별 안내:</span>
+              <Link href="/regions/seoul" className="hover:text-primary transition-colors">서울 25개구</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/regions/gyeonggi-south" className="hover:text-primary transition-colors">경기 남부(수원·분당·동탄·평택)</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/regions/gyeonggi-north" className="hover:text-primary transition-colors">경기 북부(일산·파주·남양주)</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/regions/incheon-bucheon" className="hover:text-primary transition-colors">인천·부천 권역</Link>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[#CBD5E1] font-bold">이용 가이드:</span>
+              <Link href="/guide/chuljang-massage-price" className="hover:text-primary transition-colors">정찰 요금표</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/guide/how-to-book-outcall-massage" className="hover:text-primary transition-colors">예약 방법</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/guide/hotel-outcall-massage-guide" className="hover:text-primary transition-colors">호텔 이용 가이드</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/guide/prepayment-scam-prevention" className="hover:text-primary transition-colors">선입금 사기 예방</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/guide/thai-vs-aroma-vs-deep-tissue" className="hover:text-primary transition-colors">타이 vs 아로마 비교</Link>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[#CBD5E1] font-bold">주요 거점:</span>
+              <Link href="/seo/%EA%B0%95%EB%82%A8%EC%B6%9C%EC%9E%A5%EB%A7%88%EC%82%AC%EC%A7%80" className="hover:text-primary transition-colors">강남출장마사지</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/seo/%EC%84%9C%EC%B4%88%EC%B6%9C%EC%9E%A5%EB%A7%88%EC%82%AC%EC%A7%80" className="hover:text-primary transition-colors">서초출장마사지</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/seo/%EC%86%A1%ED%8C%8C%EC%B6%9C%EC%9E%A5%EB%A7%88%EC%82%AC%EC%A7%80" className="hover:text-primary transition-colors">송파출장마사지</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/seo/%EC%88%98%EC%9B%90%EC%B6%9C%EC%9E%A5%EB%A7%88%EC%82%AC%EC%A7%80" className="hover:text-primary transition-colors">수원출장마사지</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/seo/%EB%B6%84%EB%8B%B9%EC%B6%9C%EC%9E%A5%EB%A7%88%EC%82%AC%EC%A7%80" className="hover:text-primary transition-colors">분당출장마사지</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/seo/%EC%9D%BC%EC%82%B0%EC%B6%9C%EC%9E%A5%EB%A7%88%EC%82%AC%EC%A7%80" className="hover:text-primary transition-colors">일산출장마사지</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/seo/%EB%8F%99%ED%83%84%EC%B6%9C%EC%9E%A5%EB%A7%88%EC%82%AC%EC%A7%80" className="hover:text-primary transition-colors">동탄출장마사지</Link>
+              <span className="text-[#334155]">·</span>
+              <Link href="/seo/%ED%98%B8%ED%85%94%EC%B6%9C%EC%9E%A5%EB%A7%88%EC%82%AC%EC%A7%80" className="hover:text-primary transition-colors">호텔출장마사지</Link>
+            </div>
+          </div>
+
           {/* Bottom Copyright & Policy Links */}
           <div className="pt-7 flex flex-col md:flex-row items-center justify-between text-[11.5px] text-[#64748B] gap-4">
             <div className="space-y-1 text-center md:text-left">
@@ -2318,6 +2362,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
               </div>
               <div className="text-[11px] text-[#475569]">
                 아밤은 건전 힐링 케어 정보 제공 플랫폼으로 관련 법규를 엄격히 준수하며 퇴폐·불법 문의는 사절합니다.
+              </div>
+              <div className="text-[11px] text-[#64748B]">
+                독립 서비스 안내: 아밤(Abam.kr)은 독립적으로 운영되는 1:1 방문 홈케어 서비스이며, 사이트 내 언급된 호텔·아파트·상권 또는 타 브랜드와 제휴·공식 운영 관계가 없습니다.
               </div>
             </div>
             <div className="flex items-center gap-4 text-[#94A3B8] flex-wrap justify-center">
