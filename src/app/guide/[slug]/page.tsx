@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: g.description,
     keywords: g.keywords.join(', '),
     alternates: { canonical: url },
-    openGraph: { title: g.title, description: g.description, url, type: 'article', locale: 'ko_KR', siteName: 'Abam.kr', images: ['https://abam.kr/images/abam-concierge-wide.jpg'] },
+    openGraph: { title: g.title, description: g.description, url, type: 'article', locale: 'ko_KR', siteName: 'Abam.kr', images: ['https://abam.kr/images/abam-lounge-portrait-v2-wide.jpg'] },
   };
 }
 

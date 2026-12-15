@@ -129,6 +129,11 @@ export default function GuideIndexPage() {
             ))}
           </div>
         </section>
+
+        <section style={{ marginTop: '24px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+          <img src="/images/abam-lounge-portrait-v2-square.jpg" alt="아밤 1:1 VIP 컨시어지 안내" style={{ width: '100%', height: '240px', objectFit: 'cover', borderRadius: '14px', border: '1px solid #1e293b' }} />
+          <img src="/images/abam-lounge-portrait-v2-wide.jpg" alt="아밤 서울·경기 홈케어 컨시어지" style={{ width: '100%', height: '240px', objectFit: 'cover', borderRadius: '14px', border: '1px solid #1e293b' }} />
+        </section>
       </main>
 
       <AbamBottomBookingBar smsMessage="[아밤 가이드 문의] 코스 및 예약 문의드립니다." />

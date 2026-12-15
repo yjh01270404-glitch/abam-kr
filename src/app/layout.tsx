@@ -107,7 +107,7 @@ export const metadata: Metadata = {
     siteName: 'Abam.kr',
     images: [
       {
-        url: 'https://abam.kr/images/abam-concierge-wide.jpg',
+        url: 'https://abam.kr/images/abam-lounge-portrait-v2-wide.jpg',
         width: 1200,
         height: 628,
         alt: '출장마사지 · 출장 홈타이 아밤 Abam.kr',
@@ -118,7 +118,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '서울·경기·인천 출장마사지 · 홈타이·홈마사지 1위 아밤 | 선입금 0원 100% 대면결제',
     description: '평점 4.9 (리뷰 376개) | 전원 20대 관리사 서울·경기·인천 전 지역 30분 도착. 선입금 없는 100% 대면결제. 타이 8만~/아로마 9만~ 정찰제.',
-    images: ['https://abam.kr/images/abam-concierge-wide.jpg'],
+    images: ['https://abam.kr/images/abam-lounge-portrait-v2-wide.jpg'],
   },
   verification: {
     google: GOOGLE_VERIFICATION || 'ZSsZ3IOFH6m1M9j4rDusM0JtIUEthMBc7cGvIvawXhk',
