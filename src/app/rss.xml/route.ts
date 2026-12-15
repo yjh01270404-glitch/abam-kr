@@ -15,7 +15,7 @@ function escapeXml(str: string) {
 
 export async function GET() {
   const baseUrl = 'https://abam.kr';
-  const baseTime = new Date('2026-10-30T00:00:00Z').getTime();
+  const baseTime = new Date('2026-12-13T04:00:00+09:00').getTime();
 
   const coreItems = [
     {
