@@ -161,13 +161,13 @@ export async function generateMetadata({ params }: Props) {
       url: canonicalUrl,
       siteName: "Abam.kr",
       locale: "ko_KR",
-      images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: `${decoded} 아밤 1:1 방문 홈케어` }],
+      images: [{ url: `${SITE_URL}/images/abam-concierge-wide.jpg`, width: 1200, height: 628, alt: `${decoded} 아밤 1:1 방문 홈케어` }],
     },
     twitter: {
       card: "summary_large_image" as const,
       title: `${decoded} — 아밤(Abam.kr) 1:1 방문 홈케어`,
       description: `${decoded} 매일 19:00 ~ 익일 04:00 운영.`,
-      images: [`${SITE_URL}/og-image.png`],
+      images: [`${SITE_URL}/images/abam-concierge-wide.jpg`],
     },
     other: {
       "geo.region": findGeoLocation(decoded).region,
@@ -232,7 +232,7 @@ export default async function SeoLandingPage({ params }: Props) {
       alternateName: [`${decoded} 출장안마`, `${decoded} 출장마사지`, "Abam.kr"],
       description: `${decoded} 지역 1:1 방문 홈케어. 자택·호텔 방문, 매일 19:00 ~ 익일 04:00 운영.`,
       url: SITE_URL,
-      image: `${SITE_URL}/og-image.png`,
+      image: `${SITE_URL}/images/abam-concierge-wide.jpg`,
       telephone: PHONE_NUM,
       geo: {
         "@type": "GeoCoordinates",
