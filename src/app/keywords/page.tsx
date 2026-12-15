@@ -152,7 +152,7 @@ export default function KeywordsPage() {
 
           <div style={{ background: '#0b1120', border: '1.5px solid rgba(238, 193, 75, 0.35)', borderRadius: '14px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
             <div>
-              <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '3px' }}>수도권 통합 배차 콜센터 (매일 18:00~05:00)</div>
+              <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '3px' }}>수도권 통합 배차 콜센터 (매일 19:00~04:00)</div>
               <div style={{ fontSize: '24px', fontWeight: 900, color: '#eec14b' }}>{PHONE_NUM}</div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -354,7 +354,7 @@ export default function KeywordsPage() {
         {/* 푸터 */}
         <footer style={{ marginTop: '32px', paddingTop: '20px', borderTop: '1px solid #1e293b', fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.7 }}>
           <div><strong style={{ color: '#ffffff' }}>아밤 (Abam.kr)</strong> · 서울·경기·인천 1:1 방문 홈케어 공식 포털</div>
-          <div>예약 및 상담 직통: {PHONE_NUM} · 매일 18:00 ~ 익일 05:00 운영</div>
+          <div>예약 및 상담 직통: {PHONE_NUM} · 매일 19:00 ~ 익일 04:00 운영</div>
           <div>투명 정찰 요금제: A코스(로얄 타이 60/90/120분) · B코스(힐링 아로마 60/90/120분) · C코스(스페셜 건식타이+힐링아로마 90/120분) · 100% 대면결제</div>
         </footer>
       </main>

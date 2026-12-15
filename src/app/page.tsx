@@ -71,8 +71,8 @@ const homeJsonLd = {
         {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '18:00',
-          closes: '05:00',
+          opens: '19:00',
+          closes: '04:00',
         },
       ],
       hasOfferCatalog: {
@@ -154,7 +154,7 @@ const homeJsonLd = {
           name: '이용 가능한 영업 시간은 어떻게 되나요?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: '매일 저녁 18:00부터 익일 새벽 05:00까지 365일 연중무휴로 야간 집중 출장 배차 서비스를 운영합니다.',
+            text: '매일 저녁 19:00부터 익일 새벽 04:00까지 365일 연중무휴로 야간 집중 출장 배차 서비스를 운영합니다.',
           },
         },
         {

@@ -88,16 +88,16 @@ export const KO: LandingContent = {
   lang: 'ko',
   htmlLang: 'ko',
   brandTag: '아름다운 밤, 아밤(ABAM) · 서울·경기 100% 대면결제 프라이빗 홈케어',
-  topBar: { pre: '아름다운 밤 아밤(Abam.kr) · 서울·경기 100% 대면결제 · ', strong: '20대 전문 힐러 (매일 18:00 ~ 05:00 운영)' },
+  topBar: { pre: '아름다운 밤 아밤(Abam.kr) · 서울·경기 100% 대면결제 · ', strong: '20대 전문 힐러 (매일 19:00 ~ 04:00 운영)' },
   navLabels: { info: '🕕 예약 안내', courses: '🍃 코스 소개', price: '💳 COURSE & PRICE', faq: '❓ 자주묻는 질문' },
   hero: {
     badge: '아름다운 밤, 아밤 · 서울·경기 100% 대면결제',
-    tagline: '아름다운 밤을 선사하는 1:1 방문 케어 · 매일 18:00 ~ 05:00 운영',
+    tagline: '아름다운 밤을 선사하는 1:1 방문 케어 · 매일 19:00 ~ 04:00 운영',
     bannerTitle: ['아름다운 밤 아밤', '프라이빗 홈케어'],
     bannerSub: ['서울·경기 전역', '1시간전 예약권장', '100% 대면결제'],
   },
   info: [
-    { icon: INFO_ICONS[0], title: '예약 접수 18:00부터', sub: '(매일 18:00 ~ 익일 05:00 운영)' },
+    { icon: INFO_ICONS[0], title: '예약 접수 19:00부터', sub: '(매일 19:00 ~ 익일 04:00 운영)' },
     { icon: INFO_ICONS[1], title: '1시간 전 예약 추천', sub: '원하는 시간에 가장 수월하게 이용' },
     { icon: INFO_ICONS[2], title: '원하는 프라이빗 공간', sub: '(자택 · 아파트 · 호텔 등)' },
     { icon: INFO_ICONS[3], title: '선입금 없는 안심', sub: '100% 대면결제' },
@@ -144,7 +144,7 @@ export const KO: LandingContent = {
     },
     {
       q: '예약 시간과 출발 시간은 어떻게 되나요?',
-      a: '• 예약 접수: 18:00부터\n• 매니저 출발: 19:00부터\n• 마지막 예약 마감: 새벽 05:00\n\n※ 예약은 18:00부터 받지만, 매니저 출발은 19:00부터입니다.\n※ 원활한 매니저 배정과 빠른 방문을 위해 이용 1시간 전 예약을 권장해 드립니다.\n※ 05:00에 예약이 마감되며, 당일 18:00부터 다시 접수합니다.',
+      a: '• 예약 접수: 19:00부터\n• 매니저 출발: 19:00부터\n• 마지막 예약 마감: 새벽 04:00\n\n※ 예약은 19:00부터 받지만, 매니저 출발은 19:00부터입니다.\n※ 원활한 매니저 배정과 빠른 방문을 위해 이용 1시간 전 예약을 권장해 드립니다.\n※ 04:00에 예약이 마감되며, 당일 19:00부터 다시 접수합니다.',
     },
     {
       q: '어떤 코스가 있나요?',
@@ -168,7 +168,7 @@ export const KO: LandingContent = {
     },
     {
       q: '전화 통화가 부담스러운데 문자로도 예약이 가능한가요?',
-      a: '네, 100% 가능합니다!\n\n전화 통화 없이도 영업시간(18:00 ~ 익일 05:00) 안에 일반 문자메시지(010-6607-2239)로 [코스 · 방문 주소(동·호수까지) · 결제 방식] 3가지만 보내주시면 즉시 예약 접수 및 도착 안내를 도와드립니다.',
+      a: '네, 100% 가능합니다!\n\n전화 통화 없이도 영업시간(19:00 ~ 익일 04:00) 안에 일반 문자메시지(010-6607-2239)로 [코스 · 방문 주소(동·호수까지) · 결제 방식] 3가지만 보내주시면 즉시 예약 접수 및 도착 안내를 도와드립니다.',
     },
   ],
   contact: { phone: '010-6607-2239', tel: 'tel:010-6607-2239', tagline: '지금, 당신의 편안한 휴식을 위해', site: 'abam.kr' },
@@ -179,8 +179,8 @@ export const KO: LandingContent = {
   },
   footer: {
     title: '서울·경기 출장마사지 · 출장안마 [20대 ACE 총출동] · 아밤(Abam.kr)',
-    sub: '20대 전문 관리사 1:1 방문 케어 · 매일 18:00 ~ 05:00 운영 · 100% 대면결제',
-    line: 'Abam.kr · 아름다운 밤, 20대 ACE 총출동 · 서울·경기 전역 100% 대면결제 · 매일 18:00 ~ 익일 05:00 운영 · 고객센터 010-6607-2239',
+    sub: '20대 전문 관리사 1:1 방문 케어 · 매일 19:00 ~ 04:00 운영 · 100% 대면결제',
+    line: 'Abam.kr · 아름다운 밤, 20대 ACE 총출동 · 서울·경기 전역 100% 대면결제 · 매일 19:00 ~ 익일 04:00 운영 · 고객센터 010-6607-2239',
   },
   cta: { primary: 'call', kakao: '', whatsapp: 'WhatsApp', call: '', callBar: '전화예약' },
   modal: { title: '문자 간편 예약 양식', body: '문자로 편하게 남겨주시면 바로 안내해 드립니다.', idLabel: '', copy: '복사', open: '문자 예약하기', close: '닫기', copied: '복사 완료' },
@@ -192,7 +192,7 @@ export const EN: LandingContent = {
   lang: 'en',
   htmlLang: 'en',
   brandTag: 'A beautiful night, a special time just for you',
-  topBar: { pre: 'Seoul & Gyeonggi Area · ', strong: 'Booking from 18:00 · Departures from 19:00 · Last booking 05:00' },
+  topBar: { pre: 'Seoul & Gyeonggi Area · ', strong: 'Booking from 19:00 · Departures from 19:00 · Last booking 04:00' },
   navLabels: { info: '🕕 Booking Info', courses: '🍃 Courses', price: '💳 COURSE & PRICE', faq: '❓ FAQ' },
   hero: {
     badge: 'PRIVATE HOME CARE SERVICE',
@@ -201,7 +201,7 @@ export const EN: LandingContent = {
     bannerSub: ['Seoul & Gyeonggi', 'Home', 'Hotel'],
   },
   info: [
-    { icon: INFO_ICONS[0], title: 'Booking from 18:00', sub: '(Departures from 19:00 · last booking 05:00)' },
+    { icon: INFO_ICONS[0], title: 'Booking from 19:00', sub: '(Departures from 19:00 · last booking 04:00)' },
     { icon: INFO_ICONS[1], title: 'Book 1 hour ahead', sub: 'for an even more comfortable experience.' },
     { icon: INFO_ICONS[2], title: 'Anywhere you like', sub: '(Home · Hotel, etc.)' },
     { icon: INFO_ICONS[3], title: 'Private', sub: '1:1 Care' },
@@ -275,7 +275,7 @@ export const EN: LandingContent = {
     },
     {
       q: 'What are the booking and departure hours?',
-      a: '• Booking accepted: from 18:00\n• Manager departures: from 19:00\n• Last booking deadline: 05:00 (early morning)\n\n※ Bookings open at 18:00, but managers depart from 19:00.\n※ We recommend booking 1 hour ahead for smooth scheduling and prompt arrival.',
+      a: '• Booking accepted: from 19:00\n• Manager departures: from 19:00\n• Last booking deadline: 04:00 (early morning)\n\n※ Bookings open at 19:00, but managers depart from 19:00.\n※ We recommend booking 1 hour ahead for smooth scheduling and prompt arrival.',
     },
     {
       q: 'How do parking, the building entrance and hotels work?',
@@ -297,13 +297,13 @@ export const EN: LandingContent = {
   contact: { phone: '010-6607-2239', tel: 'tel:+82-10-6607-2239', tagline: 'Right now, for your comfortable rest', site: 'abam.kr' },
   about: {
     title: 'About Abam.kr Private 1:1 Home Visit Care',
-    p1: 'Abam.kr (A Beautiful Night) is a private 1:1 home visit care service delivered to the space of your choice across Seoul, such as your home or hotel. Booking is available from 18:00, managers depart from 19:00, and the last booking deadline is 05:00. Booking 1 hour ahead lets you enjoy an even more comfortable experience.',
+    p1: 'Abam.kr (A Beautiful Night) is a private 1:1 home visit care service delivered to the space of your choice across Seoul, such as your home or hotel. Booking is available from 19:00, managers depart from 19:00, and the last booking deadline is 04:00. Booking 1 hour ahead lets you enjoy an even more comfortable experience.',
     p2: 'Choose from 3 VIP courses — Thai (from ₩130,000 / 60 min), Aroma (from ₩140,000 / 60 min) and Special (from ₩180,000 / 90 min) — in 60, 90 or 120 minutes.',
   },
   footer: {
     title: 'Private 1:1 Home Visit Care across Seoul & Gyeonggi',
     sub: 'Seoul 25 districts, Suwon, Bundang, Pangyo, Ilsan, Bucheon & all key hubs — home & hotel visits',
-    line: 'Abam.kr · A beautiful night, a special time just for you · PRIVATE HOME CARE SERVICE · Booking from 18:00 · Departures from 19:00 · Last booking 05:00 · Contact 010-6607-2239',
+    line: 'Abam.kr · A beautiful night, a special time just for you · PRIVATE HOME CARE SERVICE · Booking from 19:00 · Departures from 19:00 · Last booking 04:00 · Contact 010-6607-2239',
   },
   cta: { primary: 'whatsapp', kakao: 'KakaoTalk', whatsapp: 'WhatsApp Booking', call: '', callBar: 'Call' },
   modal: { title: '', body: '', idLabel: '', copy: '', open: '', close: '', copied: '' },
@@ -315,7 +315,7 @@ export const JP: LandingContent = {
   lang: 'jp',
   htmlLang: 'ja',
   brandTag: '美しい夜、あなたのための特別な時間',
-  topBar: { pre: 'ソウル・京畿全域 · ご自宅 · ホテル · ', strong: 'ご予約は18:00から · 出発19:00から · 最終受付05:00' },
+  topBar: { pre: 'ソウル・京畿全域 · ご自宅 · ホテル · ', strong: 'ご予約は19:00から · 出発19:00から · 最終受付04:00' },
   navLabels: { info: '🕕 ご予約案内', courses: '🍃 コース紹介', price: '💳 COURSE & PRICE', faq: '❓ よくある質問' },
   hero: {
     badge: 'PRIVATE HOME CARE SERVICE',
@@ -324,7 +324,7 @@ export const JP: LandingContent = {
     bannerSub: ['ソウル・京畿', 'ご自宅', 'ホテル'],
   },
   info: [
-    { icon: INFO_ICONS[0], title: 'ご予約は18:00から', sub: '(出発は19:00から · 最終受付05:00)' },
+    { icon: INFO_ICONS[0], title: 'ご予約は19:00から', sub: '(出発は19:00から · 最終受付04:00)' },
     { icon: INFO_ICONS[1], title: '1時間前のご予約で', sub: 'より快適にご利用いただけます。' },
     { icon: INFO_ICONS[2], title: 'ご希望の空間で', sub: '(ご自宅 · ホテルなど)' },
     { icon: INFO_ICONS[3], title: 'プライベートな', sub: '1:1ケア' },
@@ -398,7 +398,7 @@ export const JP: LandingContent = {
     },
     {
       q: 'ご予約時間と出発時間を教えてください。',
-      a: '• ご予約受付: 18:00から\n• マネージャー出発: 19:00から\n• 最終予約受付: 翌朝05:00まで\n\n※ ご予約は18:00から承りますが、マネージャーの出発は19:00からです。\n※ スムーズな手配と迅速な到着のため、1時間前のご予約をおすすめしております。',
+      a: '• ご予約受付: 19:00から\n• マネージャー出発: 19:00から\n• 最終予約受付: 翌朝04:00まで\n\n※ ご予約は19:00から承りますが、マネージャーの出発は19:00からです。\n※ スムーズな手配と迅速な到着のため、1時間前のご予約をおすすめしております。',
     },
     {
       q: '駐車場・1階エントランス・ホテルの利用方法は？',
@@ -420,13 +420,13 @@ export const JP: LandingContent = {
   contact: { phone: '010-6607-2239', tel: 'tel:+82-10-6607-2239', tagline: '今、あなたの心地よい休息のために', site: 'abam.kr' },
   about: {
     title: 'Abam.kr プライベート1:1訪問ホームケアのご案内',
-    p1: 'Abam.kr(美しい夜)は、ソウル全域のご自宅・ホテルなどご希望の空間で受けられるプライベート1:1訪問ホームケアです。ご予約は18:00から、マネージャーの出発は19:00から、最終予約受付は05:00までです。1時間前にご予約いただくと、より快適にご利用いただけます。',
+    p1: 'Abam.kr(美しい夜)は、ソウル全域のご自宅・ホテルなどご希望の空間で受けられるプライベート1:1訪問ホームケアです。ご予約は19:00から、マネージャーの出発は19:00から、最終予約受付は04:00までです。1時間前にご予約いただくと、より快適にご利用いただけます。',
     p2: 'タイ(60分 130,000ウォン〜)、アロマ(60分 140,000ウォン〜)、スペシャル(90分 180,000ウォン〜)の3コースを、60・90・120分からお選びいただけます。',
   },
   footer: {
     title: 'ソウル・京畿全域 プライベート1:1訪問ホームケア',
     sub: 'ソウル25区、水原、盆唐、板橋、一山、富川などソウル・京畿全域のご自宅・ホテルへ迅速訪問',
-    line: 'Abam.kr · 美しい夜、あなたのための特別な時間 · PRIVATE HOME CARE SERVICE · ご予約18:00から · 出発19:00から · 最終受付05:00 · お問い合わせ 010-6607-2239',
+    line: 'Abam.kr · 美しい夜、あなたのための特別な時間 · PRIVATE HOME CARE SERVICE · ご予約19:00から · 出発19:00から · 最終受付04:00 · お問い合わせ 010-6607-2239',
   },
   cta: { primary: 'whatsapp', kakao: 'KakaoTalk', whatsapp: 'WhatsAppで予約', call: '', callBar: '電話' },
   modal: { title: '', body: '', idLabel: '', copy: '', open: '', close: '', copied: '' },
@@ -438,7 +438,7 @@ export const CN: LandingContent = {
   lang: 'cn',
   htmlLang: 'zh-CN',
   brandTag: '美丽的夜晚，专属于您的特别时光',
-  topBar: { pre: '首尔 · 京畿全境 · 住宅 · 酒店 · ', strong: '预约从18:00开始 · 19:00起出发 · 最晚预约05:00截止' },
+  topBar: { pre: '首尔 · 京畿全境 · 住宅 · 酒店 · ', strong: '预约从19:00开始 · 19:00起出发 · 最晚预约04:00截止' },
   navLabels: { info: '🕕 预约须知', courses: '🍃 课程介绍', price: '💳 COURSE & PRICE', faq: '❓ 常见问题' },
   hero: {
     badge: 'PRIVATE HOME CARE SERVICE',
@@ -447,7 +447,7 @@ export const CN: LandingContent = {
     bannerSub: ['首尔 · 京畿', '住宅', '酒店'],
   },
   info: [
-    { icon: INFO_ICONS[0], title: '预约从18:00开始', sub: '(19:00起出发 · 最晚预约05:00)' },
+    { icon: INFO_ICONS[0], title: '预约从19:00开始', sub: '(19:00起出发 · 最晚预约04:00)' },
     { icon: INFO_ICONS[1], title: '提前1小时预约', sub: '可享受更加舒适的体验。' },
     { icon: INFO_ICONS[2], title: '在您想要的空间', sub: '(住宅 · 酒店等)' },
     { icon: INFO_ICONS[3], title: '私密的', sub: '1:1护理' },
@@ -521,7 +521,7 @@ export const CN: LandingContent = {
     },
     {
       q: '预约时间和出发时间是怎样的？',
-      a: '• 预约受理: 18:00开始\n• 经理出发: 19:00开始\n• 最晚预约截止: 次日凌晨05:00\n\n※ 18:00起接受预约，但经理19:00起才出发。\n※ 为确保顺利安排并准时抵达，建议提前1小时预约。',
+      a: '• 预约受理: 19:00开始\n• 经理出发: 19:00开始\n• 最晚预约截止: 次日凌晨04:00\n\n※ 19:00起接受预约，但经理19:00起才出发。\n※ 为确保顺利安排并准时抵达，建议提前1小时预约。',
     },
     {
       q: '停车场、一楼公共大门和酒店要如何配合？',
@@ -543,13 +543,13 @@ export const CN: LandingContent = {
   contact: { phone: '010-6607-2239', tel: 'tel:+82-10-6607-2239', tagline: '现在，为您舒适的休息', site: 'abam.kr' },
   about: {
     title: 'Abam.kr 私密1:1上门居家护理说明',
-    p1: 'Abam.kr(美丽的夜晚)是前往首尔全境住宅、酒店等您指定空间的私密1:1上门居家护理服务。预约从18:00开始，经理19:00起出发，最晚预约截止时间为05:00。提前1小时预约可享受更加舒适的体验。',
+    p1: 'Abam.kr(美丽的夜晚)是前往首尔全境住宅、酒店等您指定空间的私密1:1上门居家护理服务。预约从19:00开始，经理19:00起出发，最晚预约截止时间为04:00。提前1小时预约可享受更加舒适的体验。',
     p2: '泰式(60分钟 130,000韩元起)、芳香(60分钟 140,000韩元起)、特别(90分钟 180,000韩元起)三种课程，可选择60、90、120分钟。',
   },
   footer: {
     title: '首尔 · 京畿全境 私密1:1上门居家护理',
     sub: '首尔25区、水原、盆唐、板桥、一山、富川等首尔·京畿全境住宅 · 酒店上门',
-    line: 'Abam.kr · 美丽的夜晚，专属于您的特别时光 · PRIVATE HOME CARE SERVICE · 预约18:00开始 · 19:00起出发 · 最晚预约05:00 · 客服 010-6607-2239',
+    line: 'Abam.kr · 美丽的夜晚，专属于您的特别时光 · PRIVATE HOME CARE SERVICE · 预约19:00开始 · 19:00起出发 · 最晚预约04:00 · 客服 010-6607-2239',
   },
   cta: { primary: 'whatsapp', kakao: 'KakaoTalk', whatsapp: 'WhatsApp 预约', call: '', callBar: '电话' },
   modal: { title: '', body: '', idLabel: '', copy: '', open: '', close: '', copied: '' },

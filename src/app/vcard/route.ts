@@ -8,7 +8,7 @@ export async function GET() {
     'ORG:아름다운 밤 아밤 (Abam.kr)',
     'TEL;TYPE=CELL,VOICE,MSG:010-6607-2239',
     'URL:https://abam.kr',
-    'NOTE:전원 20대 관리사 · 서울·경기·인천 100% 대면결제 1:1 방문 홈케어 | 매일 18:00~05:00',
+    'NOTE:전원 20대 관리사 · 서울·경기·인천 100% 대면결제 1:1 방문 홈케어 | 매일 19:00~04:00',
     'END:VCARD',
     '',
   ].join('\r\n');

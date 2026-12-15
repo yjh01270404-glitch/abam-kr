@@ -11,7 +11,7 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
       const utc = now.getTime() + now.getTimezoneOffset() * 60000;
       const kst = new Date(utc + 9 * 3600000);
       const h = kst.getHours();
-      setIsOpen(h >= 18 || h < 5);
+      setIsOpen(h >= 19 || h < 4);
     };
     updateStatus();
     const timer = setInterval(updateStatus, 60000);
@@ -73,7 +73,7 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
               </>
             ) : (
               <>
-                🌙 <strong style={{ color: '#fde68a' }}>{hubName} 영업시간: 매일 18:00 ~ 05:00</strong> · 전원 20대 관리사 · 100% 대면결제
+                🌙 <strong style={{ color: '#fde68a' }}>{hubName} 영업시간: 매일 19:00 ~ 04:00</strong> · 전원 20대 관리사 · 100% 대면결제
               </>
             )}
           </span>

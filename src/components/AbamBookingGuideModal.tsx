@@ -90,8 +90,8 @@ export default function AbamBookingGuideModal({
       const utc = now.getTime() + now.getTimezoneOffset() * 60000;
       const kstDate = new Date(utc + 9 * 3600000);
       const h = kstDate.getHours();
-      setIsOpenNow(h >= 18 || h < 5);
-      setIsLateNight(h >= 0 && h < 5);
+      setIsOpenNow(h >= 19 || h < 4);
+      setIsLateNight(h >= 0 && h < 4);
     };
     checkKst();
   }, [isOpen]);
@@ -295,10 +295,10 @@ export default function AbamBookingGuideModal({
                 }}
               >
                 {isLateNight
-                  ? '⚡ 심야 실시간 배차중 (05시까지)'
+                  ? '⚡ 심야 실시간 배차중 (04시까지)'
                   : isOpenNow
                   ? '🟢 실시간 영업중 · 25~35분 도착'
-                  : '🌙 영업시간 18:00~05:00'}
+                  : '🌙 영업시간 19:00~04:00'}
               </span>
               <span
                 style={{

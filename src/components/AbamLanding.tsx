@@ -15,7 +15,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showAllLinks, setShowAllLinks] = useState(true);
   const [scheduleState, setScheduleState] = useState<{
-    isOpen: boolean; // 18:00 ~ 03:59 영업시간
+    isOpen: boolean; // 19:00 ~ 03:59 영업시간
     isLateNight: boolean; // 00:00 ~ 03:59 심야 집중 배차
     isGreen: boolean;
   }>({
@@ -31,9 +31,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
       const kstDate = new Date(utc + (9 * 3600000));
       const hour = kstDate.getHours();
 
-      // 공식 영업시간: 매일 18:00 ~ 05:00
-      const isOpen = (hour >= 18 || hour < 5);
-      const isLateNight = (hour >= 0 && hour < 5);
+      // 공식 영업시간: 매일 19:00 ~ 04:00
+      const isOpen = (hour >= 19 || hour < 4);
+      const isLateNight = (hour >= 0 && hour < 4);
 
       setScheduleState({
         isOpen,
@@ -142,7 +142,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     },
     {
       q: '예약 후 도착까지 얼마나 걸리나요?',
-      a: '영업시간은 매일 저녁 18:00부터 익일 새벽 05:00까지 연중무휴로 운영됩니다. 서울 25개 구 및 경기 주요 거점 도시(분당, 판교, 수원, 일산, 부천, 안양, 평택, 동탄 등) 기준 1분 내 예약 접수 확인 후 평균 25분~35분 내에 신속하게 도착합니다.'
+      a: '영업시간은 매일 저녁 19:00부터 익일 새벽 04:00까지 연중무휴로 운영됩니다. 서울 25개 구 및 경기 주요 거점 도시(분당, 판교, 수원, 일산, 부천, 안양, 평택, 동탄 등) 기준 1분 내 예약 접수 확인 후 평균 25분~35분 내에 신속하게 도착합니다.'
     },
     {
       q: '따로 준비해야 할 물품이 있나요?',
@@ -328,12 +328,12 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
           {scheduleState.isOpen ? (
             <>
               <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#34d399', boxShadow: '0 0 6px #34d399', flexShrink: 0 }}></span>
-              <span><strong style={{ color: '#6ee7b7' }}>{scheduleState.isLateNight ? '🌙 심야 즉시 배차 가동 중 (새벽 05시까지)' : '실시간 영업중 (18:00~05:00)'}</strong> · 평균 25~35분 내 신속 도착 · 100% 대면결제</span>
+              <span><strong style={{ color: '#6ee7b7' }}>{scheduleState.isLateNight ? '🌙 심야 즉시 배차 가동 중 (새벽 04시까지)' : '실시간 영업중 (19:00~04:00)'}</strong> · 평균 25~35분 내 신속 도착 · 100% 대면결제</span>
             </>
           ) : (
             <>
               <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#fde047', boxShadow: '0 0 6px #fde047', flexShrink: 0 }}></span>
-              <span><strong style={{ color: '#fde047' }}>영업시간: 매일 18:00 ~ 05:00</strong> · 전원 20대 관리사 · 100% 대면결제</span>
+              <span><strong style={{ color: '#fde047' }}>영업시간: 매일 19:00 ~ 04:00</strong> · 전원 20대 관리사 · 100% 대면결제</span>
             </>
           )}
         </a>
@@ -357,7 +357,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121826] border border-[#223049] shadow-sm mb-4">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span className="text-[12px] sm:text-[13px] text-[#EEC14B] font-bold tracking-tight">
-                      👑 남성 고객 전용 · 전원 20대 에이스 관리사 · 100% 대면결제 (18:00~05:00)
+                      👑 남성 고객 전용 · 전원 20대 에이스 관리사 · 100% 대면결제 (19:00~04:00)
                     </span>
                   </div>
 
@@ -1271,7 +1271,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                           borderRadius: '4px',
                         }}
                       >
-                        {scheduleState.isLateNight ? '⚡ 심야 실시간 즉시 배차중 (05시까지)' : scheduleState.isOpen ? '🟢 실시간 영업중 · 25~35분 도착' : '🌙 영업시간 18:00~05:00'}
+                        {scheduleState.isLateNight ? '⚡ 심야 실시간 즉시 배차중 (04시까지)' : scheduleState.isOpen ? '🟢 실시간 영업중 · 25~35분 도착' : '🌙 영업시간 19:00~04:00'}
                       </span>
                       <span
                         style={{
@@ -1567,7 +1567,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         <strong style={{ color: '#34d399' }}>
                           {scheduleState.isOpen
                             ? (scheduleState.isLateNight ? '🌙 심야 즉시 배차 가동 중: 지금 접수 시 평균 20~35분 신속 도착' : '🟢 지금 접수 시 평균 20~35분 도착')
-                            : '🌙 영업시간 안내: 매일 18:00 ~ 05:00'}
+                            : '🌙 영업시간 안내: 매일 19:00 ~ 04:00'}
                         </strong>
                         {' · '}
                         <span style={{ color: '#94a3b8' }}>서울·경기·인천 전지역</span>
@@ -2124,7 +2124,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   🌙 서울 전 지역 30분대 빠른 방문 배차
                 </span>
                 <span style={{ fontSize: '11px', color: '#94A3B8', fontWeight: 600 }}>
-                  야간 안심 프라이빗 (18:00~05:00)
+                  야간 안심 프라이빗 (19:00~04:00)
                 </span>
               </div>
             </div>
@@ -2223,7 +2223,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
               <div className="pt-1 space-y-1.5 text-[12px] text-[#64748B]">
                 <div className="flex items-center gap-2">
                   <span className="text-primary font-bold">운영시간</span>
-                  <span className="text-slate-300">매일 18:00 ~ 익일 05:00 (연중무휴)</span>
+                  <span className="text-slate-300">매일 19:00 ~ 익일 04:00 (연중무휴)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-primary font-bold">방문지역</span>
@@ -2260,7 +2260,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
               </div>
             </div>
 
-            {/* Col 3: Customer Support (18:00 ~ 05:00) */}
+            {/* Col 3: Customer Support (19:00 ~ 04:00) */}
             <div className="space-y-3">
               <h4 className="text-[13.5px] font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
                 <span className="text-primary">❖</span> 실시간 접수 &amp; 고객센터
@@ -2269,7 +2269,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <div className="flex items-center gap-2">
                   <span className="abam-live-dot"></span>
                   <span className="text-[12px] text-emerald-400 font-bold tracking-wide">
-                    매일 18:00 ~ 익일 05:00 운영 (연중무휴)
+                    매일 19:00 ~ 익일 04:00 운영 (연중무휴)
                   </span>
                 </div>
                 <a

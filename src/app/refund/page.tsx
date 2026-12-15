@@ -54,7 +54,7 @@ export default function RefundPage() {
             </section>
 
             <div style={{ marginTop: '28px', paddingTop: '16px', borderTop: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', fontSize: '13px', color: '#94a3b8' }}>
-              <span>고객안심 예약센터: 010-6607-2239 (매일 18:00 ~ 익일 05:00)</span>
+              <span>고객안심 예약센터: 010-6607-2239 (매일 19:00 ~ 익일 04:00)</span>
               <div style={{ display: 'flex', gap: '14px' }}>
                 <Link href="/terms" style={{ color: '#eec14b', textDecoration: 'none', fontWeight: 800 }}>이용약관 →</Link>
                 <Link href="/privacy" style={{ color: '#eec14b', textDecoration: 'none', fontWeight: 800 }}>개인정보 처리방침 →</Link>
@@ -69,7 +69,7 @@ export default function RefundPage() {
               <li>선입금·예약금·출장비 0원</li>
               <li>관리사 도착 후 대면결제</li>
               <li>정찰제 외 추가 비용 0원</li>
-              <li>매일 18:00 오픈 ~ 05:00 마감</li>
+              <li>매일 19:00 오픈 ~ 04:00 마감</li>
             </ul>
             <button
               type="button"
