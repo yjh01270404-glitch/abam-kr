@@ -204,6 +204,11 @@ export default function RootLayout({
                   window.__abamLastConvAt = now;
                   try { sessionStorage.setItem('abam_last_conv_at', String(now)); } catch (err) {}
                   gtag('event', 'conversion', { 'send_to': sendTarget, 'transaction_id': 'abam_dom_' + now, 'event_category': 'lead', 'event_label': label, 'value': 110000, 'currency': 'KRW' });
+                  if (method === 'sms') {
+                    gtag('event', 'conversion', { 'send_to': 'AW-17531598852/sDwJCJbYltIdEITw26dB', 'transaction_id': 'abam_dom_sms_' + now });
+                  } else if (method === 'phone') {
+                    gtag('event', 'conversion', { 'send_to': 'AW-17531598852/RcGcCP63l9IdEITw26dB', 'transaction_id': 'abam_dom_tel_' + now });
+                  }
                   gtag('event', 'generate_lead', { 'method': method, 'value': 110000, 'currency': 'KRW' });
                 });
               }

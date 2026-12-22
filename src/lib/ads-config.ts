@@ -1,5 +1,7 @@
 export const ABAM_AW_ID = 'AW-17531598852';
 export const ABAM_AW_SEND_TO = 'AW-17531598852/I8qyCL-Vg7odEITw26dB';
+export const ABAM_AW_SMS_SEND_TO = 'AW-17531598852/sDwJCJbYltIdEITw26dB';
+export const ABAM_AW_TEL_SEND_TO = 'AW-17531598852/RcGcCP63l9IdEITw26dB';
 
 const CONV_DEDUP_MS = 30000;
 const CONV_STORAGE_KEY = 'abam_last_conv_at';
@@ -49,6 +51,17 @@ export function fireAbamConversion(method: string, value = 110000, prefilledText
         value,
         currency: 'KRW',
       });
+      if (method === 'sms' || method.startsWith('sms') || method.startsWith('quick_sms')) {
+        w.gtag('event', 'conversion', {
+          send_to: ABAM_AW_SMS_SEND_TO,
+          transaction_id: `abam_sms_sec_${now}`,
+        });
+      } else if (method === 'tel' || method === 'phone' || method.startsWith('tel')) {
+        w.gtag('event', 'conversion', {
+          send_to: ABAM_AW_TEL_SEND_TO,
+          transaction_id: `abam_tel_sec_${now}`,
+        });
+      }
       w.gtag('event', 'generate_lead', {
         method,
         value,
