@@ -61,7 +61,6 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   const [heroPlaceType, setHeroPlaceType] = useState<'home' | 'hotel'>('home');
   const [heroAddr, setHeroAddr] = useState('');
   const [heroPayType, setHeroPayType] = useState<'현금' | '계좌이체' | '카드'>('현금');
-  const [heroCashChange, setHeroCashChange] = useState<'exact' | 'needChange'>('exact');
   const [heroError, setHeroError] = useState<string | null>(null);
 
   const OUT_OF_CAPITAL_RE = /부산|해운대|서면|광안리|대구|동성로|수성구|대전|둔산|유성|광주|상무지구|울산|삼산|세종|제주|서귀포|천안|아산|청주|충주|전주|군산|익산|여수|순천|목포|포항|경주|구미|안동|창원|마산|진해|김해|양산|춘천|원주|강릉|속초|당진|서산|충남|충북|전남|전북|경남|경북|강원/i;
@@ -91,7 +90,6 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   const [quickPlaceType, setQuickPlaceType] = useState<'home' | 'hotel'>('home');
   const [quickAddr, setQuickAddr] = useState('');
   const [quickPay, setQuickPay] = useState<'현금' | '계좌이체' | '카드'>('현금');
-  const [cashChange, setCashChange] = useState<'exact' | 'needChange'>('exact');
   const [quickError, setQuickError] = useState<string | null>(null);
   const [isIOS, setIsIOS] = useState(false);
   useEffect(() => {
@@ -153,7 +151,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     },
     {
       q: '결제 수단은 무엇이 가능한가요? (현금·계좌이체·카드)',
-      a: '현금, 실시간 계좌이체, 현장 카드 결제 모두 가능합니다. 현금 결제 시 잔돈이 필요하시면 예약 시 말씀해 주시면 미리 준비해 드립니다.'
+      a: '현금, 실시간 계좌이체, 현장 카드 결제 모두 도착 확인 후 100% 대면 결제로 진행됩니다.'
     },
     {
       q: '호텔 및 오피스텔, 일반 자택에서도 이용 가능한가요?',
@@ -502,7 +500,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         }}
                       >
                         <span style={{ fontSize: '17px' }}>💬</span>
-                        <span>원터치 문자 바로예약 (서울·경기·인천)</span>
+                        <span>원터치 문자 바로예약</span>
                       </button>
 
                       {/* 2. 직통 전화 연결 */}
@@ -529,7 +527,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         }}
                       >
                         <span style={{ fontSize: '19px' }}>📞</span>
-                        <span>지금 바로 전화상담 ({formattedPhone})</span>
+                        <span>직통 전화 연결 ({formattedPhone})</span>
                       </a>
                     </div>
 
@@ -1483,45 +1481,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                           );
                         })}
                       </div>
-                      {quickPay === '현금' && (
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '6px' }}>
-                          <button
-                            type="button"
-                            onClick={() => setCashChange('exact')}
-                            style={{
-                              backgroundColor: cashChange === 'exact' ? 'rgba(34,197,94,0.2)' : '#162032',
-                              border: '1px solid ' + (cashChange === 'exact' ? '#22c55e' : '#334155'),
-                              color: cashChange === 'exact' ? '#86efac' : '#cbd5e1',
-                              fontSize: '11.5px',
-                              fontWeight: 800,
-                              padding: '6px 8px',
-                              borderRadius: '7px',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            ✓ 정액 준비 (잔돈 불필요)
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setCashChange('needChange')}
-                            style={{
-                              backgroundColor: cashChange === 'needChange' ? 'rgba(245,158,11,0.2)' : '#162032',
-                              border: '1px solid ' + (cashChange === 'needChange' ? '#f59e0b' : '#334155'),
-                              color: cashChange === 'needChange' ? '#fde047' : '#cbd5e1',
-                              fontSize: '11.5px',
-                              fontWeight: 800,
-                              padding: '6px 8px',
-                              borderRadius: '7px',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            🪙 거스름돈 준비 요청
-                          </button>
-                        </div>
-                      )}
                     </div>
 
-                    {/* 액션 버튼 */}
+                    {/* 액션 버튼 (상단·하단바와 동일 순서·문구 통일) */}
                     <button
                       type="submit"
                       style={{
@@ -1542,27 +1504,28 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         marginTop: '4px',
                       }}
                     >
-                      <span>예약하기 (입력 내용 확인) →</span>
+                      <span>💬 원터치 문자 바로예약</span>
                     </button>
 
                     <a
                       href="tel:01066072239"
                       style={{
-                        height: '40px',
+                        height: '46px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        gap: '5px',
-                        background: '#1e293b',
-                        border: '1px solid #334155',
-                        color: '#6ee7b7',
-                        borderRadius: '9px',
-                        fontWeight: 800,
-                        fontSize: '13px',
+                        gap: '6px',
+                        background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                        border: '1px solid #34D399',
+                        color: '#ffffff',
+                        borderRadius: '10px',
+                        fontWeight: 900,
+                        fontSize: '15px',
                         textDecoration: 'none',
+                        boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)',
                       }}
                     >
-                      📞 통화를 원하시면 전화 연결 (010-6607-2239)
+                      📞 직통 전화 연결 (010-6607-2239)
                     </a>
 
                     <div style={{ paddingTop: '8px', borderTop: '1px solid rgba(148, 163, 184, 0.16)', fontSize: '12px', color: '#e2e8f0', lineHeight: 1.5 }}>
@@ -1679,7 +1642,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     💳 현금 · 계좌이체 · 카드 결제 모두 가능
                   </div>
                   <p className="text-[13px] text-[#94a3b8] leading-relaxed">
-                    현장 도착 시 원하시는 방식으로 결제하시면 됩니다. 현금 결제 시 거스름돈이 필요하시면 예약 시 미리 말씀해 주시면 준비해 드립니다.
+                    현장 도착 시 원하시는 방식으로 100% 대면 결제로 진행됩니다. (선입금·예약금 0원)
                   </p>
                 </div>
               </div>

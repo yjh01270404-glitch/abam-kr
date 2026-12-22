@@ -229,7 +229,7 @@ export default function AbamBottomBookingBar({
             }}
           >
             <span style={{ fontSize: '16px' }}>💬</span>
-            <span>원터치 문자 바로예약 (선입금 0원)</span>
+            <span>원터치 문자 바로예약</span>
           </button>
 
           {/* 2줄 (하단): 직통 전화 연결 */}
@@ -267,7 +267,7 @@ export default function AbamBottomBookingBar({
             }}
           >
             <span style={{ fontSize: '16px' }}>📞</span>
-            <span>24시 직통 전화연결 (010-6607-2239)</span>
+            <span>직통 전화 연결 (010-6607-2239)</span>
           </a>
         </div>
       </aside>
@@ -337,7 +337,7 @@ export default function AbamBottomBookingBar({
           }}
         >
           <span>💬</span>
-          <span>1-Tap 문자예약</span>
+          <span>원터치 문자 바로예약</span>
         </button>
 
         <a

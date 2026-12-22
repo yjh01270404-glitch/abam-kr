@@ -678,7 +678,7 @@ export default function AbamBookingGuideModal({
                       boxShadow: '0 4px 16px rgba(238, 193, 75, 0.45)',
                     }}
                   >
-                    <span>💬 [{serviceZone}] {course.split(' (')[0]} · 바로 문자 예약 전송</span>
+                    <span>💬 [{serviceZone}] {course.split(' (')[0]} · 원터치 문자 바로예약</span>
                   </a>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '2px' }}>
                     <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>
@@ -695,7 +695,7 @@ export default function AbamBookingGuideModal({
                         padding: '4px',
                       }}
                     >
-                      📞 전화 010-6607-2239
+                      📞 직통 전화 연결 (010-6607-2239)
                     </a>
                   </div>
                 </>
