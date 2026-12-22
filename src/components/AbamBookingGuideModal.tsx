@@ -57,14 +57,23 @@ function isOutsideCapital(s: string): boolean {
   return OUT_OF_AREA_REGEX.test(s) && !IN_AREA_OVERRIDE_REGEX.test(s);
 }
 
-function inferZone(hint?: string, addr?: string): ServiceZone {
-  const s = `${hint || ''} ${addr || ''}`;
+const SEOUL_ZONE_REGEX =
+  /서울|강남|서초|송파|역삼|논현|삼성|청담|압구정|마포|홍대|합정|공덕|용산|이태원|한남|영등포|여의도|당산|강서|마곡|발산|구로|신도림|금천|관악|신림|봉천|동작|사당|강동|천호|광진|건대|성동|성수|왕십리|중구|명동|을지로|종로|광화문|서대문|신촌|은평|노원|도봉|강북|성북|동대문|청량리|중랑|양천|목동|잠실|신사|방배|반포|양재|선릉|대치|개포|도곡|문정|천호/;
+
+function inferZoneFromText(s: string): ServiceZone | null {
+  if (!s.trim()) return null;
   if (isOutsideCapital(s)) return 'other';
   if (/인천|송도|청라|부평|구월|주안|연수|미추홀|계양|영종/.test(s)) return '인천';
-  if (/경기|수원|분당|판교|성남|용인|일산|고양|부천|안양|평촌|범계|동탄|화성|평택|고덕|송탄|김포|파주|운정|하남|미사|구리|남양주|다산|별내|의정부|광명|시흥|군포|산본|의왕|안산|오산|이천|광주시|오포|곤지암|퇴촌/.test(s)) {
+  if (SEOUL_ZONE_REGEX.test(s)) return '서울';
+  const cleanedHint = s.replace(/서울·경기\s*전지역/g, '');
+  if (/경기|수원|분당|판교|성남|용인|일산|고양|부천|안양|평촌|범계|동탄|화성|평택|고덕|송탄|김포|파주|운정|하남|미사|구리|남양주|다산|별내|의정부|광명|시흥|군포|산본|의왕|안산|오산|이천|광주시|오포|곤지암|퇴촌/.test(cleanedHint)) {
     return '경기';
   }
-  return '서울';
+  return null;
+}
+
+function inferZone(hint?: string, addr?: string): ServiceZone {
+  return inferZoneFromText(addr || '') ?? inferZoneFromText(hint || '') ?? '서울';
 }
 
 export default function AbamBookingGuideModal({
@@ -83,7 +92,6 @@ export default function AbamBookingGuideModal({
   const [placeType, setPlaceType] = useState<'home' | 'hotel'>('home');
   const [addr, setAddr] = useState('');
   const [payType, setPayType] = useState<'현금' | '계좌이체' | '카드'>('현금');
-  const [cashChange, setCashChange] = useState<'exact' | 'needChange'>('exact');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [sentNotice, setSentNotice] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
@@ -151,12 +159,7 @@ export default function AbamBookingGuideModal({
     placeType === 'hotel' ||
     /호텔|모텔|스테이|리조트|게스트|숙소|비즈니스|호스텔|inn|hotel|motel/i.test(cleanAddr);
 
-  const finalPay =
-    payType === '현금'
-      ? cashChange === 'needChange'
-        ? '현금 (거스름돈 요청)'
-        : '현금'
-      : payType;
+  const finalPay = payType;
 
   const zoneLabel = serviceZone === 'other' ? '수도권 외' : `${serviceZone} 권역`;
 
@@ -513,7 +516,10 @@ export default function AbamBookingGuideModal({
                   type="text"
                   value={addr}
                   onChange={(e) => {
-                    setAddr(e.target.value);
+                    const nextVal = e.target.value;
+                    setAddr(nextVal);
+                    const detected = inferZoneFromText(nextVal);
+                    if (detected) setServiceZone(detected);
                     if (errorMsg) setErrorMsg(null);
                   }}
                   placeholder={
@@ -618,42 +624,6 @@ export default function AbamBookingGuideModal({
                     );
                   })}
                 </div>
-                {payType === '현금' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '6px' }}>
-                    <button
-                      type="button"
-                      onClick={() => setCashChange('exact')}
-                      style={{
-                        backgroundColor: cashChange === 'exact' ? 'rgba(34,197,94,0.2)' : '#162032',
-                        border: '1px solid ' + (cashChange === 'exact' ? '#22c55e' : '#334155'),
-                        color: cashChange === 'exact' ? '#86efac' : '#cbd5e1',
-                        fontSize: '11.5px',
-                        fontWeight: 800,
-                        padding: '6px 8px',
-                        borderRadius: '7px',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      ✓ 정액 준비 (잔돈 불필요)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCashChange('needChange')}
-                      style={{
-                        backgroundColor: cashChange === 'needChange' ? 'rgba(245,158,11,0.2)' : '#162032',
-                        border: '1px solid ' + (cashChange === 'needChange' ? '#f59e0b' : '#334155'),
-                        color: cashChange === 'needChange' ? '#fde047' : '#cbd5e1',
-                        fontSize: '11.5px',
-                        fontWeight: 800,
-                        padding: '6px 8px',
-                        borderRadius: '7px',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      🪙 거스름돈 준비 요청
-                    </button>
-                  </div>
-                )}
               </div>
             </div>
 

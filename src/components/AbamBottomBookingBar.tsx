@@ -50,6 +50,7 @@ export default function AbamBottomBookingBar({
   const [toast, setToast] = useState<string | null>(null);
   const [isOpenNow, setIsOpenNow] = useState<boolean>(true);
   const [isLateNight, setIsLateNight] = useState<boolean>(false);
+  const [showPcDock, setShowPcDock] = useState<boolean>(false);
 
   const cleanPhone = phone.replace(/[^0-9]/g, '') || '01066072239';
 
@@ -64,7 +65,13 @@ export default function AbamBottomBookingBar({
     };
     checkKst();
     const timer = setInterval(checkKst, 60000);
-    return () => clearInterval(timer);
+    const handleScroll = () => setShowPcDock(window.scrollY > 360);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -264,8 +271,10 @@ export default function AbamBottomBookingBar({
           </a>
         </div>
       </aside>
+      )}
 
-      {/* PC 전용 우측 하단 플로팅 예약 독 (>= 768px 노출, 모바일 숨김) */}
+      {/* PC 전용 우측 하단 플로팅 예약 독 (>= 768px & 히어로 스크롤 이후 노출, 히어로 CTA 겹침 방지) */}
+      {showPcDock && (
       <aside
         aria-label="PC 빠른 예약 바"
         className="abam-pc-floating-dock"
@@ -356,6 +365,7 @@ export default function AbamBottomBookingBar({
           <span>010-6607-2239</span>
         </a>
       </aside>
+      )}
 
       <AbamBookingGuideModal
         isOpen={isModalOpen}
