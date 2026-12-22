@@ -2099,29 +2099,20 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
               <div className="w-full max-w-md flex flex-col gap-2.5">
                 <button
                   type="button"
-                  onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'ask_address')}
+                  onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                   className="abam-hero-btn-sms w-full"
                   style={{ height: '46px', fontSize: '14.5px' }}
                 >
-                  <span className="material-symbols-outlined text-[20px]">edit_note</span>
-                  <span>📋 간편 양식 문자예약 (주소입력/문의)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'ask_address')}
-                  className="abam-hero-btn-sms w-full"
-                  style={{ height: '44px', background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)', border: '1px solid #38BDF8', color: '#ffffff', fontSize: '14px', cursor: 'pointer' }}
-                >
-                  <span className="material-symbols-outlined text-[20px]">chat</span>
-                  <span>💬 일반 1:1 문자문의 (선택 모달)</span>
+                  <span>💬</span>
+                  <span>원터치 문자 바로예약</span>
                 </button>
                 <a
                   className="abam-hero-btn-call w-full"
                   style={{ height: '46px', fontSize: '14.5px' }}
                   href={`tel:${cleanPhone}`}
                 >
-                  <span className="material-symbols-outlined text-[20px]">call</span>
-                  <span>📞 24시 직통 전화연결 ({formattedPhone})</span>
+                  <span>📞</span>
+                  <span>직통 전화 연결 ({formattedPhone})</span>
                 </a>
               </div>
           </div>
@@ -2247,26 +2238,18 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <button
                     type="button"
-                    onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'ask_address')}
+                    onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                     className="abam-footer-btn-sms"
-                    style={{ height: '40px', fontSize: '13px', width: '100%', cursor: 'pointer' }}
+                    style={{ height: '42px', fontSize: '13.5px', width: '100%', cursor: 'pointer' }}
                   >
-                    <span>📋</span> 간편 양식 문자예약
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'ask_address')}
-                    className="abam-footer-btn-sms"
-                    style={{ height: '40px', background: 'linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)', border: '1px solid #38BDF8', color: '#ffffff', fontSize: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', width: '100%', cursor: 'pointer' }}
-                  >
-                    <span>💬</span> 일반 1:1 문자문의
+                    <span>💬</span> 원터치 문자 바로예약
                   </button>
                   <a
                     href={`tel:${cleanPhone}`}
                     className="abam-footer-btn-call"
-                    style={{ height: '40px', fontSize: '13px', width: '100%' }}
+                    style={{ height: '42px', fontSize: '13.5px', width: '100%' }}
                   >
-                    <span>📞</span> 24시 직통 전화연결 ({formattedPhone})
+                    <span>📞</span> 직통 전화 연결 ({formattedPhone})
                   </a>
                 </div>
                 <p className="text-[11.5px] text-[#64748B] leading-relaxed pt-1">
