@@ -49,11 +49,19 @@ type ServiceZone = '서울' | '경기' | '인천' | 'other';
 const OUT_OF_AREA_REGEX =
   /부산|해운대|서면|광안리|대구|동성로|수성구|대전|둔산|유성|광주|상무지구|울산|삼산|세종|제주|서귀포|천안|아산|청주|충주|전주|군산|익산|여수|순천|목포|포항|경주|구미|안동|김천|창원|마산|진해|김해|양산|거제|진주|춘천|원주|강릉|속초|동해|당진|서산|논산|보령|충남|충북|전남|전북|경남|경북|강원/i;
 
+// 수도권 주소인데 지방 지명이 부분 일치해 오차단되는 경우 방지 (경기 광주·분당 구미동·서울아산병원·세종대로·부평 삼산동 등)
+const IN_AREA_OVERRIDE_REGEX =
+  /서울|인천|경기\s*(도\s*)?광주|광주시\s*(오포|초월|곤지암|퇴촌|도척|남종|경안|송정|탄벌|역동|태전|쌍령)|오포|곤지암|퇴촌|분당|구미동|아산병원|세종대로|세종로|세종문화회관|부평|삼산동/;
+
+function isOutsideCapital(s: string): boolean {
+  return OUT_OF_AREA_REGEX.test(s) && !IN_AREA_OVERRIDE_REGEX.test(s);
+}
+
 function inferZone(hint?: string, addr?: string): ServiceZone {
   const s = `${hint || ''} ${addr || ''}`;
-  if (OUT_OF_AREA_REGEX.test(s)) return 'other';
+  if (isOutsideCapital(s)) return 'other';
   if (/인천|송도|청라|부평|구월|주안|연수|미추홀|계양|영종/.test(s)) return '인천';
-  if (/경기|수원|분당|판교|성남|용인|일산|고양|부천|안양|평촌|범계|동탄|화성|평택|고덕|송탄|김포|파주|운정|하남|미사|구리|남양주|다산|별내|의정부|광명|시흥|군포|산본|의왕|안산|오산|이천/.test(s)) {
+  if (/경기|수원|분당|판교|성남|용인|일산|고양|부천|안양|평촌|범계|동탄|화성|평택|고덕|송탄|김포|파주|운정|하남|미사|구리|남양주|다산|별내|의정부|광명|시흥|군포|산본|의왕|안산|오산|이천|광주시|오포|곤지암|퇴촌/.test(s)) {
     return '경기';
   }
   return '서울';
@@ -138,7 +146,7 @@ export default function AbamBookingGuideModal({
   if (!isOpen) return null;
 
   const cleanAddr = addr.trim();
-  const isOutOfArea = serviceZone === 'other' || OUT_OF_AREA_REGEX.test(cleanAddr);
+  const isOutOfArea = serviceZone === 'other' || isOutsideCapital(cleanAddr);
   const isHotelDetected =
     placeType === 'hotel' ||
     /호텔|모텔|스테이|리조트|게스트|숙소|비즈니스|호스텔|inn|hotel|motel/i.test(cleanAddr);

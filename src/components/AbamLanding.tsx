@@ -65,11 +65,14 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   const [heroError, setHeroError] = useState<string | null>(null);
 
   const OUT_OF_CAPITAL_RE = /부산|해운대|서면|광안리|대구|동성로|수성구|대전|둔산|유성|광주|상무지구|울산|삼산|세종|제주|서귀포|천안|아산|청주|충주|전주|군산|익산|여수|순천|목포|포항|경주|구미|안동|창원|마산|진해|김해|양산|춘천|원주|강릉|속초|당진|서산|충남|충북|전남|전북|경남|경북|강원/i;
+  // 수도권 주소 오차단 방지 (경기 광주·분당 구미동·서울아산병원·세종대로·부평 삼산동 등)
+  const IN_CAPITAL_OVERRIDE_RE = /서울|인천|경기\s*(도\s*)?광주|광주시\s*(오포|초월|곤지암|퇴촌|도척|남종|경안|송정|탄벌|역동|태전|쌍령)|오포|곤지암|퇴촌|분당|구미동|아산병원|세종대로|세종로|세종문화회관|부평|삼산동/;
+  const isOutsideCapital = (s: string) => OUT_OF_CAPITAL_RE.test(s) && !IN_CAPITAL_OVERRIDE_RE.test(s);
 
   const handleHeroSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = heroAddr.trim();
-    if (clean && OUT_OF_CAPITAL_RE.test(clean)) {
+    if (clean && isOutsideCapital(clean)) {
       setHeroError('죄송합니다. 아밤은 서울·경기·인천 수도권 전지역만 직영 운영하며 지방·타지역 출장은 불가합니다.');
       return;
     }
@@ -102,7 +105,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   const handleQuickSmsSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = quickAddr.trim();
-    if (clean && OUT_OF_CAPITAL_RE.test(clean)) {
+    if (clean && isOutsideCapital(clean)) {
       setQuickError('죄송합니다. 아밤은 서울·경기·인천 수도권 전지역만 직영 운영하며 지방·타지역 출장은 불가합니다.');
       return;
     }
