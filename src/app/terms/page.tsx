@@ -50,7 +50,7 @@ export default function TermsPage() {
             <section style={{ marginBottom: '24px' }}>
               <h2 style={{ fontSize: '16.5px', fontWeight: 800, color: '#eec14b', marginBottom: '8px' }}>제3조 (운영시간 및 예약 변경·취소)</h2>
               <p style={{ margin: 0, color: '#cbd5e1', fontSize: '14.5px', wordBreak: 'keep-all' }}>
-                1. 공식 영업 및 예약 시간은 매일 19:00부터 익일 새벽 04:00까지입니다.<br />
+                1. 공식 영업 및 예약 시간은 매일 19:00부터 익일 새벽 05:00까지입니다.<br />
                 2. 배차 출발 전 예약 변경 및 취소는 고객센터(010-6607-2239) 전화 또는 문자를 통해 위약금 없이 가능하며, 원활한 배차를 위해 최소 30분 전 연락을 권장합니다.
               </p>
             </section>
@@ -63,7 +63,7 @@ export default function TermsPage() {
             </section>
 
             <div style={{ marginTop: '28px', paddingTop: '16px', borderTop: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', fontSize: '13px', color: '#94a3b8' }}>
-              <span>고객안심 예약센터: 010-6607-2239 (매일 19:00 ~ 익일 04:00)</span>
+              <span>고객안심 예약센터: 010-6607-2239 (매일 19:00 ~ 익일 05:00)</span>
               <Link href="/privacy" style={{ color: '#eec14b', textDecoration: 'none', fontWeight: 800 }}>개인정보 처리방침 보기 →</Link>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function TermsPage() {
             <div style={{ fontSize: '17px', fontWeight: 900, color: '#ffffff', marginBottom: '10px' }}>아밤 안심 케어 기준</div>
             <ul style={{ margin: '0 0 16px', paddingLeft: '18px', fontSize: '13px', color: '#cbd5e1', lineHeight: 1.7 }}>
               <li>예약금·선입금 0원 (100% 대면결제)</li>
-              <li>매일 19:00 오픈 ~ 04:00 마감</li>
+              <li>매일 19:00 오픈 ~ 05:00 마감</li>
               <li>서울·경기·인천 25~35분 방문</li>
               <li>호텔·모텔 1층 로비 픽업</li>
             </ul>

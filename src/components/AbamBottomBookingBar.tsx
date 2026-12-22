@@ -60,8 +60,8 @@ export default function AbamBottomBookingBar({
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const kst = new Date(utc + (9 * 3600000));
       const h = kst.getHours();
-      setIsOpenNow(h >= 19 || h < 4);
-      setIsLateNight(h >= 2 && h < 4);
+      setIsOpenNow(h >= 19 || h < 5);
+      setIsLateNight(h >= 2 && h < 5);
     };
     checkKst();
     const timer = setInterval(checkKst, 60000);
@@ -181,7 +181,7 @@ export default function AbamBottomBookingBar({
                 flexShrink: 0,
               }}
             />
-            {isLateNight ? '⚡ [심야 긴급배차] 04시까지 접수' : isOpenNow ? '🟢 [실시간 즉시이용] 25~35분 도착' : '🌙 영업시간 19:00~04:00'}
+            {isLateNight ? '⚡ [심야 긴급배차] 05시까지 접수' : isOpenNow ? '🟢 [실시간 즉시이용] 25~35분 도착' : '🌙 영업시간 19:00~05:00'}
           </span>
           <span style={{ color: '#eec14b', fontSize: '10.5px', fontWeight: 800, whiteSpace: 'nowrap' }}>
             📍 서울·경기·인천 전용 · 💳 카드가능
@@ -299,7 +299,7 @@ export default function AbamBottomBookingBar({
           />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25 }}>
             <span style={{ fontSize: '11.5px', fontWeight: 900, color: isOpenNow ? '#34d399' : '#fbbf24', whiteSpace: 'nowrap' }}>
-              {isOpenNow ? '실시간 즉시 배차 대기중' : '영업시간: 매일 19:00~04:00'}
+              {isOpenNow ? '실시간 즉시 배차 대기중' : '영업시간: 매일 19:00~05:00'}
             </span>
             <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#cbd5e1', whiteSpace: 'nowrap' }}>
               서울·경기·인천 전용 · 선입금 0원

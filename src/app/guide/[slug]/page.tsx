@@ -149,7 +149,7 @@ export default async function GuidePage({ params }: Props) {
               <div style={{ fontSize: '12px', fontWeight: 800, color: '#34d399', marginBottom: '6px' }}>🛡️ 선입금 0원 · 100% 대면결제</div>
               <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '0 0 8px' }}>서울·경기·인천 실시간 예약</h3>
               <p style={{ fontSize: '13px', lineHeight: 1.65, color: '#cbd5e1', margin: '0 0 14px', wordBreak: 'keep-all' }}>
-                매일 19:00 ~ 익일 04:00 운영. 자택·오피스텔·호텔 25~35분 내 신속 방문합니다.
+                매일 19:00 ~ 익일 05:00 운영. 자택·오피스텔·호텔 25~35분 내 신속 방문합니다.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <button

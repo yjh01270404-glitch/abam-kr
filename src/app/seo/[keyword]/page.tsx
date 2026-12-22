@@ -166,7 +166,7 @@ export async function generateMetadata({ params }: Props) {
     twitter: {
       card: "summary_large_image" as const,
       title: `${decoded} — 아밤(Abam.kr) 1:1 방문 홈케어`,
-      description: `${decoded} 매일 19:00 ~ 익일 04:00 운영.`,
+      description: `${decoded} 매일 19:00 ~ 익일 05:00 운영.`,
       images: [`${SITE_URL}/images/abam-lounge-portrait-v2-wide.jpg`],
     },
     other: {
@@ -230,7 +230,7 @@ export default async function SeoLandingPage({ params }: Props) {
       "@id": `${SITE_URL}/#business`,
       name: `아밤 (Abam.kr) — ${decoded}`,
       alternateName: [`${decoded} 출장안마`, `${decoded} 출장마사지`, "Abam.kr"],
-      description: `${decoded} 지역 1:1 방문 홈케어. 자택·호텔 방문, 매일 19:00 ~ 익일 04:00 운영.`,
+      description: `${decoded} 지역 1:1 방문 홈케어. 자택·호텔 방문, 매일 19:00 ~ 익일 05:00 운영.`,
       url: SITE_URL,
       image: `${SITE_URL}/images/abam-lounge-portrait-v2-wide.jpg`,
       telephone: PHONE_NUM,
@@ -254,7 +254,7 @@ export default async function SeoLandingPage({ params }: Props) {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
         opens: "19:00",
-        closes: "04:00",
+        closes: "05:00",
       },
     },
     {
@@ -380,8 +380,8 @@ export default async function SeoLandingPage({ params }: Props) {
                   <div style={{ fontSize: "26px", fontWeight: 900, color: "#eec14b", letterSpacing: "-0.02em", lineHeight: 1.15 }}>{PHONE_NUM}</div>
                 </div>
                 <div style={{ fontSize: "12px", color: "#cbd5e1", textAlign: "right", lineHeight: 1.5 }}>
-                  <strong style={{ color: "#fde047" }}>매일 19:00 오픈</strong> ~ 04:00 마감<br />
-                  익일 새벽 04:00 마감
+                  <strong style={{ color: "#fde047" }}>매일 19:00 오픈</strong> ~ 05:00 마감<br />
+                  익일 새벽 05:00 마감
                 </div>
               </div>
 
@@ -641,7 +641,7 @@ export default async function SeoLandingPage({ params }: Props) {
           {/* 전원 20대 1:1 전담 & 연락처 저장 바 */}
           <div style={{ marginTop: "16px", padding: "16px 18px", borderRadius: "14px", background: "linear-gradient(135deg, #0f172a 0%, #0b1120 100%)", border: "1px solid rgba(238,193,75,0.35)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
             <div style={{ fontSize: "13px", color: "#cbd5e1", lineHeight: 1.55 }}>
-              <strong style={{ color: "#fde047" }}>👑 전원 20대 전문 관리사 · 1:1 전담 방문</strong> · 선입금 0원 · 100% 대면결제 (매일 19:00~04:00)
+              <strong style={{ color: "#fde047" }}>👑 전원 20대 전문 관리사 · 1:1 전담 방문</strong> · 선입금 0원 · 100% 대면결제 (매일 19:00~05:00)
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               <a
@@ -841,7 +841,7 @@ export default async function SeoLandingPage({ params }: Props) {
           <div style={{ fontWeight: 800, color: "#ffffff", fontSize: "13px", marginBottom: "3px" }}>
             아밤 (Abam.kr) · 서울·경기·인천 1:1 방문 홈케어 공식 안내
           </div>
-          <div>예약 및 상담 직통: {PHONE_NUM} · 매일 19:00 ~ 익일 04:00 운영</div>
+          <div>예약 및 상담 직통: {PHONE_NUM} · 매일 19:00 ~ 익일 05:00 운영</div>
           <div>정찰 코스: A코스(로얄 타이 60/90/120분) · B코스(힐링 아로마 60/90/120분) · C코스(스페셜 건식타이+힐링아로마 90/120분)</div>
           <div style={{ marginTop: "6px", color: "#64748b", fontSize: "11.5px" }}>
             독립 서비스 안내: 아밤(Abam.kr)은 독립적으로 운영되는 1:1 방문 홈케어 서비스이며, 본 페이지에 안내된 호텔·아파트·상권 또는 타 브랜드와 제휴·공식 운영 관계가 없습니다. 호텔 및 지역명은 방문 가능 구역 안내 목적에만 사용됩니다.

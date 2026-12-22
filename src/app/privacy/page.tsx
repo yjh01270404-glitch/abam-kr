@@ -50,7 +50,7 @@ export default function PrivacyPage() {
               <h2 style={{ fontSize: '16.5px', fontWeight: 800, color: '#eec14b', marginBottom: '8px' }}>3. 제3자 제공 금지 및 고객센터 안내</h2>
               <p style={{ margin: 0, color: '#cbd5e1', fontSize: '14.5px', wordBreak: 'keep-all' }}>
                 수집된 당일 배차 연락 정보는 고객님의 사전 동의 없이 제3자에게 제공하거나 마케팅 목적으로 활용하지 않습니다.<br />
-                개인정보 보호 및 예약 관련 문의: <strong style={{ color: '#ffffff' }}>010-6607-2239</strong> (연중무휴 매일 19:00 ~ 익일 새벽 04:00 운영)
+                개인정보 보호 및 예약 관련 문의: <strong style={{ color: '#ffffff' }}>010-6607-2239</strong> (연중무휴 매일 19:00 ~ 익일 새벽 05:00 운영)
               </p>
             </section>
 
