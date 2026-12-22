@@ -271,7 +271,6 @@ export default function AbamBottomBookingBar({
           </a>
         </div>
       </aside>
-      )}
 
       {/* PC 전용 우측 하단 플로팅 예약 독 (>= 768px & 히어로 스크롤 이후 노출, 히어로 CTA 겹침 방지) */}
       {showPcDock && (
