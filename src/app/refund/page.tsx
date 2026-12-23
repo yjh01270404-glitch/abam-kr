@@ -42,7 +42,7 @@ export default function RefundPage() {
             <section style={{ marginBottom: '24px' }}>
               <h2 style={{ fontSize: '16.5px', fontWeight: 800, color: '#eec14b', marginBottom: '8px' }}>2. 출발 전 예약 시간 변경 및 취소 안내</h2>
               <p style={{ margin: 0, color: '#cbd5e1', fontSize: '14.5px', wordBreak: 'keep-all' }}>
-                배차 출발 전 일정 변경 또는 취소가 필요하신 경우 고객안심 예약센터(010-6607-2239) 문자 또는 전화를 통해 위약금 없이 즉시 처리해 드립니다. 원활한 배차 관리를 위해 최소 30분 전 연락을 권장합니다.
+                배차 출발 전 일정 변경 또는 취소가 필요하신 경우 고객안심 예약센터(010-5633-0676) 문자 또는 전화를 통해 위약금 없이 즉시 처리해 드립니다. 원활한 배차 관리를 위해 최소 30분 전 연락을 권장합니다.
               </p>
             </section>
 
@@ -54,7 +54,7 @@ export default function RefundPage() {
             </section>
 
             <div style={{ marginTop: '28px', paddingTop: '16px', borderTop: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', fontSize: '13px', color: '#94a3b8' }}>
-              <span>고객안심 예약센터: 010-6607-2239 (매일 19:00 ~ 익일 05:00)</span>
+              <span>고객안심 예약센터: 010-5633-0676 (매일 19:00 ~ 익일 05:00)</span>
               <div style={{ display: 'flex', gap: '14px' }}>
                 <Link href="/terms" style={{ color: '#eec14b', textDecoration: 'none', fontWeight: 800 }}>이용약관 →</Link>
                 <Link href="/privacy" style={{ color: '#eec14b', textDecoration: 'none', fontWeight: 800 }}>개인정보 처리방침 →</Link>

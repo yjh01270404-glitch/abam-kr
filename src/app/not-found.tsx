@@ -20,7 +20,7 @@ export default function NotFound() {
           </Link>
           <div style={{ display: 'flex', gap: '8px', width: '100%' }}>
             <a
-              href="tel:010-6607-2239"
+              href="tel:010-5633-0676"
               style={{
                 flex: 1,
                 background: 'linear-gradient(135deg, #f59e0b, #d97706)',
@@ -36,7 +36,7 @@ export default function NotFound() {
               📞 전화예약
             </a>
             <a
-              href={`sms:01066072239?body=${encodeURIComponent(`안녕하세요, 홈케어 예약 문의드립니다.
+              href={`sms:01056330676?body=${encodeURIComponent(`안녕하세요, 홈케어 예약 문의드립니다.
 - 희망코스: 
 - 방문위치 (동호수): 
 - 결제: 현장결제

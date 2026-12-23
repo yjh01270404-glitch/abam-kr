@@ -36,7 +36,7 @@ export function openDirectAbamSms(
 
 export default function AbamBottomBookingBar({
   regionHint,
-  phone = '01066072239',
+  phone = '01056330676',
   smsLabel = '문자 간편예약',
   callLabel = '전화 즉시예약',
 }: Props) {
@@ -52,7 +52,7 @@ export default function AbamBottomBookingBar({
   const [isLateNight, setIsLateNight] = useState<boolean>(false);
   const [showPcDock, setShowPcDock] = useState<boolean>(false);
 
-  const cleanPhone = phone.replace(/[^0-9]/g, '') || '01066072239';
+  const cleanPhone = phone.replace(/[^0-9]/g, '') || '01056330676';
 
   useEffect(() => {
     const checkKst = () => {
@@ -267,7 +267,7 @@ export default function AbamBottomBookingBar({
             }}
           >
             <span style={{ fontSize: '16px' }}>📞</span>
-            <span>직통 전화 연결 (010-6607-2239)</span>
+            <span>직통 전화 연결 (010-5633-0676)</span>
           </a>
         </div>
       </aside>
@@ -361,7 +361,7 @@ export default function AbamBottomBookingBar({
           }}
         >
           <span>📞</span>
-          <span>010-6607-2239</span>
+          <span>010-5633-0676</span>
         </a>
       </aside>
       )}

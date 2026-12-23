@@ -9,8 +9,8 @@ import AbamBottomBookingBar, { openDirectAbamSms } from './AbamBottomBookingBar'
 import AbamCourseDropdown from './AbamCourseDropdown';
 
 export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaLinks?: string[] }) {
-  const cleanPhone = c.contact.phone.replace(/[^0-9]/g, '') || '01066072239';
-  const formattedPhone = c.contact.phone || '010-6607-2239';
+  const cleanPhone = c.contact.phone.replace(/[^0-9]/g, '') || '01056330676';
+  const formattedPhone = c.contact.phone || '010-5633-0676';
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showAllLinks, setShowAllLinks] = useState(true);
@@ -167,7 +167,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     },
     {
       q: '전화 통화 없이 문자로만 예약할 수 있나요?',
-      a: '네, 가능합니다! 하단의 [문자 간편 예약]을 누르시거나 010-6607-2239 번호로 코스, 방문 주소(또는 호텔명·호수), 출입 방법을 남겨주시면 통화 없이 문자로 즉시 접수 및 도착 안내를 도와드립니다.'
+      a: '네, 가능합니다! 하단의 [문자 간편 예약]을 누르시거나 010-5633-0676 번호로 코스, 방문 주소(또는 호텔명·호수), 출입 방법을 남겨주시면 통화 없이 문자로 즉시 접수 및 도착 안내를 도와드립니다.'
     }
   ];
 
@@ -388,7 +388,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                   {/* Spacious Subtitle & Polite Concierge Notice */}
                   <p className="text-[14px] sm:text-[15.5px] text-[#94A3B8] max-w-2xl mb-4 leading-relaxed">
-                    복잡한 양식 없이 <strong>전화 한 통(010-6607-2239)</strong> 또는 <strong>계신 동네·호텔명만 문자로</strong> 남겨주시면 1분 내 실시간 도착 시간을 안내해 드립니다.<br className="hidden sm:inline" />
+                    복잡한 양식 없이 <strong>전화 한 통(010-5633-0676)</strong> 또는 <strong>계신 동네·호텔명만 문자로</strong> 남겨주시면 1분 내 실시간 도착 시간을 안내해 드립니다.<br className="hidden sm:inline" />
                     전 코스 정찰제 투명 공개 · <strong>25~35분 내 신속 방문</strong> (예약금 0원 / 100% 대면결제)
                   </p>
 
@@ -1073,7 +1073,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   </button>
                   <a
                     href="/vcard"
-                    download="Abam-HomeCare-01066072239.vcf"
+                    download="Abam-HomeCare-01056330676.vcf"
                     style={{
                       padding: '9px 13px',
                       borderRadius: '9px',
@@ -1508,7 +1508,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     </button>
 
                     <a
-                      href="tel:01066072239"
+                      href="tel:01056330676"
                       style={{
                         height: '46px',
                         display: 'flex',
@@ -1525,7 +1525,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)',
                       }}
                     >
-                      📞 직통 전화 연결 (010-6607-2239)
+                      📞 직통 전화 연결 (010-5633-0676)
                     </a>
 
                     <div style={{ paddingTop: '8px', borderTop: '1px solid rgba(148, 163, 184, 0.16)', fontSize: '12px', color: '#e2e8f0', lineHeight: 1.5 }}>
@@ -2316,7 +2316,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 독립 서비스 안내: 아밤(Abam.kr)은 독립적으로 운영되는 1:1 방문 홈케어 서비스이며, 사이트 내 언급된 호텔·아파트·상권 또는 타 브랜드와 제휴·공식 운영 관계가 없습니다.
               </div>
               <div className="text-[11px] text-[#64748B]">
-                운영 사업자: 제이에이치스토어 · 대표자: 양정호 · 사업자등록번호: 541-09-03234 · 직통문의: 010-6607-2239
+                운영 사업자: 제이에이치스토어 · 대표자: 양정호 · 사업자등록번호: 541-09-03234 · 직통문의: 010-5633-0676
               </div>
             </div>
             <div className="flex items-center gap-4 text-[#94A3B8] flex-wrap justify-center">

@@ -88,12 +88,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/010-6607-2239',
+        source: '/010-5633-0676',
         destination: '/',
         permanent: true,
       },
       {
-        source: '/010-6607-2239/:path*',
+        source: '/010-5633-0676/:path*',
         destination: '/',
         permanent: true,
       },

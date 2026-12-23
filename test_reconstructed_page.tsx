@@ -6,9 +6,9 @@ import Link from 'next/link';
 
 const KAKAO_ID = 'Abam1004';
 const KAKAO_LINK = 'kakaotalk://';
-const PHONE_TEL = 'tel:010-6607-2239';
-const PHONE_NUM = '010-6607-2239';
-const WHATSAPP_LINK = 'https://wa.me/821066072239?text=Hello%20Abam%20Spa,%20I%20am%20interested%20in%20booking%20a%20hotel%20massage%20in%20Seoul.';
+const PHONE_TEL = 'tel:010-5633-0676';
+const PHONE_NUM = '010-5633-0676';
+const WHATSAPP_LINK = 'https://wa.me/821056330676?text=Hello%20Abam%20Spa,%20I%20am%20interested%20in%20booking%20a%20hotel%20massage%20in%20Seoul.';
 
 function AbamMoonLogo({ size = 42 }: { size?: number }) {
   return (
@@ -450,7 +450,7 @@ export default function HomePage() {
                   View Full English Guide & Treatment Menu →
                 </Link>
                 <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: '#25D366', color: '#ffffff', padding: '9px 18px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 900, textDecoration: 'none' }}>
-                  WhatsApp Chat (+82 10-6607-2239)
+                  WhatsApp Chat (+82 10-5633-0676)
                 </a>
               </div>
             </div>
@@ -507,7 +507,7 @@ export default function HomePage() {
             <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#25D366', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '16px' }}>W</div>
             <div>
               <div style={{ fontSize: '12px', fontWeight: 950, color: '#090d16' }}>WhatsApp Chat</div>
-              <div style={{ fontSize: '11px', color: '#16a34a' }}>+82 10-6607-2239</div>
+              <div style={{ fontSize: '11px', color: '#16a34a' }}>+82 10-5633-0676</div>
             </div>
           </a>
 

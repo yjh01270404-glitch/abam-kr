@@ -212,7 +212,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
         name: `${hub.name} - 아름다운밤 [아밤.Abam.kr]`,
         description: hub.description,
         url: `https://abam.kr/regions/${hub.slug}`,
-        telephone: '010-6607-2239',
+        telephone: '010-5633-0676',
         priceRange: '80,000원 - 160,000원',
         areaServed: hub.districts.map((d) => ({ '@type': 'Place', name: d.name })),
       },
@@ -300,7 +300,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
                 </span>
               </div>
               <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>24시간 안내 직통 예약센터</div>
-              <div style={{ fontSize: '25px', fontWeight: 900, color: '#eec14b', letterSpacing: '-0.02em', marginBottom: '10px' }}>010-6607-2239</div>
+              <div style={{ fontSize: '25px', fontWeight: 900, color: '#eec14b', letterSpacing: '-0.02em', marginBottom: '10px' }}>010-5633-0676</div>
               <p style={{ fontSize: '12.5px', color: '#cbd5e1', margin: 0, lineHeight: 1.6, wordBreak: 'keep-all' }}>
                 예약금·출장비·심야할증 0원 정찰제. 자택 문 앞 대면결제 또는 <strong>호텔·모텔 1층 로비 운전기사 픽업</strong>으로 안전하게 이용하세요.
               </p>
@@ -331,7 +331,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
                 <span>문자 간편예약 양식 열기</span>
               </button>
               <a
-                href="tel:01066072239"
+                href="tel:01056330676"
                 style={{
                   height: '48px',
                   width: '100%',
@@ -350,12 +350,12 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
                 }}
               >
                 <span>📞</span>
-                <span>010-6607-2239 전화 즉시예약</span>
+                <span>010-5633-0676 전화 즉시예약</span>
               </a>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <a
                   href="/vcard"
-                  download="Abam-HomeCare-01066072239.vcf"
+                  download="Abam-HomeCare-01056330676.vcf"
                   style={{
                     height: '40px',
                     borderRadius: '9px',

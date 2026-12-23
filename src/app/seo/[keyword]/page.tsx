@@ -25,9 +25,9 @@ export const dynamicParams = true;
 
 const SITE_URL  = "https://abam.kr";
 const UNIFIED_SMS_BODY = encodeURIComponent("안녕하세요, 홈케어 예약 문의드립니다. 지금 바로 방문 가능한가요? 도착 예상시간 부탁드립니다.");
-const SMS_HREF  = `sms:01066072239?body=${UNIFIED_SMS_BODY}`;
-const PHONE_TEL = "tel:010-6607-2239";
-const PHONE_NUM = "010-6607-2239";
+const SMS_HREF  = `sms:01056330676?body=${UNIFIED_SMS_BODY}`;
+const PHONE_TEL = "tel:010-5633-0676";
+const PHONE_NUM = "010-5633-0676";
 
 const COMPARISON_ROWS = [
   {
@@ -646,7 +646,7 @@ export default async function SeoLandingPage({ params }: Props) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               <a
                 href="/vcard"
-                download="Abam-HomeCare-01066072239.vcf"
+                download="Abam-HomeCare-01056330676.vcf"
                 style={{ padding: "9px 13px", borderRadius: "9px", border: "1px solid rgba(96,165,250,0.45)", background: "rgba(30,58,138,0.35)", color: "#93c5fd", fontSize: "12px", fontWeight: 800, textDecoration: "none" }}
               >
                 📱 연락처 저장 (.vcf)

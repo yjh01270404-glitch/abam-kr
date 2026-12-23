@@ -51,7 +51,7 @@ export default function LegalWarning() {
 
         {/* 운영자 정보 */}
         <div className={styles.operatorInfo}>
-          <span>운영: 아밤 (abam.kr) 24시 고객센터 010-6607-2239</span>
+          <span>운영: 아밤 (abam.kr) 24시 고객센터 010-5633-0676</span>
         </div>
 
         {/* 버튼 */}

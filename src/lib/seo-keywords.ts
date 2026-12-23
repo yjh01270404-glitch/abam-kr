@@ -654,7 +654,7 @@ export function generateSeoPageData(keyword: string) {
 
   if (useSpecificMetroSeo) {
     title = `${metroTarget.name} 출장마사지 8만원~ | ${metroTarget.parentArea} 20분 안심 대면결제 아밤`;
-    description = `☎ 010-6607-2239 | ${metroTarget.name} 출장마사지 — ${metroTarget.parentArea} 전역 1:1 방문 맞춤 케어! 선입금·예약금 없는 100% 대면결제, 타이 8만원~ 아로마 9만원~ 투명 정찰제.`;
+    description = `☎ 010-5633-0676 | ${metroTarget.name} 출장마사지 — ${metroTarget.parentArea} 전역 1:1 방문 맞춤 케어! 선입금·예약금 없는 100% 대면결제, 타이 8만원~ 아로마 9만원~ 투명 정찰제.`;
     h1 = `${metroTarget.name} 출장마사지 — 선입금 0원 대면결제 아밤 [Abam.kr]`;
   } else if (isCompetitor) {
     title = `${kw} 비교 안내 — 선입금 0원 대면결제 아밤(Abam.kr) 추천`;
@@ -674,7 +674,7 @@ export function generateSeoPageData(keyword: string) {
     const synBase = kw.endsWith('출장마사지') ? kw.replace(/출장마사지$/, '') : '';
     const synTitle = synBase ? `${synBase}출장마사지·출장안마·홈타이` : kw;
     title = `${synTitle} 8만원~ | ${district.short} ${district.eta} 방문 선입금 0원 대면결제 아밤`;
-    description = `☎ 010-6607-2239 | ${district.gu} ${synTitle} — 8만원~ 선입금 없는 100% 대면결제 아밤(Abam.kr). ${district.stations.slice(0, 3).join('·')} 및 ${district.areas.slice(0, 3).join('·')} 인근 호텔·자택 1:1 방문 맞춤 케어. 평균 ${district.eta} 신속 도착.`;
+    description = `☎ 010-5633-0676 | ${district.gu} ${synTitle} — 8만원~ 선입금 없는 100% 대면결제 아밤(Abam.kr). ${district.stations.slice(0, 3).join('·')} 및 ${district.areas.slice(0, 3).join('·')} 인근 호텔·자택 1:1 방문 맞춤 케어. 평균 ${district.eta} 신속 도착.`;
     h1 = `${district.gu} ${synTitle} — 선입금 0원 대면결제 아밤 [Abam.kr]`;
   } else if (isCoursePage) {
     title = `${kw} 1위 아밤 [Abam] | 서울·경기 ${course} 대면결제`;
@@ -683,7 +683,7 @@ export function generateSeoPageData(keyword: string) {
   } else {
     const placeStr = region !== '서울 전지역' ? region : '서울·경기';
     title = `${kw} 8만원~ | ${placeStr} 30분 방문 선입금 0원 대면결제 아밤`;
-    description = `☎ 010-6607-2239 | ${kw} 8만원~ — ${placeStr} 전역 호텔·자택 30분 내 1:1 방문 케어! 선입금 없는 100% 대면결제 안심 케어. 예약 19:00부터 익일 05:00까지 신속 배정.`;
+    description = `☎ 010-5633-0676 | ${kw} 8만원~ — ${placeStr} 전역 호텔·자택 30분 내 1:1 방문 케어! 선입금 없는 100% 대면결제 안심 케어. 예약 19:00부터 익일 05:00까지 신속 배정.`;
     h1 = `${kw} — ${placeStr} 선입금 0원 대면결제 아밤`;
   }
 
@@ -883,7 +883,7 @@ export function generateUniqueSeoSections(keyword: string): UniqueSeoSections {
     accessChecklistTitle: `${kw} 10초 간편 예약 및 방문 이용 체크리스트`,
     accessChecklist: [
       `[Step 1. 코스 및 장소 결정] 타이·아로마·스페셜 중 희망 코스와 시간(60/90/120분), 방문받으실 정확한 주소(또는 호텔명+객실번호)를 확인합니다.`,
-      `[Step 2. 전화 또는 문자 간편 접수] 010-6607-2239번으로 전화하시거나 홈페이지의 '문자 간편예약' 버튼을 눌러 양식을 전송하시면 담당 실장이 실시간 최단거리 관리사를 매칭해 도착 예정 시간을 안내합니다.`,
+      `[Step 2. 전화 또는 문자 간편 접수] 010-5633-0676번으로 전화하시거나 홈페이지의 '문자 간편예약' 버튼을 눌러 양식을 전송하시면 담당 실장이 실시간 최단거리 관리사를 매칭해 도착 예정 시간을 안내합니다.`,
       `[Step 3. 대면결제 후 케어 시작] 자택은 주차·공동현관 출입 안내 후 문 앞에서, 호텔·모텔은 1층 로비에서 대면결제를 완료하신 뒤 편안하게 1:1 프라이빗 케어를 받으시면 됩니다.`,
     ],
     faqs: [
@@ -939,13 +939,13 @@ function withIntentSections(kw: string, base: UniqueSeoSections): UniqueSeoSecti
     return {
       summaryTitle: '아밤(Abam.kr) 직영 배차 운영 철학 · 공식 도메인 및 브랜드 안전 기준',
       introParagraphs: [
-        '아밤(아름다운 밤, Abam.kr)은 불투명한 중개 브로커나 무분별한 광고 링크 없이 공식 웹사이트(abam.kr)와 직통 번호(010-6607-2239)만으로 운영되는 서울·경기·인천 전담 방문 홈케어 브랜드입니다.',
+        '아밤(아름다운 밤, Abam.kr)은 불투명한 중개 브로커나 무분별한 광고 링크 없이 공식 웹사이트(abam.kr)와 직통 번호(010-5633-0676)만으로 운영되는 서울·경기·인천 전담 방문 홈케어 브랜드입니다.',
         '고객이 온라인에서 겪는 가장 큰 불편인 선입금 유도, 허위 사진 도용, 현장 추가 요금 요구를 원천 배제하기 위해 도착 후 현장 대면결제 원칙과 코스·시간별 단일 정찰 요금만을 유지합니다.',
         '간편 예약 양식에 적힌 방문 위치와 출입 안내는 웹사이트 서버 데이터베이스에 저장되지 않고 고객 휴대전화의 문자 앱으로만 연결되며, 배차 및 케어가 끝나면 즉시 정리해 프라이버시를 지킵니다.',
       ],
       dispatchHighlightTitle: '아밤 공식 브랜드 직통 예약 및 위변조 사칭 주의 5원칙',
       dispatchBullets: [
-        { label: '공식 창구 단일화', detail: '공식 도메인 abam.kr 및 대표 번호 010-6607-2239 외 사칭 메신저나 타 계좌 송금은 일절 취급하지 않습니다.' },
+        { label: '공식 창구 단일화', detail: '공식 도메인 abam.kr 및 대표 번호 010-5633-0676 외 사칭 메신저나 타 계좌 송금은 일절 취급하지 않습니다.' },
         { label: '실물 중심 20대 전문 인력', detail: '과장·보정·도용 이미지를 배제하고 아나토미 지압과 스웨디시 림프 케어 실기 교육을 마친 테라피스트를 배정합니다.' },
         { label: '위생 소모품 1회 개봉 원칙', detail: '방문마다 방수 일회용 매트 시트와 무향·천연 식물성 수용성 오일을 현장에서 새로 세팅해 침구 오염 걱정을 줄입니다.' },
         { label: '수도권 거점 직접 연결', detail: '서울 25개구·경기도 주요 도시·인천 도심 권역을 차량 이동조가 직접 커버해 타 지역 중개 수수료 없이 방문합니다.' },
@@ -961,7 +961,7 @@ function withIntentSections(kw: string, base: UniqueSeoSections): UniqueSeoSecti
         '[3단계 · 배차 확정 및 대면결제] 도착 예상 시각 안내 후 자택 현관 또는 호텔 1층 로비에서 대면 결제하고 바로 케어를 시작합니다.',
       ],
       faqs: [
-        { q: '아밤 공식 예약 번호와 사칭 구별 기준이 궁금합니다.', a: '공식 웹사이트는 abam.kr(보조 허브 seoul.abam.kr)이며, 연락처는 010-6607-2239 단일 번호만 사용합니다. 타 번호나 메신저 선입금 안내는 아밤과 무관합니다.' },
+        { q: '아밤 공식 예약 번호와 사칭 구별 기준이 궁금합니다.', a: '공식 웹사이트는 abam.kr(보조 허브 seoul.abam.kr)이며, 연락처는 010-5633-0676 단일 번호만 사용합니다. 타 번호나 메신저 선입금 안내는 아밤과 무관합니다.' },
         { q: '왜 예약 양식에 입력한 주소가 웹사이트에 남지 않나요?', a: '보안을 위해 간편 예약 폼은 서버 DB 저장 단계를 거치지 않고 사용자의 기본 문자(SMS) 작성창으로 텍스트를 전달하는 구조로 설계돼 있습니다.' },
         { q: '아밤의 대표 코스인 B코스와 C코스의 차이가 무엇인가요?', a: 'B코스는 처음부터 끝까지 따뜻한 수용성 아로마 오일로 전신 림프를 부드럽게 푸는 스웨디시 방식이며, C코스는 건식 타이 지압으로 심부 근육을 먼저 푼 뒤 아로마 케어를 이어가는 복합 풀코스입니다.' },
         { q: '수도권 외 지방(충청·강원·지방 광역시)도 아밤 출장이 가능한가요?', a: '아니요. 아밤은 현장 도착 20~35분 품질과 직영 관리를 유지하기 위해 오직 서울·경기·인천 수도권 지역에서만 출장 방문을 운영합니다.' },
@@ -1159,7 +1159,7 @@ function withIntentSections(kw: string, base: UniqueSeoSections): UniqueSeoSecti
         '처음 방문 케어를 접해 조심스럽다면 선입금 0원 조건으로 A코스 60분(8만 원)이나 B코스 60분(9만 원)을 먼저 경험해 보시는 분들이 많습니다. 관리사 도착 후 대면 확인을 마친 시점에서 현금이나 계좌이체로 결제하시면 되므로 결제 리스크가 전혀 없습니다.',
       accessChecklistTitle: '안전한 대면결제 이용 전 필수 확인 3단계',
       accessChecklist: [
-        '[현장 대면 전 송금 금지] 아밤(010-6607-2239)은 어떠한 사유로도 관리사 도착 전 미리 계좌번호를 보내 입금을 요구하지 않습니다.',
+        '[현장 대면 전 송금 금지] 아밤(010-5633-0676)은 어떠한 사유로도 관리사 도착 전 미리 계좌번호를 보내 입금을 요구하지 않습니다.',
         '[호텔 투숙객 1층 로비 직접 미팅] 숙박업소는 객실 앞 혼선을 막기 위해 1층 로비에서 기사·관리사와 직접 만나 대면결제 후 함께 올라갑니다.',
         '[공식 도메인 주소 확인] 브라우저 주소창이 abam.kr(또는 보조 안내 seoul.abam.kr)인지 확인하고 공식 직통 번호로만 연락하세요.',
       ],

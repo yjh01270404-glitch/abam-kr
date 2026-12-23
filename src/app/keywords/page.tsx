@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const SITE_URL = 'https://abam.kr';
-const PHONE_NUM = '010-6607-2239';
+const PHONE_NUM = '010-5633-0676';
 
 type Group = { label: string; keys: string[] };
 const GROUPS: Group[] = [
@@ -164,7 +164,7 @@ export default function KeywordsPage() {
                 💬 문자 간편예약
               </button>
               <a
-                href="tel:01066072239"
+                href="tel:01056330676"
                 style={{ height: '44px', borderRadius: '9px', border: '1px solid #34d399', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', fontWeight: 900, fontSize: '13.5px', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
                 📞 전화 즉시예약
