@@ -356,7 +356,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   
                   {/* Minimal Eyebrow Pill */}
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121826] border border-[#223049] shadow-sm mb-4">
-                    <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${scheduleState.isOpen ? 'bg-emerald-400' : 'bg-red-500'}`}></span>
+                    <span className="w-2.5 h-2.5 rounded-full animate-pulse" style={{ backgroundColor: scheduleState.isOpen ? '#34d399' : '#ef4444' }}></span>
                     <span className="text-[12px] sm:text-[13px] text-[#EEC14B] font-bold tracking-tight">
                       👑 남성 고객 전용 · 전원 20대 에이스 관리사 · 100% 대면결제 (19:00~05:00)
                     </span>
@@ -1759,7 +1759,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <h2 className="text-[26px] md:text-[34px] font-bold text-text-primary mt-1">서울·경기·인천 전 지역 서비스</h2>
               </div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1b1f2a] border border-[#262a35] text-text-secondary text-[12px]">
-                <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${scheduleState.isOpen ? 'bg-status-online' : 'bg-red-500'}`}></span>
+                <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${scheduleState.isOpen ? 'bg-status-online' : ''}`} style={scheduleState.isOpen ? undefined : { backgroundColor: '#ef4444' }}></span>
                 <span>{scheduleState.isOpen ? '현재 전 구역 실시간 배차 가동' : '영업 종료 · 매일 19:00 ~ 05:00 운영'}</span>
               </div>
             </div>
