@@ -169,15 +169,15 @@ export default function AbamBottomBookingBar({
             fontWeight: 800,
           }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: '#34d399', whiteSpace: 'nowrap' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: isOpenNow ? '#34d399' : '#fca5a5', whiteSpace: 'nowrap' }}>
             <span
               style={{
                 display: 'inline-block',
                 width: '7px',
                 height: '7px',
                 borderRadius: '50%',
-                backgroundColor: '#10b981',
-                boxShadow: '0 0 8px #10b981',
+                backgroundColor: isOpenNow ? '#10b981' : '#ef4444',
+                boxShadow: isOpenNow ? '0 0 8px #10b981' : '0 0 8px #ef4444',
                 flexShrink: 0,
               }}
             />
@@ -292,13 +292,13 @@ export default function AbamBottomBookingBar({
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              backgroundColor: isOpenNow ? '#10b981' : '#f59e0b',
-              boxShadow: isOpenNow ? '0 0 10px #10b981' : '0 0 8px #f59e0b',
+              backgroundColor: isOpenNow ? '#10b981' : '#ef4444',
+              boxShadow: isOpenNow ? '0 0 10px #10b981' : '0 0 8px #ef4444',
               flexShrink: 0,
             }}
           />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25 }}>
-            <span style={{ fontSize: '11.5px', fontWeight: 900, color: isOpenNow ? '#34d399' : '#fbbf24', whiteSpace: 'nowrap' }}>
+            <span style={{ fontSize: '11.5px', fontWeight: 900, color: isOpenNow ? '#34d399' : '#fca5a5', whiteSpace: 'nowrap' }}>
               {isOpenNow ? '실시간 즉시 배차 대기중' : '영업시간: 매일 19:00~05:00'}
             </span>
             <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#cbd5e1', whiteSpace: 'nowrap' }}>

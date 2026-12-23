@@ -25,13 +25,13 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
       style={{
         background: isGreen
           ? 'linear-gradient(90deg, #032014 0%, #064e3b 50%, #032014 100%)'
-          : 'linear-gradient(90deg, #1a1506 0%, #2d2108 50%, #1a1506 100%)',
-        borderBottom: isGreen ? '2px solid #34d399' : '2px solid #f59e0b',
+          : 'linear-gradient(90deg, #1f0707 0%, #3a0d0d 50%, #1f0707 100%)',
+        borderBottom: isGreen ? '2px solid #34d399' : '2px solid #ef4444',
         padding: '10px 16px',
         textAlign: 'center',
         boxShadow: isGreen
           ? '0 4px 20px rgba(16,185,129,0.28)'
-          : '0 4px 20px rgba(245,158,11,0.22)',
+          : '0 4px 20px rgba(239,68,68,0.25)',
         position: 'relative',
         zIndex: 40,
       }}
@@ -57,14 +57,14 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
               gap: '6px',
               padding: '3px 8px',
               borderRadius: '999px',
-              background: isGreen ? '#10b981' : '#f59e0b',
-              color: '#09111f',
+              background: isGreen ? '#10b981' : '#ef4444',
+              color: isGreen ? '#09111f' : '#ffffff',
               fontWeight: 900,
               fontSize: '11px',
             }}
           >
             <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ffffff' }}></span>
-            {isOpen ? '실시간 영업중' : '영업시간 안내'}
+            {isOpen ? '실시간 영업중' : '영업 종료'}
           </span>
           <span style={{ color: '#ffffff', fontWeight: 800, fontSize: '13px' }}>
             {isOpen ? (
@@ -73,7 +73,7 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
               </>
             ) : (
               <>
-                🌙 <strong style={{ color: '#fde68a' }}>{hubName} 영업시간: 매일 19:00 ~ 05:00</strong> · 전원 20대 관리사 · 100% 대면결제
+                🔴 <strong style={{ color: '#fca5a5' }}>{hubName} 영업시간: 매일 19:00 ~ 05:00</strong> · 전원 20대 관리사 · 100% 대면결제
               </>
             )}
           </span>

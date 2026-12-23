@@ -294,9 +294,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
           zIndex: 40,
           background: scheduleState.isGreen
             ? 'linear-gradient(90deg, #032014 0%, #083321 50%, #032014 100%)'
-            : 'linear-gradient(90deg, #1c1503 0%, #2e2205 50%, #1c1503 100%)',
-          borderBottom: scheduleState.isGreen ? '1px solid #34d399' : '1px solid #f59e0b',
-          boxShadow: scheduleState.isGreen ? '0 2px 10px rgba(16,185,129,0.25)' : '0 2px 10px rgba(245,158,11,0.2)',
+            : 'linear-gradient(90deg, #1f0707 0%, #3a0d0d 50%, #1f0707 100%)',
+          borderBottom: scheduleState.isGreen ? '1px solid #34d399' : '1px solid #ef4444',
+          boxShadow: scheduleState.isGreen ? '0 2px 10px rgba(16,185,129,0.25)' : '0 2px 10px rgba(239,68,68,0.25)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -333,8 +333,8 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
             </>
           ) : (
             <>
-              <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#fde047', boxShadow: '0 0 6px #fde047', flexShrink: 0 }}></span>
-              <span><strong style={{ color: '#fde047' }}>영업시간: 매일 19:00 ~ 05:00</strong> · 전원 20대 관리사 · 100% 대면결제</span>
+              <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#ef4444', boxShadow: '0 0 6px #ef4444', flexShrink: 0 }}></span>
+              <span><strong style={{ color: '#fca5a5' }}>지금은 영업시간이 아닙니다 · 매일 19:00 ~ 05:00</strong> · 전원 20대 관리사 · 100% 대면결제</span>
             </>
           )}
         </a>
@@ -356,7 +356,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   
                   {/* Minimal Eyebrow Pill */}
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121826] border border-[#223049] shadow-sm mb-4">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${scheduleState.isOpen ? 'bg-emerald-400' : 'bg-red-500'}`}></span>
                     <span className="text-[12px] sm:text-[13px] text-[#EEC14B] font-bold tracking-tight">
                       👑 남성 고객 전용 · 전원 20대 에이스 관리사 · 100% 대면결제 (19:00~05:00)
                     </span>
@@ -1529,7 +1529,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                     <div style={{ paddingTop: '8px', borderTop: '1px solid rgba(148, 163, 184, 0.16)', fontSize: '12px', color: '#e2e8f0', lineHeight: 1.5 }}>
                       <div>
-                        <strong style={{ color: '#34d399' }}>
+                        <strong style={{ color: scheduleState.isOpen ? '#34d399' : '#fca5a5' }}>
                           {scheduleState.isOpen
                             ? (scheduleState.isLateNight ? '🌙 심야 즉시 배차 가동 중: 지금 접수 시 평균 20~35분 신속 도착' : '🟢 지금 접수 시 평균 20~35분 도착')
                             : '🌙 영업시간 안내: 매일 19:00 ~ 05:00'}
@@ -1759,8 +1759,8 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <h2 className="text-[26px] md:text-[34px] font-bold text-text-primary mt-1">서울·경기·인천 전 지역 서비스</h2>
               </div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1b1f2a] border border-[#262a35] text-text-secondary text-[12px]">
-                <span className="w-2.5 h-2.5 rounded-full bg-status-online animate-pulse"></span>
-                <span>현재 전 구역 실시간 배차 가동</span>
+                <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${scheduleState.isOpen ? 'bg-status-online' : 'bg-red-500'}`}></span>
+                <span>{scheduleState.isOpen ? '현재 전 구역 실시간 배차 가동' : '영업 종료 · 매일 19:00 ~ 05:00 운영'}</span>
               </div>
             </div>
 

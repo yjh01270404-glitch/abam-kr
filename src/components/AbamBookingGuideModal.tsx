@@ -300,7 +300,7 @@ export default function AbamBookingGuideModal({
                   fontSize: '11px',
                   fontWeight: 800,
                   color: '#0f172a',
-                  backgroundColor: isOpenNow ? '#10b981' : '#c59b27',
+                  backgroundColor: isOpenNow ? '#10b981' : '#ef4444',
                   padding: '2px 7px',
                   borderRadius: '4px',
                 }}
