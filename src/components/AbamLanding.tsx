@@ -364,22 +364,16 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                   {/* Main Clean Headline */}
                   <div className="w-full mb-3">
-                    <h1 className="text-[26px] sm:text-[34px] lg:text-[44px] font-black text-white tracking-tight leading-tight">
-                      {cityName ? (
-                        <>
-                          {cityName}{' '}
-                          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFF4BD] via-[#EEC14B] to-[#D4A528]">
-                            아름다운 밤, 아밤(ABAM)
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          아름다운 밤,{' '}
-                          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFF4BD] via-[#EEC14B] to-[#D4A528]">
-                            아밤(ABAM.kr)
-                          </span>
-                        </>
-                      )}
+                    <h1 className="font-black text-white tracking-tight leading-[1.1]">
+                      <span className="block text-[20px] sm:text-[26px] lg:text-[30px] text-white mb-1">
+                        {cityName ? `${cityName} · ` : ''}서울 경기 전용
+                      </span>
+                      <span className="block text-[44px] sm:text-[60px] lg:text-[72px] text-transparent bg-clip-text bg-gradient-to-r from-[#FFF4BD] via-[#EEC14B] to-[#D4A528] drop-shadow-[0_2px_12px_rgba(238,193,75,0.35)]">
+                        아름다운밤<br />출장 홈타이
+                      </span>
+                      <span className="block text-[18px] sm:text-[22px] lg:text-[26px] text-white/90 font-extrabold mt-2">
+                        아밤(ABAM.kr)
+                      </span>
                     </h1>
                     <span className="block text-[15.5px] sm:text-[18px] text-amber-200/90 font-bold mt-1.5">
                       남성 고객 전용 · 전원 20대 에이스 힐러 1:1 방문 프리미엄 수기 케어
