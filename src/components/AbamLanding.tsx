@@ -266,7 +266,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* 1. 100% 대면결제 안심 뱃지 (데스크톱 여유 해상도 전용 — 실시간 배차 상태는 바로 아래 전폭 배너에서 상시 안내) */}
             <div className="abam-header-postpay-pill items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141C2E] border border-primary/30 text-[11.5px] font-bold text-primary shrink-0 whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: '#EEC14B' }}></span>
               <span>선입금 0원 · 100% 대면결제</span>
             </div>
 
@@ -1189,7 +1189,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <div>
                   <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#1e293b]">
                     <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#EEC14B' }}></span>
                       <span className="text-[14px] font-bold text-white">아밤 안심 예약 3원칙</span>
                     </div>
                     <span className="text-[11px] text-[#94a3b8]">선입금 0원 대면결제 운영</span>
@@ -2227,8 +2227,8 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
               </h4>
               <div className="abam-footer-cta-card space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="abam-live-dot"></span>
-                  <span className="text-[12px] text-emerald-400 font-bold tracking-wide">
+                  <span className="abam-live-dot" style={scheduleState.isOpen ? undefined : { backgroundColor: '#ef4444', boxShadow: '0 0 6px #ef4444' }}></span>
+                  <span className="text-[12px] font-bold tracking-wide" style={{ color: scheduleState.isOpen ? '#34d399' : '#fca5a5' }}>
                     매일 19:00 ~ 익일 05:00 운영 (연중무휴)
                   </span>
                 </div>
