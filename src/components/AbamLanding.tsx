@@ -334,7 +334,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
           ) : (
             <>
               <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#ef4444', boxShadow: '0 0 6px #ef4444', flexShrink: 0 }}></span>
-              <span><strong style={{ color: '#fca5a5' }}>지금은 영업시간이 아닙니다 · 매일 19:00 ~ 05:00</strong> · 전원 20대 관리사 · 100% 대면결제</span>
+              <span><strong style={{ color: '#fca5a5' }}>지금은 영업시간이 아닙니다 · 매일 19:00 ~ 05:00</strong></span>
             </>
           )}
         </a>

@@ -73,7 +73,7 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
               </>
             ) : (
               <>
-                🔴 <strong style={{ color: '#fca5a5' }}>{hubName} 영업시간: 매일 19:00 ~ 05:00</strong> · 전원 20대 관리사 · 100% 대면결제
+                🔴 <strong style={{ color: '#fca5a5' }}>지금은 영업시간이 아닙니다 · 매일 19:00 ~ 05:00</strong>
               </>
             )}
           </span>
