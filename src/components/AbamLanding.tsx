@@ -375,9 +375,10 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         아밤(ABAM.kr)
                       </span>
                     </h1>
-                    <span className="block text-[15.5px] sm:text-[18px] text-amber-200/90 font-bold mt-1.5">
-                      남성 고객 전용 · 전원 20대 에이스 힐러 1:1 방문 프리미엄 수기 케어
-                    </span>
+                    <p className="text-[15.5px] sm:text-[18px] text-amber-200/90 font-bold mt-3 leading-[1.55]" style={{ wordBreak: 'keep-all' }}>
+                      <span className="block">남성 고객 전용 · 전원 20대 에이스 힐러</span>
+                      <span className="block">1:1 방문 프리미엄 수기 케어</span>
+                    </p>
                   </div>
 
                   {/* Spacious Subtitle & Polite Concierge Notice */}
