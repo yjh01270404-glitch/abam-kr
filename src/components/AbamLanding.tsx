@@ -531,6 +531,11 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                       </a>
                     </div>
 
+                    {/* 지방 문의 사전 차단 안내 (통화 낭비 방지) */}
+                    <div style={{ marginTop: '8px', textAlign: 'center', fontSize: '12px', fontWeight: 800, color: '#fca5a5' }}>
+                      ⛔ 서울·경기·인천 전용 · 지방(부산·대구·대전·제주 등) 출장 불가
+                    </div>
+
                     {/* 하단 안심 보증 한줄 (100% 대면결제 정찰제) */}
                     <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid #1e293b', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '11.5px', color: '#94a3b8' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#34d399', fontWeight: 800 }}>
@@ -1536,7 +1541,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                             : '🌙 영업시간 안내: 매일 19:00 ~ 05:00'}
                         </strong>
                         {' · '}
-                        <span style={{ color: '#94a3b8' }}>서울·경기·인천 전지역</span>
+                        <span style={{ color: '#fca5a5', fontWeight: 800 }}>서울·경기·인천 전용 (지방 출장 불가)</span>
                       </div>
                       <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '2px' }}>
                         최종 결제 금액: <strong style={{ color: '#fde047' }}>타이 8만 / 아로마 9만 / 스페셜 12만</strong> (추가비용 0원)
@@ -2114,6 +2119,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   <span>📞</span>
                   <span>직통 전화 연결 ({formattedPhone})</span>
                 </a>
+                <div style={{ textAlign: 'center', fontSize: '12px', fontWeight: 800, color: '#fca5a5' }}>
+                  ⛔ 서울·경기·인천 전용 · 지방(부산·대구·대전·제주 등) 출장 불가
+                </div>
               </div>
           </div>
         </section>
@@ -2253,7 +2261,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   </a>
                 </div>
                 <p className="text-[11.5px] text-[#64748B] leading-relaxed pt-1">
-                  예약금이나 선입금을 절대 요구하지 않는 100% 대면결제 플랫폼입니다.
+                  <strong style={{ color: '#fca5a5' }}>서울·경기·인천 전용 (지방 출장 불가)</strong> · 예약금이나 선입금을 절대 요구하지 않는 100% 대면결제 플랫폼입니다.
                 </p>
               </div>
             </div>
