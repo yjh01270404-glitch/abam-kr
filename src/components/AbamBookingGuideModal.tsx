@@ -177,7 +177,7 @@ export default function AbamBookingGuideModal({
   };
 
   const finalSummary = getSmsBody();
-  const phone = '01056330676';
+  const phone = '01075902239';
   const getNativeSmsHref = () => {
     const ua = typeof navigator !== 'undefined' ? (navigator.userAgent || '') : '';
     const isApple = isIOS || /iPad|iPhone|iPod/.test(ua) || (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -228,7 +228,7 @@ export default function AbamBookingGuideModal({
     if (typeof window !== 'undefined') {
       window.dispatchEvent(
         new CustomEvent('abam-sms-toast', {
-          detail: '문자창으로 연결합니다. 전송 버튼만 눌러주세요! (010-5633-0676)',
+          detail: '문자창으로 연결합니다. 전송 버튼만 눌러주세요! (010-7590-2239)',
         }),
       );
     }
@@ -685,7 +685,7 @@ export default function AbamBookingGuideModal({
                       🛡️ 선입금 0원 · 도착 확인 후 대면결제
                     </span>
                     <a
-                      href="tel:01056330676"
+                      href="tel:01075902239"
                       onClick={handleCallClick}
                       style={{
                         color: '#6ee7b7',
@@ -695,7 +695,7 @@ export default function AbamBookingGuideModal({
                         padding: '4px',
                       }}
                     >
-                      📞 직통 전화 연결 (010-5633-0676)
+                      📞 직통 전화 연결 (010-7590-2239)
                     </a>
                   </div>
                 </>
@@ -790,7 +790,7 @@ export default function AbamBookingGuideModal({
                     lineHeight: 1.45,
                   }}
                 >
-                  <strong>✓ 예약 내용이 클립보드에도 자동 복사되었습니다!</strong> 열린 문자 앱에서 전송 버튼만 눌러주세요. (수신: <strong>010-5633-0676</strong>)
+                  <strong>✓ 예약 내용이 클립보드에도 자동 복사되었습니다!</strong> 열린 문자 앱에서 전송 버튼만 눌러주세요. (수신: <strong>010-7590-2239</strong>)
                 </div>
               )}
             </div>

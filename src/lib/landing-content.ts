@@ -168,10 +168,10 @@ export const KO: LandingContent = {
     },
     {
       q: '전화 통화가 부담스러운데 문자로도 예약이 가능한가요?',
-      a: '네, 100% 가능합니다!\n\n전화 통화 없이도 영업시간(19:00 ~ 익일 05:00) 안에 일반 문자메시지(010-5633-0676)로 [코스 · 방문 주소(동·호수까지) · 결제 방식] 3가지만 보내주시면 즉시 예약 접수 및 도착 안내를 도와드립니다.',
+      a: '네, 100% 가능합니다!\n\n전화 통화 없이도 영업시간(19:00 ~ 익일 05:00) 안에 일반 문자메시지(010-7590-2239)로 [코스 · 방문 주소(동·호수까지) · 결제 방식] 3가지만 보내주시면 즉시 예약 접수 및 도착 안내를 도와드립니다.',
     },
   ],
-  contact: { phone: '010-5633-0676', tel: 'tel:010-5633-0676', tagline: '지금, 당신의 편안한 휴식을 위해', site: 'abam.kr' },
+  contact: { phone: '010-7590-2239', tel: 'tel:010-7590-2239', tagline: '지금, 당신의 편안한 휴식을 위해', site: 'abam.kr' },
   about: {
     title: '출장마사지 · 출장안마 1위 [20대 ACE 총출동] Abam.kr 이용 안내',
     p1: 'Abam.kr(아밤)은 실력과 매너를 갖춘 20대 전문 관리사 라인업의 출장마사지 & 출장안마 전문 플랫폼입니다. 선입금·예약금이나 선입금을 일절 요구하지 않는 100% 대면결제 안심 원칙으로 운영되며, 서울 25개 구 전역 및 경기(수원·분당·판교·일산·부천·안양·평택·동탄 등) 고객님의 프라이빗 공간(자택·호텔)으로 실시간 도로 교통 상황과 배차 동선에 맞춰 정성스럽게 방문 관리해 드립니다.',
@@ -180,7 +180,7 @@ export const KO: LandingContent = {
   footer: {
     title: '서울·경기 출장마사지 · 출장안마 [20대 ACE 총출동] · 아밤(Abam.kr)',
     sub: '20대 전문 관리사 1:1 방문 케어 · 매일 19:00 ~ 05:00 운영 · 100% 대면결제',
-    line: 'Abam.kr · 아름다운 밤, 20대 ACE 총출동 · 서울·경기 전역 100% 대면결제 · 매일 19:00 ~ 익일 05:00 운영 · 고객센터 010-5633-0676',
+    line: 'Abam.kr · 아름다운 밤, 20대 ACE 총출동 · 서울·경기 전역 100% 대면결제 · 매일 19:00 ~ 익일 05:00 운영 · 고객센터 010-7590-2239',
   },
   cta: { primary: 'call', kakao: '', whatsapp: 'WhatsApp', call: '', callBar: '전화예약' },
   modal: { title: '문자 간편 예약 양식', body: '문자로 편하게 남겨주시면 바로 안내해 드립니다.', idLabel: '', copy: '복사', open: '문자 예약하기', close: '닫기', copied: '복사 완료' },
@@ -294,7 +294,7 @@ export const EN: LandingContent = {
       a: 'Yes, anywhere you can comfortably rest.\n\n• Residential: Apartments, private houses, studio lofts\n• Hospitality: All hotels, boutique hotels, and business residences\n\n• Your therapist brings all necessary massage mats and hygienic supplies for a hassle-free experience.',
     },
   ],
-  contact: { phone: '010-5633-0676', tel: 'tel:+82-10-5633-0676', tagline: 'Right now, for your comfortable rest', site: 'abam.kr' },
+  contact: { phone: '010-7590-2239', tel: 'tel:+82-10-7590-2239', tagline: 'Right now, for your comfortable rest', site: 'abam.kr' },
   about: {
     title: 'About Abam.kr Private 1:1 Home Visit Care',
     p1: 'Abam.kr (A Beautiful Night) is a private 1:1 home visit care service delivered to the space of your choice across Seoul, such as your home or hotel. Booking is available from 19:00, managers depart from 19:00, and the last booking deadline is 05:00. Booking 1 hour ahead lets you enjoy an even more comfortable experience.',
@@ -303,7 +303,7 @@ export const EN: LandingContent = {
   footer: {
     title: 'Private 1:1 Home Visit Care across Seoul & Gyeonggi',
     sub: 'Seoul 25 districts, Suwon, Bundang, Pangyo, Ilsan, Bucheon & all key hubs — home & hotel visits',
-    line: 'Abam.kr · A beautiful night, a special time just for you · PRIVATE HOME CARE SERVICE · Booking from 19:00 · Departures from 19:00 · Last booking 05:00 · Contact 010-5633-0676',
+    line: 'Abam.kr · A beautiful night, a special time just for you · PRIVATE HOME CARE SERVICE · Booking from 19:00 · Departures from 19:00 · Last booking 05:00 · Contact 010-7590-2239',
   },
   cta: { primary: 'whatsapp', kakao: 'KakaoTalk', whatsapp: 'WhatsApp Booking', call: '', callBar: 'Call' },
   modal: { title: '', body: '', idLabel: '', copy: '', open: '', close: '', copied: '' },
@@ -417,7 +417,7 @@ export const JP: LandingContent = {
       a: 'はい、お客様がリラックスしてお過ごしいただける空間であればどこでもご利用可能です。\n\n• 居住空間: 自宅マンション、オフィステル、住宅など\n• 宿泊施設: ソウル市内の全ホテル、ビジネスホテル、レジデンス\n\n• セラピストが必要なマットや衛生用品をすべて持参してお伺いしますので、準備不要でそのままお受けいただけます。',
     },
   ],
-  contact: { phone: '010-5633-0676', tel: 'tel:+82-10-5633-0676', tagline: '今、あなたの心地よい休息のために', site: 'abam.kr' },
+  contact: { phone: '010-7590-2239', tel: 'tel:+82-10-7590-2239', tagline: '今、あなたの心地よい休息のために', site: 'abam.kr' },
   about: {
     title: 'Abam.kr プライベート1:1訪問ホームケアのご案内',
     p1: 'Abam.kr(美しい夜)は、ソウル全域のご自宅・ホテルなどご希望の空間で受けられるプライベート1:1訪問ホームケアです。ご予約は19:00から、マネージャーの出発は19:00から、最終予約受付は05:00までです。1時間前にご予約いただくと、より快適にご利用いただけます。',
@@ -426,7 +426,7 @@ export const JP: LandingContent = {
   footer: {
     title: 'ソウル・京畿全域 プライベート1:1訪問ホームケア',
     sub: 'ソウル25区、水原、盆唐、板橋、一山、富川などソウル・京畿全域のご自宅・ホテルへ迅速訪問',
-    line: 'Abam.kr · 美しい夜、あなたのための特別な時間 · PRIVATE HOME CARE SERVICE · ご予約19:00から · 出発19:00から · 最終受付05:00 · お問い合わせ 010-5633-0676',
+    line: 'Abam.kr · 美しい夜、あなたのための特別な時間 · PRIVATE HOME CARE SERVICE · ご予約19:00から · 出発19:00から · 最終受付05:00 · お問い合わせ 010-7590-2239',
   },
   cta: { primary: 'whatsapp', kakao: 'KakaoTalk', whatsapp: 'WhatsAppで予約', call: '', callBar: '電話' },
   modal: { title: '', body: '', idLabel: '', copy: '', open: '', close: '', copied: '' },
@@ -540,7 +540,7 @@ export const CN: LandingContent = {
       a: '可以，只要是能让您安心放松的私密空间均可使用。\n\n• 住宅空间: 私人住宅、公寓、单身公寓等\n• 酒店设施: 首尔市内各大酒店、商务酒店、服务式公寓\n\n• 理疗师会携带所需的专用垫褥及卫生耗材上门，无需您做额外准备。',
     },
   ],
-  contact: { phone: '010-5633-0676', tel: 'tel:+82-10-5633-0676', tagline: '现在，为您舒适的休息', site: 'abam.kr' },
+  contact: { phone: '010-7590-2239', tel: 'tel:+82-10-7590-2239', tagline: '现在，为您舒适的休息', site: 'abam.kr' },
   about: {
     title: 'Abam.kr 私密1:1上门居家护理说明',
     p1: 'Abam.kr(美丽的夜晚)是前往首尔全境住宅、酒店等您指定空间的私密1:1上门居家护理服务。预约从19:00开始，经理19:00起出发，最晚预约截止时间为05:00。提前1小时预约可享受更加舒适的体验。',
@@ -549,7 +549,7 @@ export const CN: LandingContent = {
   footer: {
     title: '首尔 · 京畿全境 私密1:1上门居家护理',
     sub: '首尔25区、水原、盆唐、板桥、一山、富川等首尔·京畿全境住宅 · 酒店上门',
-    line: 'Abam.kr · 美丽的夜晚，专属于您的特别时光 · PRIVATE HOME CARE SERVICE · 预约19:00开始 · 19:00起出发 · 最晚预约05:00 · 客服 010-5633-0676',
+    line: 'Abam.kr · 美丽的夜晚，专属于您的特别时光 · PRIVATE HOME CARE SERVICE · 预约19:00开始 · 19:00起出发 · 最晚预约05:00 · 客服 010-7590-2239',
   },
   cta: { primary: 'whatsapp', kakao: 'KakaoTalk', whatsapp: 'WhatsApp 预约', call: '', callBar: '电话' },
   modal: { title: '', body: '', idLabel: '', copy: '', open: '', close: '', copied: '' },

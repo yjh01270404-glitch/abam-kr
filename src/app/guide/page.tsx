@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://abam.kr/guide' },
 };
 
-const PHONE_TEL = 'tel:010-5633-0676';
+const PHONE_TEL = 'tel:010-7590-2239';
 
 export default function GuideIndexPage() {
   const jsonLd = {
@@ -60,7 +60,7 @@ export default function GuideIndexPage() {
           <div style={{ background: '#0b1120', border: '1.5px solid rgba(238,193,75,0.38)', borderRadius: '14px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px' }}>
             <div>
               <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '3px' }}>예약 및 상담 직통 (매일 19:00 ~ 05:00 운영)</div>
-              <div style={{ fontSize: '24px', fontWeight: 900, color: '#eec14b' }}>010-5633-0676</div>
+              <div style={{ fontSize: '24px', fontWeight: 900, color: '#eec14b' }}>010-7590-2239</div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
               <button

@@ -6,7 +6,7 @@ import RegionLiveStatusBanner from '../../components/RegionLiveStatusBanner';
 
 export const metadata: Metadata = {
   title: '고객센터 및 예약 안내 | 아밤 (Abam.kr) 프라이빗 1:1 방문 홈케어',
-  description: '아밤(Abam.kr) 서울·경기·인천 전역 자택·호텔 1:1 방문 홈케어 고객센터 및 실시간 전화·문자 예약 안내 (매일 19:00~익일 05:00, 010-5633-0676).',
+  description: '아밤(Abam.kr) 서울·경기·인천 전역 자택·호텔 1:1 방문 홈케어 고객센터 및 실시간 전화·문자 예약 안내 (매일 19:00~익일 05:00, 010-7590-2239).',
   alternates: { canonical: 'https://abam.kr/support' },
 };
 
@@ -73,7 +73,7 @@ export default function SupportPage() {
           </button>
 
           <a
-            href="tel:010-5633-0676"
+            href="tel:010-7590-2239"
             style={{
               textDecoration: 'none',
               background: '#0f1626',
@@ -89,7 +89,7 @@ export default function SupportPage() {
           >
             <div>
               <div style={{ fontSize: '12.5px', color: '#34d399', fontWeight: 800, marginBottom: '6px' }}>📞 직통 유선 예약 · 상담 센터</div>
-              <div style={{ fontSize: '26px', fontWeight: 900, marginBottom: '6px', color: '#ffffff' }}>010-5633-0676</div>
+              <div style={{ fontSize: '26px', fontWeight: 900, marginBottom: '6px', color: '#ffffff' }}>010-7590-2239</div>
               <div style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.6 }}>
                 매일 저녁 19:00 ~ 익일 새벽 05:00 운영 (연중무휴)
               </div>

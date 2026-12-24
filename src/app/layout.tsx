@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | 아밤 (Abam.kr)',
   },
   description:
-    '평점 4.9 (리뷰 376개) | ☎ 010-5633-0676 서울 25개구·경기·인천 전지역 30분 도착! 전원 20대 관리사 · 예약금·선입금 0원 100% 현장 대면결제. 타이 8만·아로마 9만 정찰제.',
+    '평점 4.9 (리뷰 376개) | ☎ 010-7590-2239 서울 25개구·경기·인천 전지역 30분 도착! 전원 20대 관리사 · 예약금·선입금 0원 100% 현장 대면결제. 타이 8만·아로마 9만 정찰제.',
   keywords: [
     '출장마사지',
     '출장홈타이',
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: '서울·경기·인천 출장마사지 · 홈타이·홈마사지 1위 아밤 | 선입금 0원 100% 대면결제',
     description:
-      '평점 4.9 (리뷰 376개) | ☎ 010-5633-0676 전원 20대 관리사 서울 25개구·경기·인천 전지역 30분 도착 보장. 예약금 없는 100% 대면결제.',
+      '평점 4.9 (리뷰 376개) | ☎ 010-7590-2239 전원 20대 관리사 서울 25개구·경기·인천 전지역 30분 도착 보장. 예약금 없는 100% 대면결제.',
     type: 'website',
     locale: 'ko_KR',
     url: 'https://abam.kr/',
@@ -180,7 +180,7 @@ export default function RootLayout({
                   var label = '';
                   if (href.startsWith('tel:')) {
                     var digits = href.replace(/[^0-9]/g, '');
-                    if (digits.indexOf('56330676') === -1) return;
+                    if (digits.indexOf('75902239') === -1) return;
                     method = 'phone';
                     label = 'phone_call';
                   } else if (href.startsWith('sms:')) {

@@ -70,7 +70,7 @@ export default function Footer() {
             <div style={{ lineHeight: '1.9' }}>
               <div style={{ color: '#334155', fontWeight: 600 }}>
                 <span>서비스명: 아밤 (ABAM Platform)</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
-                <span>예약 상담 핫라인: 010-5633-0676</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
+                <span>예약 상담 핫라인: 010-7590-2239</span> <span style={{ margin: '0 6px', color: '#cbd5e1' }}>|</span>
                 <span>이메일 문의: <a href="mailto:help@abam.kr" style={{ color: '#0284c7', textDecoration: 'none', fontWeight: 600 }}>help@abam.kr</a></span>
               </div>
               <div>

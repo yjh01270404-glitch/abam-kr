@@ -12,7 +12,7 @@ export default function FloatingCTA() {
   }, []);
 
   const kakaoLink = 'kakaotalk://';
-  const phoneNumber = 'tel:010-5633-0676';
+  const phoneNumber = 'tel:010-7590-2239';
 
   return (
     <>

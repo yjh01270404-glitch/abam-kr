@@ -7,7 +7,7 @@ import { KO } from '../lib/landing-content';
 export const metadata: Metadata = {
   title: '서울·경기·인천 출장마사지 · 홈타이·홈마사지 1위 아밤 | 선입금 0원 100% 대면결제',
   description:
-    '평점 4.9 (리뷰 376개) | ☎ 010-5633-0676 서울 25개구·경기·인천 30분 도착! 전원 20대 관리사 · 예약금·선입금 0원 100% 현장 대면결제. 타이 8만·아로마 9만·스페셜 12만 정찰제.',
+    '평점 4.9 (리뷰 376개) | ☎ 010-7590-2239 서울 25개구·경기·인천 30분 도착! 전원 20대 관리사 · 예약금·선입금 0원 100% 현장 대면결제. 타이 8만·아로마 9만·스페셜 12만 정찰제.',
   alternates: {
     canonical: 'https://abam.kr/',
   },
@@ -51,7 +51,7 @@ const homeJsonLd = {
       serviceType: ['출장마사지', '출장홈타이', '서울출장마사지', '경기출장마사지', '호텔출장마사지', '홈타이', '출장안마'],
       description: '서울 25개 구 및 경기 전 지역 자택·오피스텔·호텔 30분 내 방문 100% 대면결제 홈케어. 타이 8만원~, 아로마 9만원~, 스페셜 12만원~ 정찰제.',
       url: 'https://abam.kr',
-      telephone: '010-5633-0676',
+      telephone: '010-7590-2239',
       image: 'https://abam.kr/images/thai.jpg',
       logo: 'https://abam.kr/icon.png',
       priceRange: '80,000원 - 160,000원',

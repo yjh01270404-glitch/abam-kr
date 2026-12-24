@@ -23,9 +23,9 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: '예약 및 고객지원 (010-5633-0676)',
+        name: '예약 및 고객지원 (010-7590-2239)',
         short_name: '예약상담',
-        description: '고객센터 010-5633-0676 예약 및 이용 안내',
+        description: '고객센터 010-7590-2239 예약 및 이용 안내',
         url: '/support',
         icons: [{ src: '/icon.png', sizes: '192x192' }],
       },

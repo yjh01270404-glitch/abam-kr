@@ -160,10 +160,10 @@ export default async function GuidePage({ params }: Props) {
                   💬 문자 간편예약 양식 열기
                 </button>
                 <a
-                  href="tel:010-5633-0676"
+                  href="tel:010-7590-2239"
                   style={{ height: '44px', width: '100%', borderRadius: '10px', border: '1px solid #34d399', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: '#ffffff', fontWeight: 900, fontSize: '14px', textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
-                  📞 전화 예약 010-5633-0676
+                  📞 전화 예약 010-7590-2239
                 </a>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                   <a
