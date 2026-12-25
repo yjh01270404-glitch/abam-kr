@@ -648,11 +648,22 @@ export function generateSeoPageData(keyword: string) {
         (metroTarget.category === 'dong' && !isDistrictHub && !isPrimaryRank1 && !isAbamBrand && !isCompetitor))
   );
 
+  const isGangnamSpecialist =
+    !isCompetitor &&
+    !isAbamBrand &&
+    (district?.short === '강남' ||
+      /강남|역삼|논현|삼성동|청담|압구정|도산공원|선릉|신논현|신사동|대치|도곡|개포|수서|테헤란로/.test(kw));
+
   let title = '';
   let description = '';
   let h1 = '';
 
-  if (useSpecificMetroSeo) {
+  if (isGangnamSpecialist) {
+    const gangnamBase = useSpecificMetroSeo && metroTarget ? `${metroTarget.name} 출장마사지` : kw;
+    title = `${gangnamBase} | 강남권 20대 전문 출장안마 · 홈타이`;
+    description = `${gangnamBase}는 역삼동, 논현동, 삼성동, 청담동 등 강남권 전 지역 20~30분 빠른 방문이 가능한 20대 전문 후불제 출장안마·홈타이 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
+    h1 = `${gangnamBase} | 강남권 20대 전문 출장안마 · 홈타이`;
+  } else if (useSpecificMetroSeo) {
     title = `${metroTarget.name} 출장마사지 8만원~ | ${metroTarget.parentArea} 20분 안심 대면결제 아밤`;
     description = `☎ 010-7590-2239 | ${metroTarget.name} 출장마사지 — ${metroTarget.parentArea} 전역 1:1 방문 맞춤 케어! 선입금·예약금 없는 100% 대면결제, 타이 8만원~ 아로마 9만원~ 투명 정찰제.`;
     h1 = `${metroTarget.name} 출장마사지 — 선입금 0원 대면결제 아밤 [Abam.kr]`;

@@ -66,10 +66,10 @@ export const metadata: Metadata = {
     '아밤',
     'Abam.kr',
   ].join(', '),
-  applicationName: 'Abam.kr',
-  authors: [{ name: 'Abam.kr', url: 'https://abam.kr' }],
-  creator: 'Abam.kr',
-  publisher: 'Abam.kr',
+  applicationName: '아름다운밤 홈타이',
+  authors: [{ name: '아름다운밤 홈타이', url: 'https://abam.kr' }],
+  creator: '아름다운밤 홈타이',
+  publisher: '아름다운밤 홈타이',
   category: '뷰티 & 웰니스',
   robots: {
     index: true,
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ko_KR',
     url: 'https://abam.kr/',
-    siteName: 'Abam.kr',
+    siteName: '아름다운밤 홈타이',
     images: [
       {
         url: 'https://abam.kr/images/abam-lounge-portrait-v2-wide.jpg',
@@ -152,6 +152,20 @@ export default function RootLayout({
         <link rel="stylesheet" as="style" crossOrigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              '@id': 'https://abam.kr/#website',
+              name: '아름다운밤 홈타이',
+              alternateName: ['아밤 홈타이', '아밤', 'Abam.kr'],
+              url: 'https://abam.kr/',
+            }),
+          }}
+        />
 
         {/* Google Ads Tag (gtag.js) & Automatic Conversion Tracking */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17531598852" />

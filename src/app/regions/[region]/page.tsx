@@ -183,7 +183,7 @@ export async function generateMetadata({ params }: { params: Promise<{ region: s
       title: hub.title,
       description: hub.description,
       url: `https://abam.kr/regions/${hub.slug}`,
-      siteName: '아름다운밤 [아밤.Abam.kr]',
+      siteName: '아름다운밤 홈타이',
       locale: 'ko_KR',
       type: 'website',
     },

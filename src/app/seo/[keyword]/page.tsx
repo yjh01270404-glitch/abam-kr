@@ -159,7 +159,7 @@ export async function generateMetadata({ params }: Props) {
       description: data.description,
       type: "website" as const,
       url: canonicalUrl,
-      siteName: "Abam.kr",
+      siteName: "아름다운밤 홈타이",
       locale: "ko_KR",
       images: [{ url: `${SITE_URL}/images/abam-lounge-portrait-v2-wide.jpg`, width: 1200, height: 628, alt: `${decoded} 아밤 1:1 방문 홈케어` }],
     },
@@ -218,7 +218,7 @@ export default async function SeoLandingPage({ params }: Props) {
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Abam.kr 홈", item: SITE_URL },
+          { "@type": "ListItem", position: 1, name: "아름다운밤 홈타이", item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "서비스 지역", item: `${SITE_URL}/keywords` },
           { "@type": "ListItem", position: 3, name: decoded, item: canonicalUrl },
         ],

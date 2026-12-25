@@ -11,6 +11,7 @@ const LAST_MODIFIED = new Date('2026-12-13T04:00:00+09:00');
 // ── 1. 핵심 메인 & 규정 페이지 ──────────────
 const CORE_PAGES: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/`,                         lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 1.0 },
+  { url: `${BASE_URL}/gangnam`,                  lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 1.0 },
   { url: `${BASE_URL}/keywords`,                lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/seoul`,           lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/gyeonggi-south`,  lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
