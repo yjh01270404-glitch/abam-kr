@@ -53,10 +53,10 @@ const HOMETHAI_HERO_POOL = [
   "/images/ace_jia.jpg",
   "/images/ace_seoa.jpg",
   "/images/ace_yuna.jpg",
-  "/images/abam_hero_seductive.jpg",
-  "/images/abam_sensual_1.jpg",
-  "/images/abam_sensual_2.jpg",
-  "/images/abam_sensual_3.jpg",
+  "/images/abam_suite_lounge_1200x628.jpg",
+  "/images/abam-lounge-portrait-v2-wide.jpg",
+  "/images/abam-concierge-wide.jpg",
+  "/images/model_chaeeun.jpg",
 ];
 
 function pickSeoHeroImage(kw: string): string {
