@@ -691,11 +691,11 @@ export function generateSeoPageData(keyword: string) {
 
     if (isHomethaiKw) {
       title = `${base} | ${areaBadge} 20대 전문 출장마사지 · 아밤 홈타이`;
-      description = `${base}는 ${areasText} 등 ${scopeText} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 후불제 케어 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
+      description = `${base}는 ${areasText} 등 ${scopeText} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 대면결제 케어 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
       h1 = `${base} | ${areaBadge} 20대 전문 출장마사지 · 아밤 홈타이`;
     } else {
       title = `${base} | ${areaBadge} 20대 전문 홈타이 · 출장안마`;
-      description = `${base}는 ${areasText} 등 ${scopeText} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 후불제 출장안마·홈타이 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
+      description = `${base}는 ${areasText} 등 ${scopeText} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 대면결제 출장안마·홈타이 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
       h1 = `${base} | ${areaBadge} 20대 전문 홈타이 · 출장안마`;
     }
   } else if (useSpecificMetroSeo) {

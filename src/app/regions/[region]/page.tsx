@@ -37,7 +37,7 @@ const REGION_HUBS: Record<RegionSlug, HubConfig> = {
     badge: '100% 대면결제 안심 케어',
     h1: '서울출장마사지 · 서울홈타이 | 서울 25개구 20대 전문 방문 케어',
     title: '서울출장마사지 · 서울홈타이 | 서울 25개구 20대 전문 — 아밤 홈타이',
-    description: '서울출장마사지·서울홈타이는 강남, 서초, 송파, 마포, 영등포, 용산 등 서울 25개 자치구 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 후불제 케어입니다. 선입금 없는 100% 대면결제.',
+    description: '서울출장마사지·서울홈타이는 강남, 서초, 송파, 마포, 영등포, 용산 등 서울 25개 자치구 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 대면결제 케어입니다. 선입금 없는 100% 대면결제.',
     keywords: ['서울출장마사지', '서울출장안마', '서울출장홈타이', '강남출장마사지', '서초출장마사지', '송파출장마사지', '마포출장마사지', '영등포출장마사지', '용산출장마사지', '출장마사지 1위'],
     coverageSummary: '강남·서초·송파·용산·마포·영등포 등 서울특별시 25개 자치구 전역 1:1 방문 지원',
     operationHours: '매일 19:00 ~ 05:00 운영',
@@ -470,7 +470,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
         {/* 정찰 코스 안내 & 서울·수도권 전 거점 한눈에 보기 (내부 링크 밀도 및 정보성 강화) */}
         <section style={{ marginBottom: '32px', background: '#0f1626', border: '1px solid #1e293b', borderRadius: '14px', padding: '22px 20px' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '0 0 12px', borderLeft: '4px solid #eec14b', paddingLeft: '12px' }}>
-            {hub.name} 공식 정찰 요금 &amp; 100% 후불 대면결제 원칙
+            {hub.name} 공식 정찰 요금 &amp; 100% 대면결제 원칙
           </h2>
           <p style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 14px', wordBreak: 'keep-all' }}>
             아밤(Abam.kr)은 {hub.name} 전역 어디든 추가 출장비·심야할증·선입금 예약금 없이 20~35분 내 1:1 방문 케어를 제공합니다. <strong>A코스(로얄 타이)</strong> 60분 8만 · 90분 10만 · 120분 12만, <strong>B코스(힐링 아로마)</strong> 60분 9만 · 90분 11만 · 120분 14만, <strong>C코스(스페셜 건식타이+아로마)</strong> 90분 12만 · 120분 16만 정찰제입니다.
