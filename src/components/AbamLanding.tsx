@@ -779,7 +779,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     <span className="px-3 py-1 rounded-full bg-[#1b1f2a] text-text-secondary text-[11px] font-semibold">오일 없는 건식 깊은 압</span>
                     <span className="text-[11px] text-[#EEC14B] font-bold">전신 건식 수기</span>
                   </div>
-                  <h3 className="text-[22px] font-bold text-text-primary mb-1">A코스 · 로얄 건식 지압 타이</h3>
+                  <h3 className="text-[22px] font-bold text-text-primary mb-1">A코스 건식타이</h3>
                   <p className="text-[13px] text-text-muted mb-6 leading-relaxed">
                     오일 없는 건식 깊은 압의 전신 지압 &amp; 파워 스트레칭으로 뭉친 속근육과 피로를 집중 해소하고 전신 밸런스를 바로잡아 드립니다.
                   </p>
@@ -879,7 +879,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     <span className="px-3 py-1 rounded-full bg-primary/15 text-primary text-[11px] font-bold">최고급 식물성 에센셜 오일</span>
                     <span className="text-[11px] text-primary font-semibold">프리미엄 아로마 케어</span>
                   </div>
-                  <h3 className="text-[22px] font-bold text-text-primary mb-1">B코스 · 힐링아로마 스웨디시</h3>
+                  <h3 className="text-[22px] font-bold text-text-primary mb-1">B코스 힐링아로마</h3>
                   <p className="text-[13px] text-text-muted mb-6 leading-relaxed">
                     최고급 100% 천연 식물성 에센셜 오일과 부드러운 유러피언 림프 스웨디시 테크닉으로 림프 순환을 돕고 깊은 릴랙세이션과 숙면을 유도합니다.
                   </p>
@@ -975,7 +975,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     <span className="px-3 py-1 rounded-full bg-[#312E81]/40 text-[#818CF8] text-[11px] font-bold">건식 지압 + 아로마 스웨디시</span>
                     <span className="text-[11px] text-[#818CF8] font-semibold">👑 VIP 올인원 (90분/120분)</span>
                   </div>
-                  <h3 className="text-[22px] font-bold text-text-primary mb-1">C코스 · 스페셜 (건식타이+힐링아로마 포함)</h3>
+                  <h3 className="text-[22px] font-bold text-text-primary mb-1">C코스 건식타이+힐링아로마</h3>
                   <p className="text-[13px] text-text-muted mb-6 leading-relaxed">
                     전반부 건식 딥티슈 지압으로 뭉친 근육을 깊이 있게 분해하고, 후반부 따뜻한 힐링 아로마 스웨디시로 림프를 순환시켜 주는 VIP 고객 만족도 1위 올인원 프로그램입니다.
                   </p>

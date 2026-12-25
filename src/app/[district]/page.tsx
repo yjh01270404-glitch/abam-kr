@@ -108,7 +108,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const COURSES = [
   {
-    name: 'A코스 · 로얄 건식 타이',
+    name: 'A코스 건식타이',
     desc: '오일 없는 깊은 압의 전신 지압과 스트레칭으로 뭉친 어깨·허리 피로를 시원하게 이완합니다.',
     prices: [
       { time: '60분', price: '80,000원' },
@@ -117,7 +117,7 @@ const COURSES = [
     ],
   },
   {
-    name: 'B코스 · 힐링 아로마 스웨디시',
+    name: 'B코스 힐링아로마',
     desc: '최고급 천연 에센셜 오일을 사용한 부드러운 전신 케어로 림프 순환과 깊은 숙면을 돕습니다.',
     featured: true,
     prices: [
@@ -127,7 +127,7 @@ const COURSES = [
     ],
   },
   {
-    name: 'C코스 · VIP 스페셜 (타이+아로마)',
+    name: 'C코스 건식타이+힐링아로마',
     desc: '전반 건식 지압으로 속근육을 풀고 후반 따뜻한 아로마 스웨디시로 마무리하는 인기 복합 코스입니다.',
     prices: [
       { time: '90분', price: '120,000원', best: true },

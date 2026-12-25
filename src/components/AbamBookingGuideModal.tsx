@@ -415,7 +415,7 @@ export default function AbamBookingGuideModal({
                   selectName="course"
                 />
                 <div style={{ marginTop: '6px', padding: '7px 9px', borderRadius: '8px', backgroundColor: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(148, 163, 184, 0.25)', fontSize: '11px', lineHeight: 1.5, color: '#cbd5e1' }}>
-                  <div><strong style={{ color: '#fde047' }}>A. 타이</strong> 오일 없는 건식 지압·스트레칭 <span style={{ color: '#94a3b8' }}>|</span> <strong style={{ color: '#fde047' }}>B. 아로마</strong> 오일 스웨디시 <span style={{ color: '#94a3b8' }}>|</span> <strong style={{ color: '#fde047' }}>C. 스페셜</strong> 타이+아로마 복합</div>
+                  <div><strong style={{ color: '#fde047' }}>A코스 건식타이</strong> 오일 없는 건식 지압 <span style={{ color: '#94a3b8' }}>|</span> <strong style={{ color: '#fde047' }}>B코스 힐링아로마</strong> 오일 케어 <span style={{ color: '#94a3b8' }}>|</span> <strong style={{ color: '#fde047' }}>C코스 건식타이+힐링아로마</strong> 복합</div>
                   <div style={{ marginTop: '3px', color: '#94a3b8', fontSize: '10.5px' }}>※ 프라이버시 보호 정책상 관리사 사진은 사전 발송하지 않으며, 엄선된 20대 태국 전문 관리사만 현장 배정합니다.</div>
                 </div>
               </div>

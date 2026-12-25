@@ -22,7 +22,7 @@ export interface AbamCourseCategory {
 
 export const ABAM_COURSE_CATEGORIES: AbamCourseCategory[] = [
   {
-    name: 'A코스 · 건식 타이 지압',
+    name: 'A코스 건식타이',
     badge: '추천',
     badgeBg: '#0284c7',
     badgeColor: '#ffffff',
@@ -34,7 +34,7 @@ export const ABAM_COURSE_CATEGORIES: AbamCourseCategory[] = [
     ]
   },
   {
-    name: 'B코스 · 힐링 아로마 테라피',
+    name: 'B코스 힐링아로마',
     badge: 'BEST',
     badgeBg: '#f59e0b',
     badgeColor: '#0f172a',
@@ -46,7 +46,7 @@ export const ABAM_COURSE_CATEGORIES: AbamCourseCategory[] = [
     ]
   },
   {
-    name: 'C코스 · 스페셜 (건식타이+힐링아로마 포함)',
+    name: 'C코스 건식타이+힐링아로마',
     badge: 'VIP 로얄',
     badgeBg: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
     badgeColor: '#ffffff',
