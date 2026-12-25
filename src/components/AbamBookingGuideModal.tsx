@@ -633,23 +633,31 @@ export default function AbamBookingGuideModal({
                   >
                     <span>💬 {course.split(' (')[0]} · 원터치 문자 바로예약</span>
                   </a>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '2px' }}>
-                    <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>
-                      🛡️ 선입금 0원 · 도착 확인 후 대면결제
-                    </span>
-                    <a
-                      href="tel:01075902239"
-                      onClick={handleCallClick}
-                      style={{
-                        color: '#6ee7b7',
-                        fontWeight: 800,
-                        fontSize: '12px',
-                        textDecoration: 'none',
-                        padding: '4px',
-                      }}
-                    >
-                      📞 직통 전화 연결 (010-7590-2239)
-                    </a>
+                  <a
+                    href="tel:01075902239"
+                    onClick={handleCallClick}
+                    style={{
+                      width: '100%',
+                      height: '42px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px',
+                      background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                      border: '1px solid #34D399',
+                      color: '#ffffff',
+                      borderRadius: '10px',
+                      fontWeight: 900,
+                      fontSize: '14px',
+                      textDecoration: 'none',
+                      whiteSpace: 'nowrap',
+                      boxShadow: '0 3px 10px rgba(16, 185, 129, 0.3)',
+                    }}
+                  >
+                    <span>📞 직통 전화 연결 · 010-7590-2239</span>
+                  </a>
+                  <div style={{ textAlign: 'center', fontSize: '11px', color: '#94a3b8', fontWeight: 700, paddingTop: '2px' }}>
+                    🛡️ 선입금 0원 · 도착 확인 후 대면결제
                   </div>
                 </>
               )}
