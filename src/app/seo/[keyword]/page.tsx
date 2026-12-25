@@ -376,7 +376,7 @@ export default async function SeoLandingPage({ params }: Props) {
             <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "220px", background: "#0b1120" }}>
               <Image
                 src={heroImg}
-                alt={`${decoded} 아밤 홈타이 20대 태국 전문 관리사 1:1 방문 케어`}
+                alt={`${decoded} 아밤 홈타이 20대 전문 관리사 1:1 방문 케어`}
                 fill
                 sizes="(max-width: 1023px) 100vw, 640px"
                 style={{ objectFit: "cover", objectPosition: "center 20%" }}
@@ -500,7 +500,7 @@ export default async function SeoLandingPage({ params }: Props) {
               {decoded} 방문 세팅 안내 (준비물 0원 · 위생 매트 지참)
             </h2>
             <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.7, color: "#cbd5e1", wordBreak: "keep-all" }}>
-              {decoded} 이용 시 고객님께서 따로 준비하실 물품은 전혀 없습니다. 20대 태국 전문 관리사가 1회용 위생 시트, 천연 아로마 오일, 대형 타월을 직접 지참하여 {district ? `${district.gu} 내 자택·아파트·오피스텔·호텔` : "자택·호텔"} 어디든 편안하게 케어해 드립니다.
+              {decoded} 이용 시 고객님께서 따로 준비하실 물품은 전혀 없습니다. 20대 전문 관리사가 1회용 위생 시트, 천연 아로마 오일, 대형 타월을 직접 지참하여 {district ? `${district.gu} 내 자택·아파트·오피스텔·호텔` : "자택·호텔"} 어디든 편안하게 케어해 드립니다.
             </p>
           </section>
         )}

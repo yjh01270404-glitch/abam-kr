@@ -406,7 +406,7 @@ export default function AbamBookingGuideModal({
                   <label htmlFor="abam-modal-course" style={{ fontSize: '13px', fontWeight: 800, color: '#fde047' }}>
                     1. 코스 선택
                   </label>
-                  <span style={{ fontSize: '11px', fontWeight: 800, color: '#cbd5e1' }}>전원 20대 태국 전문 관리사</span>
+                  <span style={{ fontSize: '11px', fontWeight: 800, color: '#cbd5e1' }}>전원 20대 전문 관리사</span>
                 </div>
                 <AbamCourseDropdown
                   value={course}
