@@ -24,6 +24,49 @@ export const revalidate = 86400;
 export const dynamicParams = true;
 
 const SITE_URL  = "https://abam.kr";
+const SEO_HERO_POOL = [
+  "/images/abam_suite_lounge_1200x628.jpg",
+  "/images/abam-lounge-portrait-v2-wide.jpg",
+  "/images/abam-concierge-wide.jpg",
+  "/images/abam_penthouse_night.jpg",
+  "/images/seoul-night.jpg",
+  "/images/aroma.jpg",
+  "/images/thai.jpg",
+  "/images/swedish.jpg",
+  "/images/flower_spa.jpg",
+  "/images/hero.jpg",
+  "/images/t_annie.jpg",
+  "/images/t_boreum.jpg",
+  "/images/t_gabin.jpg",
+  "/images/t_haein.jpg",
+  "/images/t_jina.jpg",
+  "/images/t_jiyu.jpg",
+];
+const HOMETHAI_HERO_POOL = [
+  "/images/t_songi.jpg",
+  "/images/t_sueun.jpg",
+  "/images/t_suji.jpg",
+  "/images/t_yerin.jpg",
+  "/images/therapist_chaewon.jpg",
+  "/images/therapist_minseo.jpg",
+  "/images/therapist_yerin.jpg",
+  "/images/ace_jia.jpg",
+  "/images/ace_seoa.jpg",
+  "/images/ace_yuna.jpg",
+  "/images/abam_hero_seductive.jpg",
+  "/images/abam_sensual_1.jpg",
+  "/images/abam_sensual_2.jpg",
+  "/images/abam_sensual_3.jpg",
+];
+
+function pickSeoHeroImage(kw: string): string {
+  const pool = /홈타이/.test(kw) ? HOMETHAI_HERO_POOL : SEO_HERO_POOL;
+  let hash = 0;
+  for (let i = 0; i < kw.length; i++) {
+    hash = ((hash << 5) - hash + kw.charCodeAt(i)) | 0;
+  }
+  return pool[Math.abs(hash) % pool.length];
+}
 const UNIFIED_SMS_BODY = encodeURIComponent("안녕하세요, 홈케어 예약 문의드립니다. 지금 바로 방문 가능한가요? 도착 예상시간 부탁드립니다.");
 const SMS_HREF  = `sms:01075902239?body=${UNIFIED_SMS_BODY}`;
 const PHONE_TEL = "tel:010-7590-2239";
@@ -197,6 +240,8 @@ export default async function SeoLandingPage({ params }: Props) {
   const district = data.district;
   const unique = generateUniqueSeoSections(decoded);
   const canonicalUrl = `${SITE_URL}${canonicalPathFor(decoded)}`;
+  const heroImg = pickSeoHeroImage(decoded);
+  const isHomethaiPage = /홈타이/.test(decoded);
 
   const hubLinks = DISTRICTS.map((d) => hubKeywordFor(d)).filter((k) => k !== decoded);
   const relatedKeywords = Array.from(
@@ -330,8 +375,8 @@ export default async function SeoLandingPage({ params }: Props) {
           <div style={{ borderRadius: "18px", overflow: "hidden", border: "1px solid #1e293b", background: "#0f1626", display: "flex", flexDirection: "column", justifyContent: "space-between", boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
             <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", minHeight: "220px", background: "#0b1120" }}>
               <Image
-                src="/images/abam_hero_seductive.jpg"
-                alt={`${decoded} 아밤 1:1 방문 홈케어`}
+                src={heroImg}
+                alt={`${decoded} 아밤 홈타이 20대 태국 전문 관리사 1:1 방문 케어`}
                 fill
                 sizes="(max-width: 1023px) 100vw, 640px"
                 style={{ objectFit: "cover", objectPosition: "center 20%" }}
@@ -445,6 +490,17 @@ export default async function SeoLandingPage({ params }: Props) {
             {data.description} 야간·심야 시간대(19:00~05:00)에도 불필요한 예약금이나 선입금 없이 100% 대면결제로 안심하고 이용하실 수 있습니다.
           </p>
         </section>
+
+        {isHomethaiPage && (
+          <section style={{ marginBottom: "28px", background: "#0f1626", border: "1px solid rgba(238,193,75,0.3)", borderRadius: "14px", padding: "18px 20px" }}>
+            <h2 style={{ fontSize: "17px", fontWeight: 900, color: "#fde047", margin: "0 0 8px 0" }}>
+              {decoded} 방문 세팅 안내 (준비물 0원 · 위생 매트 지참)
+            </h2>
+            <p style={{ margin: 0, fontSize: "13.5px", lineHeight: 1.7, color: "#cbd5e1", wordBreak: "keep-all" }}>
+              {decoded} 이용 시 고객님께서 따로 준비하실 물품은 전혀 없습니다. 20대 태국 전문 관리사가 1회용 위생 시트, 천연 아로마 오일, 대형 타월을 직접 지참하여 {district ? `${district.gu} 내 자택·아파트·오피스텔·호텔` : "자택·호텔"} 어디든 편안하게 케어해 드립니다.
+            </p>
+          </section>
+        )}
 
         {/* {decoded} 현장 이용 신뢰 안내 갤러리 (이미지 3열) */}
         <section style={{ marginBottom: "36px" }}>

@@ -41,10 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = resolveDistrictData(slug);
   if (!resolved) return {};
 
-  const { info } = resolved;
+  const { route, info } = resolved;
   const canonicalUrl = `${SITE_URL}/${slug}`;
   const areasList = info.areas.slice(0, 4).join(', ');
   const geo = findGeoLocation(`${info.short}출장마사지`);
+  const ogImageUrl = `${SITE_URL}${route.heroImage}`;
 
   const title = `${info.short}출장마사지 | ${info.gu} 20대 전문 홈타이 · 출장안마`;
   const description = `${info.short}출장마사지는 ${areasList} 등 ${info.gu} 전 지역 ${info.eta} 빠른 방문이 가능한 아밤 홈타이 20대 전문 100% 대면결제 케어입니다. ${info.stay} 맞춤 방문.`;
@@ -83,7 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: 'ko_KR',
       images: [
         {
-          url: `${SITE_URL}/images/abam_suite_lounge_1200x628.jpg`,
+          url: ogImageUrl,
           width: 1200,
           height: 628,
           alt: `${info.short}출장마사지 아밤 홈타이 ${info.gu} 20대 전문`,
@@ -94,7 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: [`${SITE_URL}/images/abam_suite_lounge_1200x628.jpg`],
+      images: [ogImageUrl],
     },
     other: {
       'geo.region': geo.region,
@@ -199,7 +200,7 @@ export default async function SeoulDistrictPage({ params }: Props) {
       alternateName: [`${info.short}출장마사지`, `${info.short}홈타이`, `${info.short}출장안마`, '아름다운밤 홈타이'],
       description: `${info.areas.join('·')} 등 ${info.gu} 전 지역 ${info.eta} 방문, 20대 전문 관리사 1:1 프라이빗 대면결제 홈케어.`,
       url: canonicalUrl,
-      image: `${SITE_URL}/images/abam_suite_lounge_1200x628.jpg`,
+      image: `${SITE_URL}${route.heroImage}`,
       telephone: PHONE_NUM,
       geo: { '@type': 'GeoCoordinates', latitude: geo.lat, longitude: geo.lng },
       areaServed: [
@@ -263,7 +264,7 @@ export default async function SeoulDistrictPage({ params }: Props) {
           <div style={{ borderRadius: '18px', overflow: 'hidden', border: '1px solid #1e293b', background: '#0f1626', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 16px 40px rgba(0,0,0,0.45)' }}>
             <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', minHeight: '220px', background: '#0b1120' }}>
               <Image
-                src="/images/abam_suite_lounge_1200x628.jpg"
+                src={route.heroImage}
                 alt={`${info.short}출장마사지 아밤 홈타이 ${info.gu} 20대 전문`}
                 fill
                 sizes="(max-width: 1023px) 100vw, 640px"
@@ -318,6 +319,26 @@ export default async function SeoulDistrictPage({ params }: Props) {
         </section>
 
         {/* 구별 고유 지역 특성 및 이용 팁 */}
+        <section style={{ marginBottom: '28px', background: '#0f1626', border: '1px solid rgba(238,193,75,0.28)', borderRadius: '16px', padding: '20px 22px' }}>
+          <h2 style={{ fontSize: '18px', fontWeight: 900, color: '#fde047', margin: '0 0 10px 0' }}>
+            {route.profile === 'business'
+              ? `${info.gu} 호텔 · 오피스텔 1층 픽업 및 비즈니스 케어 안내`
+              : route.profile === 'residential'
+                ? `${info.gu} 아파트 · 자택 방문 홈타이 위생 세팅 안내`
+                : `${info.gu} 심야 · 새벽 1:1 방문 및 부티크 호텔 배차 안내`}
+          </h2>
+          <p style={{ fontSize: '13.5px', lineHeight: 1.7, color: '#cbd5e1', margin: '0 0 10px 0', wordBreak: 'keep-all' }}>
+            <strong style={{ color: '#ffffff' }}>{info.gu} 핵심 수요:</strong> {info.note}. 주요 숙박·주거 환경은 <strong>{info.stay}</strong> 중심으로 구성되어 있습니다.
+          </p>
+          <p style={{ fontSize: '13px', lineHeight: 1.65, color: '#94a3b8', margin: 0, wordBreak: 'keep-all' }}>
+            {route.profile === 'business'
+              ? `${info.stations.slice(0, 3).join('·')} 일대 호텔 및 레지던스 투숙 시 보안 엘리베이터 안내에 맞춰 1층 로비에서 대면 확인 후 객실로 동행합니다.`
+              : route.profile === 'residential'
+                ? `${info.areas.slice(0, 4).join('·')} 아파트·자택 이용 시 1회용 위생 시트, 천연 아로마 오일, 타월을 모두 지참하여 고객님께서 따로 준비하실 물품이 전혀 없습니다.`
+                : `퇴근 후 자정~새벽 05:00 심야 시간대에도 ${info.stations.slice(0, 3).join('·')} 거점 대기조가 ${info.eta} 내 신속 방문하며, 예약금 없는 100% 대면결제입니다.`}
+          </p>
+        </section>
+
         {local && (
           <section style={{ marginBottom: '32px', background: '#0f1626', border: '1px solid #1e293b', borderRadius: '16px', padding: '22px' }}>
             <h2 style={{ fontSize: '18px', fontWeight: 900, color: '#ffffff', margin: '0 0 12px 0' }}>
