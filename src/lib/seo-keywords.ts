@@ -699,38 +699,34 @@ export function generateSeoPageData(keyword: string) {
       h1 = `${base} | ${areaBadge} 20대 전문 홈타이 · 출장안마`;
     }
   } else if (useSpecificMetroSeo) {
-    title = `${metroTarget.name} 출장마사지 8만원~ | ${metroTarget.parentArea} 20분 안심 대면결제 아밤`;
-    description = `☎ 010-7590-2239 | ${metroTarget.name} 출장마사지 — ${metroTarget.parentArea} 전역 1:1 방문 맞춤 케어! 선입금·예약금 없는 100% 대면결제, 타이 8만원~ 아로마 9만원~ 투명 정찰제.`;
-    h1 = `${metroTarget.name} 출장마사지 — 선입금 0원 대면결제 아밤 [Abam.kr]`;
+    title = `${metroTarget.name}${isHomethaiKw ? '홈타이' : ' 출장마사지'} | ${metroTarget.parentArea} 20대 전문 — 아밤 홈타이`;
+    description = `${metroTarget.name} 출장마사지는 ${metroTarget.parentArea} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 대면결제 케어 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
+    h1 = `${metroTarget.name} 출장마사지 | ${metroTarget.parentArea} 20대 전문 홈타이 · 출장안마`;
   } else if (isCompetitor) {
-    title = `${kw} 비교 안내 — 선입금 0원 대면결제 아밤(Abam.kr) 추천`;
-    description = `${kw} 정보를 찾으시나요? 아밤 [Abam.kr]은 선입금·예약금 0원의 100% 대면결제 원칙을 준수합니다. 서울·경기 전역 호텔·자택 1:1 방문 맞춤 힐링 케어 서비스.`;
-    h1 = `${kw} 정보 안내 및 100% 대면결제 아밤(Abam.kr) 추천`;
+    title = `${kw} 비교 안내 | 선입금 0원 100% 대면결제 — 아밤 홈타이`;
+    description = `${kw} 정보를 찾으시나요? 아밤 홈타이는 선입금·예약금 0원의 100% 대면결제 원칙을 준수합니다. 서울·경기 전 지역 호텔·자택 1:1 방문 케어 서비스.`;
+    h1 = `${kw} 정보 안내 및 100% 대면결제 — 아밤 홈타이`;
   } else if (isAbamBrand) {
-    title = `${kw} 공식 1위 — 100% 대면결제 아밤 [Abam.kr]`;
-    description = `${kw} — 대한민국 서울·경기 1위 아밤 [Abam.kr] 공식 안내! 서울 25개 구 및 경기 전역 자택·호텔 1:1 방문 맞춤 케어, 선입금·예약금 없는 100% 대면결제 안심 케어. A코스(로얄 타이)·B코스(힐링 아로마)·C코스(로얄 VIP) 코스.`;
-    h1 = `${kw} 공식 안내 — 아밤 [Abam.kr]`;
+    title = `${kw} 공식 안내 | 서울·경기 20대 전문 대면결제 — 아밤 홈타이`;
+    description = `${kw} — 서울 25개구 및 경기 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 대면결제 케어 서비스입니다. 선입금 없는 100% 대면결제.`;
+    h1 = `${kw} 공식 안내 — 아밤 홈타이`;
   } else if (isPrimaryRank1) {
-    title = `${kw} 1위 아밤 [Abam] | 서울·경기 100% 대면결제`;
-    description = `${kw} 1위 아밤(Abam.kr). 서울 25개 구 및 경기 전역 호텔·자택 1:1 방문 맞춤 케어, 선입금·예약금 없는 100% 대면결제 안심 케어. 예약 19:00부터 익일 05:00까지 신속 배정.`;
-    h1 = `대한민국 ${kw} 1위 — 아밤 100% 대면결제`;
+    title = `${kw} | 서울·경기 20대 전문 대면결제 — 아밤 홈타이`;
+    description = `${kw} 전문 아밤 홈타이. 서울 25개구 및 경기 전 지역 20~30분 빠른 방문이 가능한 20대 전문 대면결제 홈케어 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
+    h1 = `${kw} | 서울·경기 20대 전문 아밤 홈타이`;
   } else if (district) {
-    const place = region.replace(/서울 |경기 /, '');
-    // 대표 구/시 페이지는 안마·홈타이 변형 검색어까지 title/H1/설명에서 함께 흡수한다.
-    const synBase = kw.endsWith('출장마사지') ? kw.replace(/출장마사지$/, '') : '';
-    const synTitle = synBase ? `${synBase}출장마사지·출장안마·홈타이` : kw;
-    title = `${synTitle} 8만원~ | ${district.short} ${district.eta} 방문 선입금 0원 대면결제 아밤`;
-    description = `☎ 010-7590-2239 | ${district.gu} ${synTitle} — 8만원~ 선입금 없는 100% 대면결제 아밤(Abam.kr). ${district.stations.slice(0, 3).join('·')} 및 ${district.areas.slice(0, 3).join('·')} 인근 호텔·자택 1:1 방문 맞춤 케어. 평균 ${district.eta} 신속 도착.`;
-    h1 = `${district.gu} ${synTitle} — 선입금 0원 대면결제 아밤 [Abam.kr]`;
+    title = `${kw} | ${district.short} 20대 전문 홈타이 · 출장안마 — 아밤 홈타이`;
+    description = `${kw}는 ${district.areas.slice(0, 4).join(', ')} 등 ${district.gu} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 대면결제 출장안마·홈타이입니다. 선입금 없는 100% 대면결제.`;
+    h1 = `${district.gu} ${kw} | 20대 전문 홈타이 · 출장안마`;
   } else if (isCoursePage) {
-    title = `${kw} 1위 아밤 [Abam] | 서울·경기 ${course} 대면결제`;
-    description = `${kw} — 서울·경기 1위 아밤(Abam.kr). ${course} 60·90·120분 투명 정찰제, 서울·경기 전역 자택·호텔 1:1 방문 맞춤 케어. 선입금 0원 100% 대면결제.`;
-    h1 = `${kw} — ${course} 정찰제 아밤`;
+    title = `${kw} | 서울·경기 20대 전문 ${course} — 아밤 홈타이`;
+    description = `${kw} 전문 아밤 홈타이. ${course} 60·90·120분 정찰제, 서울·경기 전 지역 자택·호텔 20~30분 빠른 방문 20대 전문 대면결제 케어입니다.`;
+    h1 = `${kw} | ${course} 20대 전문 아밤 홈타이`;
   } else {
     const placeStr = region !== '서울 전지역' ? region : '서울·경기';
-    title = `${kw} 8만원~ | ${placeStr} 30분 방문 선입금 0원 대면결제 아밤`;
-    description = `☎ 010-7590-2239 | ${kw} 8만원~ — ${placeStr} 전역 호텔·자택 30분 내 1:1 방문 케어! 선입금 없는 100% 대면결제 안심 케어. 예약 19:00부터 익일 05:00까지 신속 배정.`;
-    h1 = `${kw} — ${placeStr} 선입금 0원 대면결제 아밤`;
+    title = `${kw} | ${placeStr} 20대 전문 홈타이 · 출장안마 — 아밤 홈타이`;
+    description = `${kw}는 ${placeStr} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 대면결제 케어 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
+    h1 = `${kw} | ${placeStr} 20대 전문 아밤 홈타이`;
   }
 
   return {
