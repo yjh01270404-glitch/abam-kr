@@ -439,6 +439,13 @@ export default async function SeoLandingPage({ params }: Props) {
           </div>
         </section>
 
+        {/* 검색 스니펫 최적화 서술형 도입부 (본문 최상단 2문장) */}
+        <section style={{ marginBottom: "28px", background: "#0f1626", border: "1px solid #1e293b", borderRadius: "14px", padding: "18px 20px" }}>
+          <p style={{ margin: 0, fontSize: "14.5px", lineHeight: 1.75, color: "#e2e8f0", wordBreak: "keep-all" }}>
+            {data.description} 야간·심야 시간대(19:00~05:00)에도 불필요한 예약금이나 선입금 없이 100% 대면결제로 안심하고 이용하실 수 있습니다.
+          </p>
+        </section>
+
         {/* {decoded} 현장 이용 신뢰 안내 갤러리 (이미지 3열) */}
         <section style={{ marginBottom: "36px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
