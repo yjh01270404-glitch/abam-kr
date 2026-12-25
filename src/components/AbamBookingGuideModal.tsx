@@ -214,7 +214,7 @@ export default function AbamBookingGuideModal({
   const handleConfirmSmsSend = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isOutOfArea) {
       e.preventDefault();
-      setErrorMsg('죄송합니다. 아밤은 서울·경기·인천 수도권 전지역만 운영하며 지방·타지역 출장은 불가합니다.');
+      setErrorMsg('아밤은 서울·경기·인천 전지역 전용으로 운영하고 있습니다.');
       return;
     }
     logAbamInquiry('sms_modal_confirmed', finalSummary, finalSummary);

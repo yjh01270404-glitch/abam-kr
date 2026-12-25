@@ -72,7 +72,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     e.preventDefault();
     const clean = heroAddr.trim();
     if (clean && isOutsideCapital(clean)) {
-      setHeroError('죄송합니다. 아밤은 서울·경기·인천 수도권 전지역만 직영 운영하며 지방·타지역 출장은 불가합니다.');
+      setHeroError('아밤은 서울·경기·인천 전지역 전용으로 운영하고 있습니다.');
       return;
     }
     setHeroError(null);
@@ -104,7 +104,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     e.preventDefault();
     const clean = quickAddr.trim();
     if (clean && isOutsideCapital(clean)) {
-      setQuickError('죄송합니다. 아밤은 서울·경기·인천 수도권 전지역만 직영 운영하며 지방·타지역 출장은 불가합니다.');
+      setQuickError('아밤은 서울·경기·인천 전지역 전용으로 운영하고 있습니다.');
       return;
     }
     setQuickError(null);
