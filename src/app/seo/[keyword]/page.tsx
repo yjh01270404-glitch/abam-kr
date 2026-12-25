@@ -410,6 +410,9 @@ export default async function SeoLandingPage({ params }: Props) {
           <div style={{ borderRadius: "18px", border: "1.5px solid rgba(238, 193, 75, 0.4)", background: "linear-gradient(180deg, #10192e 0%, #0b1120 100%)", padding: "22px 20px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "16px", boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
             <div>
               <div style={{ padding: "12px 14px", background: "linear-gradient(135deg, rgba(6,78,59,0.5) 0%, rgba(15,23,42,0.85) 100%)", border: "1px solid #10b981", borderRadius: "12px", marginBottom: "16px" }}>
+                <div style={{ fontSize: "16px", fontWeight: 900, color: "#fde047", marginBottom: "4px", letterSpacing: "-0.02em" }}>
+                  아름다운밤 홈타이 · 아밤 홈타이
+                </div>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", flexWrap: "wrap", marginBottom: "4px" }}>
                   <span style={{ fontSize: "13px", fontWeight: 900, color: "#ffffff" }}>🛡️ 공식 인증 배차: {decoded}</span>
                   <span style={{ background: "#10b981", color: "#022c22", fontSize: "10.5px", fontWeight: 900, padding: "2px 7px", borderRadius: "999px" }}>예약금 0원 보증</span>

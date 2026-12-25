@@ -263,10 +263,13 @@ export default function GangnamPage() {
 
           <div style={{ borderRadius: '18px', border: '1px solid rgba(238,193,75,0.35)', background: 'linear-gradient(145deg, #121a2d 0%, #0b101c 100%)', padding: '22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
             <div>
-              <div style={{ fontSize: '12px', fontWeight: 800, color: '#eec14b', letterSpacing: '0.06em', marginBottom: '6px' }}>
-                GANGNAM EXCLUSIVE HOME CARE
+              <div style={{ fontSize: '12px', fontWeight: 800, color: '#eec14b', letterSpacing: '0.04em', marginBottom: '6px' }}>
+                서울·경기·인천 전용 · 강남권 전담
               </div>
-              <h2 style={{ fontSize: '20px', fontWeight: 900, color: '#ffffff', margin: '0 0 10px 0', lineHeight: 1.35 }}>
+              <div style={{ fontSize: '22px', fontWeight: 900, color: '#fde047', marginBottom: '4px', lineHeight: 1.25 }}>
+                아름다운밤 홈타이 · 아밤 홈타이
+              </div>
+              <h2 style={{ fontSize: '17px', fontWeight: 800, color: '#ffffff', margin: '0 0 10px 0', lineHeight: 1.35 }}>
                 강남권 전 지역 1:1 프라이빗 방문
               </h2>
               <p style={{ fontSize: '13.5px', lineHeight: 1.7, color: '#cbd5e1', margin: 0 }}>

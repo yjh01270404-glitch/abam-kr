@@ -45,28 +45,28 @@ export default function AbamBrandLogo({
       >
         <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="#fbbf24" />
       </svg>
-      <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: '6px', whiteSpace: 'nowrap' }}>
+      <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: '5px', whiteSpace: 'nowrap' }}>
         <span
           style={{
-            fontSize: finalTitleSize,
+            fontSize: size === 'header' ? '15.5px' : finalTitleSize,
             fontWeight: 900,
             color: '#ffffff',
             letterSpacing: '-0.4px',
             lineHeight: 1,
           }}
         >
-          아밤
+          아름다운밤 홈타이
         </span>
         <span
           style={{
-            fontSize: finalTagSize,
-            fontWeight: 700,
+            fontSize: size === 'header' ? '12px' : finalTagSize,
+            fontWeight: 800,
             color: '#fbbf24',
-            letterSpacing: '0.02em',
+            letterSpacing: '-0.02em',
             lineHeight: 1,
           }}
         >
-          ABAM
+          아밤 홈타이
         </span>
       </span>
     </Link>
