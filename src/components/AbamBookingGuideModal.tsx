@@ -171,7 +171,6 @@ export default function AbamBookingGuideModal({
       `- 방문 형태: ${isHotelDetected ? '호텔·숙박업소 (1층 로비 대면결제 후 동행)' : '자택·오피스텔 (대면결제)'}`,
       `- 방문 위치: ${cleanAddr || `${serviceZone} (상세 동·호수는 문자로 안내)`}`,
       `- 현장 결제: ${finalPay} (선입금 0원)`,
-      '지금 바로 배차 가능할까요? 도착 예상시간 안내 부탁드립니다.',
     ];
     return lines.join('\n');
   };
@@ -383,76 +382,23 @@ export default function AbamBookingGuideModal({
                 </div>
               )}
 
-              {/* 0. 이용 권역 선택 (타 지역 자동 자가진단 필터) */}
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '5px' }}>
-                  <span style={{ fontSize: '13px', fontWeight: 800, color: '#fde047' }}>
-                    0. 방문 권역 선택 (필수 확인)
-                  </span>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#34d399' }}>서울·경기·인천만 직영 운영</span>
+              {isOutOfArea && (
+                <div
+                  role="status"
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: '9px',
+                    backgroundColor: 'rgba(239, 68, 68, 0.14)',
+                    border: '1.5px solid rgba(239, 68, 68, 0.55)',
+                    fontSize: '12px',
+                    lineHeight: 1.5,
+                    color: '#fecaca',
+                    fontWeight: 700,
+                  }}
+                >
+                  ⛔ 죄송합니다. 아밤은 현장 20~35분 직영 도착 유지를 위해 <strong>[서울·경기·인천 수도권 전지역]</strong>만 운영합니다. (지방·충청·강원·경상·전라·제주 출장 불가)
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '5px' }}>
-                  {(
-                    [
-                      { id: '서울', label: '서울 25구' },
-                      { id: '경기', label: '경기 전지역' },
-                      { id: '인천', label: '인천 권역' },
-                      { id: 'other', label: '지방·타지역' },
-                    ] as const
-                  ).map((z) => {
-                    const active = serviceZone === z.id;
-                    const isDanger = z.id === 'other';
-                    return (
-                      <button
-                        key={z.id}
-                        type="button"
-                        onClick={() => {
-                          setServiceZone(z.id);
-                          setErrorMsg(null);
-                        }}
-                        style={{
-                          backgroundColor: active
-                            ? isDanger
-                              ? 'rgba(239, 68, 68, 0.22)'
-                              : 'rgba(238, 193, 75, 0.22)'
-                            : '#1e293b',
-                          border: active
-                            ? isDanger
-                              ? '1.5px solid #ef4444'
-                              : '1.5px solid #eec14b'
-                            : '1px solid #334155',
-                          color: active ? (isDanger ? '#fca5a5' : '#fde047') : '#cbd5e1',
-                          fontSize: '11.5px',
-                          fontWeight: 800,
-                          padding: '8px 3px',
-                          borderRadius: '8px',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {z.label}
-                      </button>
-                    );
-                  })}
-                </div>
-                {isOutOfArea && (
-                  <div
-                    role="status"
-                    style={{
-                      marginTop: '7px',
-                      padding: '10px 12px',
-                      borderRadius: '9px',
-                      backgroundColor: 'rgba(239, 68, 68, 0.14)',
-                      border: '1.5px solid rgba(239, 68, 68, 0.55)',
-                      fontSize: '12px',
-                      lineHeight: 1.5,
-                      color: '#fecaca',
-                      fontWeight: 700,
-                    }}
-                  >
-                    ⛔ 죄송합니다. 아밤은 현장 20~35분 직영 도착 유지를 위해 <strong>[서울·경기·인천 수도권 전지역]</strong>만 운영합니다. (지방·충청·강원·경상·전라·제주 출장 불가)
-                  </div>
-                )}
-              </div>
+              )}
 
               {/* 1. 코스 선택 */}
               <div>
@@ -681,7 +627,7 @@ export default function AbamBookingGuideModal({
                       boxShadow: '0 4px 16px rgba(238, 193, 75, 0.45)',
                     }}
                   >
-                    <span>💬 [{serviceZone}] {course.split(' (')[0]} · 원터치 문자 바로예약</span>
+                    <span>💬 {course.split(' (')[0]} · 원터치 문자 바로예약</span>
                   </a>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '2px' }}>
                     <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>
