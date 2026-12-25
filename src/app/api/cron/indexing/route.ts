@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
+import { SEOUL_DISTRICT_ROUTES } from '../../../../lib/seoul-district-routes';
 
 /**
  * 6시간마다 자동 실행되는 통합 검색엔진 색인 핑 (Vercel Cron)
@@ -16,6 +17,7 @@ const INDEXNOW_KEY = 'abam1234567890abcdefabcdefabcdef';
 const CORE_PATHS = [
   '',
   '/gangnam',
+  ...SEOUL_DISTRICT_ROUTES.map((r) => `/${r.slug}`),
   '/keywords',
   '/regions/seoul',
   '/regions/gyeonggi-south',

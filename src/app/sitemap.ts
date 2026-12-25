@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { DISTRICTS } from '../lib/region-data';
+import { SEOUL_DISTRICT_ROUTES } from '../lib/seoul-district-routes';
 import { GUIDES } from '../lib/guides';
 import { INDEXABLE_KEYWORDS, isIndexableKeyword } from '../lib/seo-keywords';
 
@@ -12,6 +13,12 @@ const LAST_MODIFIED = new Date('2026-12-13T04:00:00+09:00');
 const CORE_PAGES: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/`,                         lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 1.0 },
   { url: `${BASE_URL}/gangnam`,                  lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 1.0 },
+  ...SEOUL_DISTRICT_ROUTES.map((r) => ({
+    url: `${BASE_URL}/${r.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: 'weekly' as const,
+    priority: 0.95,
+  })),
   { url: `${BASE_URL}/keywords`,                lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/seoul`,           lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
   { url: `${BASE_URL}/regions/gyeonggi-south`,  lastModified: LAST_MODIFIED, changeFrequency: 'weekly',  priority: 0.95 },
