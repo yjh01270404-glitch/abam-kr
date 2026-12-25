@@ -177,12 +177,13 @@ export default function AbamBookingGuideModal({
   };
 
   const finalSummary = getSmsBody();
+  const shortSmsBody = `[아밤 예약] ${zoneLabel} / ${course} / ${isHotelDetected ? '호텔(1층로비)' : '자택'} / ${cleanAddr || '상세위치 문자안내'} / ${finalPay}(선입금0원) - 지금 배차 가능할까요?`;
   const phone = '01075902239';
   const getNativeSmsHref = () => {
     const ua = typeof navigator !== 'undefined' ? (navigator.userAgent || '') : '';
     const isApple = isIOS || /iPad|iPhone|iPod/.test(ua) || (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const sep = isApple ? '&body=' : '?body=';
-    return `sms:${phone}${sep}${encodeURIComponent(finalSummary)}`;
+    return `sms:${phone}${sep}${encodeURIComponent(shortSmsBody)}`;
   };
   const nativeSmsHref = getNativeSmsHref();
 
@@ -253,7 +254,10 @@ export default function AbamBookingGuideModal({
       onClick={onClose}
       style={{
         position: 'fixed',
-        inset: 0,
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
         zIndex: 100000,
         backgroundColor: 'rgba(5, 8, 16, 0.92)',
         display: 'flex',
@@ -268,7 +272,7 @@ export default function AbamBookingGuideModal({
         style={{
           width: '100%',
           maxWidth: '445px',
-          maxHeight: 'min(93dvh, 760px)',
+          maxHeight: '90vh',
           backgroundColor: '#0f172a',
           border: '1.5px solid rgba(238, 193, 75, 0.55)',
           borderRadius: '16px',
