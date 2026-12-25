@@ -396,7 +396,7 @@ export default function AbamBookingGuideModal({
                     fontWeight: 700,
                   }}
                 >
-                  ⛔ 죄송합니다. 아밤은 현장 20~35분 직영 도착 유지를 위해 <strong>[서울·경기·인천 수도권 전지역]</strong>만 운영합니다. (지방·충청·강원·경상·전라·제주 출장 불가)
+                  📍 아밤은 현장 20~35분 신속 도착 유지를 위해 <strong>[서울·경기·인천 전지역]</strong>에서만 운영하고 있습니다.
                 </div>
               )}
 
@@ -608,7 +608,7 @@ export default function AbamBookingGuideModal({
                     cursor: 'pointer',
                   }}
                 >
-                  닫기 (수도권 외 출장 미운영)
+                  닫기 (서울·경기·인천 전용)
                 </button>
               ) : (
                 <>
