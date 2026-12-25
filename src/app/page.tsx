@@ -33,12 +33,19 @@ const POPULAR_AREAS = [
 
 // 홈 화면에서는 사이트맵에 등록된 대표 허브 URL 만 연결해 내부 링크 신호와 크롤링 예산을 집중한다.
 // (전체 2,150+ 세부 동/도로명/상권 디렉터리는 /keywords 에서 탐색 가능)
+const SEOUL_SHORTS = new Set(DISTRICTS.filter((d) => !d.city).map((d) => d.short));
 const CORE_AREA_LINKS = Array.from(
   new Set([
     ...POPULAR_AREAS,
     ...DISTRICTS.flatMap((d) => [`${d.short}출장마사지`, `${d.short}홈타이`]),
   ]),
-).filter((k) => variantTarget(k) === null && !k.includes('출장안마') && !k.includes('홈타이') && !['출장마사지', '방문마사지', '선입금없는출장마사지', '판교출장마사지'].includes(k)); // 사이트맵 등록 대표 URL 만 연결
+).filter((k) => {
+  if (variantTarget(k) !== null) return false;
+  if (k.includes('출장안마')) return false;
+  if (k.includes('홈타이') && k !== '서울홈타이' && !SEOUL_SHORTS.has(k.replace(/홈타이$/, ''))) return false;
+  if (['출장마사지', '방문마사지', '선입금없는출장마사지', '판교출장마사지'].includes(k)) return false;
+  return true;
+}); // 사이트맵 등록 대표 URL + 서울권 25개구 홈타이 URL 연결
 
 const homeJsonLd = {
   '@context': 'https://schema.org',

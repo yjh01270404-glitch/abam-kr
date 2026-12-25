@@ -545,8 +545,13 @@ const SUBAREA_PARENT: Record<string, string> = {
   '송탄출장마사지': '평택출장마사지', '고덕출장마사지': '평택출장마사지',
 };
 
+const SEOUL_HOMETHAI_HUBS = new Set<string>([
+  '서울홈타이',
+  ...DISTRICTS.filter((d) => !d.city).map((d) => `${d.short}홈타이`),
+]);
+
 function variantTargetOnce(k: string): string | null {
-  if (INTENT_REPS.has(k)) return null;
+  if (INTENT_REPS.has(k) || SEOUL_HOMETHAI_HUBS.has(k)) return null;
   if (/^(아밤|아름다운밤)/.test(k)) return '아밤출장마사지';
   if (/^왓포/.test(k)) return 'HOME';
   if (/추천업체|비교|순위/.test(k)) return 'HOME';
@@ -654,15 +659,45 @@ export function generateSeoPageData(keyword: string) {
     (district?.short === '강남' ||
       /강남|역삼|논현|삼성동|청담|압구정|도산공원|선릉|신논현|신사동|대치|도곡|개포|수서|테헤란로/.test(kw));
 
+  const isHomethaiKw = /홈타이/.test(kw);
+  const isSeoulDistrict = Boolean(district && !district.city);
+  const isSeoulMetro = Boolean(metroTarget && /서울|강남|서초|송파|마포|용산|영등포|종로|중구|성동|광진|동작|관악|강동|서대문|은평|동대문|성북|강북|도봉|노원|중랑|강서|양천|구로|금천/.test(metroTarget.parentArea));
+  const isSeoulArea =
+    !isCompetitor &&
+    !isAbamBrand &&
+    (isGangnamSpecialist || isSeoulDistrict || isSeoulKw || isSeoulMetro || kw === '서울출장마사지' || kw === '서울홈타이');
+
   let title = '';
   let description = '';
   let h1 = '';
 
-  if (isGangnamSpecialist) {
-    const gangnamBase = useSpecificMetroSeo && metroTarget ? `${metroTarget.name} 출장마사지` : kw;
-    title = `${gangnamBase} | 강남권 20대 전문 출장안마 · 홈타이`;
-    description = `${gangnamBase}는 역삼동, 논현동, 삼성동, 청담동 등 강남권 전 지역 20~30분 빠른 방문이 가능한 20대 전문 후불제 출장안마·홈타이 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
-    h1 = `${gangnamBase} | 강남권 20대 전문 출장안마 · 홈타이`;
+  if (isSeoulArea) {
+    const base = useSpecificMetroSeo && metroTarget ? `${metroTarget.name}${isHomethaiKw ? '홈타이' : ' 출장마사지'}` : kw;
+    const areaBadge = isGangnamSpecialist
+      ? '강남권'
+      : district && !district.city
+        ? district.gu
+        : '서울 25개구';
+    const areasText = isGangnamSpecialist
+      ? '역삼동, 논현동, 삼성동, 청담동'
+      : district && !district.city
+        ? district.areas.slice(0, 4).join(', ')
+        : '강남·서초·송파·마포·영등포';
+    const scopeText = isGangnamSpecialist
+      ? '강남권'
+      : district && !district.city
+        ? district.gu
+        : '서울';
+
+    if (isHomethaiKw) {
+      title = `${base} | ${areaBadge} 20대 전문 출장마사지 · 아밤 홈타이`;
+      description = `${base}는 ${areasText} 등 ${scopeText} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 후불제 케어 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
+      h1 = `${base} | ${areaBadge} 20대 전문 출장마사지 · 아밤 홈타이`;
+    } else {
+      title = `${base} | ${areaBadge} 20대 전문 홈타이 · 출장안마`;
+      description = `${base}는 ${areasText} 등 ${scopeText} 전 지역 20~30분 빠른 방문이 가능한 아밤 홈타이 20대 전문 후불제 출장안마·홈타이 서비스입니다. 선입금 없는 100% 대면결제, 자택·호텔 1:1 케어.`;
+      h1 = `${base} | ${areaBadge} 20대 전문 홈타이 · 출장안마`;
+    }
   } else if (useSpecificMetroSeo) {
     title = `${metroTarget.name} 출장마사지 8만원~ | ${metroTarget.parentArea} 20분 안심 대면결제 아밤`;
     description = `☎ 010-7590-2239 | ${metroTarget.name} 출장마사지 — ${metroTarget.parentArea} 전역 1:1 방문 맞춤 케어! 선입금·예약금 없는 100% 대면결제, 타이 8만원~ 아로마 9만원~ 투명 정찰제.`;

@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ── 2. 대표 마스터 검색어 ──────────────
   const masterKeywords = [
     '서울출장마사지',
+    '서울홈타이',
     '경기출장마사지',
     '인천출장마사지',
     '호텔출장마사지',
