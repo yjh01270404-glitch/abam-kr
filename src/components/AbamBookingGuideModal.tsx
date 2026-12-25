@@ -177,13 +177,12 @@ export default function AbamBookingGuideModal({
   };
 
   const finalSummary = getSmsBody();
-  const shortSmsBody = `[아밤 예약] ${zoneLabel} / ${course} / ${isHotelDetected ? '호텔(1층로비)' : '자택'} / ${cleanAddr || '상세위치 문자안내'} / ${finalPay}(선입금0원) - 지금 배차 가능할까요?`;
   const phone = '01075902239';
   const getNativeSmsHref = () => {
     const ua = typeof navigator !== 'undefined' ? (navigator.userAgent || '') : '';
     const isApple = isIOS || /iPad|iPhone|iPod/.test(ua) || (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const sep = isApple ? '&body=' : '?body=';
-    return `sms:${phone}${sep}${encodeURIComponent(shortSmsBody)}`;
+    return `sms:${phone}${sep}${encodeURIComponent(finalSummary)}`;
   };
   const nativeSmsHref = getNativeSmsHref();
 
