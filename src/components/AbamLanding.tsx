@@ -364,15 +364,21 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                   {/* Main Clean Headline */}
                   <div className="w-full mb-3">
-                    <h1 className="font-black text-white tracking-tight leading-[1.1]">
-                      <span className="block text-[20px] sm:text-[26px] lg:text-[30px] text-white mb-1">
-                        {cityName ? `${cityName} · ` : ''}서울 경기 전용
+                    <h1 className="font-black text-white tracking-tight leading-[1.15]">
+                      <span className="block text-white/90 mb-1" style={{ fontSize: 'clamp(16px, 3.6vw, 24px)', fontWeight: 800 }}>
+                        {cityName ? `${cityName} · ` : ''}서울·경기·인천 전용
                       </span>
-                      <span className="block text-[44px] sm:text-[60px] lg:text-[72px] text-transparent bg-clip-text bg-gradient-to-r from-[#FFF4BD] via-[#EEC14B] to-[#D4A528] drop-shadow-[0_2px_12px_rgba(238,193,75,0.35)]">
-                        아름다운밤<br />출장 홈타이
+                      <span
+                        className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FFF4BD] via-[#EEC14B] to-[#D4A528] drop-shadow-[0_2px_14px_rgba(238,193,75,0.4)]"
+                        style={{ fontSize: 'clamp(34px, 8.2vw, 64px)', fontWeight: 900, lineHeight: 1.12, wordBreak: 'keep-all' }}
+                      >
+                        아름다운밤 홈타이
                       </span>
-                      <span className="block text-[18px] sm:text-[22px] lg:text-[26px] text-white/90 font-extrabold mt-2">
-                        아밤(ABAM.kr)
+                      <span
+                        className="block text-white mt-1.5"
+                        style={{ fontSize: 'clamp(24px, 5.5vw, 40px)', fontWeight: 900, lineHeight: 1.2, wordBreak: 'keep-all' }}
+                      >
+                        아밤 홈타이 <span style={{ color: '#EEC14B' }}>(ABAM.kr)</span>
                       </span>
                     </h1>
                     <p className="text-[15.5px] sm:text-[18px] text-amber-200/90 font-bold mt-3 leading-[1.55]" style={{ wordBreak: 'keep-all' }}>
@@ -390,7 +396,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   {/* MOBILE-ONLY HERO VISUAL (< 1024px) */}
                   <div className="abam-hero-mobile-visual group">
                     <Image
-                      src="/images/abam_hero_seductive.jpg"
+                      src="/images/abam_suite_lounge_1200x628.jpg"
                       alt="아밤 프리미엄 홈타이 & 호텔 출장마사지 1:1 프라이빗 케어"
                       fill
                       priority
@@ -571,7 +577,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 {/* RIGHT COLUMN: LUXURY MODEL CARD (DESKTOP ONLY >= 1024px) */}
                 <div className="abam-hero-desktop-visual group">
                     <Image
-                      src="/images/abam_hero_seductive.jpg"
+                      src="/images/abam_suite_lounge_1200x628.jpg"
                       alt="아밤 프리미엄 홈타이 & 호텔 출장마사지 1:1 프라이빗 케어"
                       fill
                       priority
