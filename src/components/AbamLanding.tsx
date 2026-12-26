@@ -229,7 +229,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <span className="text-[16px] sm:text-[17px] md:text-headline-sm text-text-primary tracking-tight font-extrabold group-hover:text-primary transition-colors">
                   <span className="hidden sm:inline">아름다운 밤 </span>아밤
                 </span>
-                <span className="text-primary text-[11.5px] sm:text-[13px] font-black tracking-wider px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20">
+                <span className="hidden sm:inline-block text-primary text-[11.5px] sm:text-[13px] font-black tracking-wider px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20">
                   ABAM
                 </span>
               </div>
@@ -389,7 +389,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                   {/* Spacious Subtitle & Polite Concierge Notice */}
                   <p className="text-[14px] sm:text-[15.5px] text-[#94A3B8] max-w-2xl mb-4 leading-relaxed">
-                    복잡한 양식 없이 <strong>전화 한 통(010-7590-2239)</strong> 또는 <strong>계신 동네·호텔명만 문자로</strong> 남겨주시면 1분 내 실시간 도착 시간을 안내해 드립니다.<br className="hidden sm:inline" />
+                    복잡한 양식 없이 <strong>전화 한 통(010-7590-2239)</strong> 또는 <strong>계신 동네·호텔명만 문자로</strong> 남겨주시면 1분 내 실시간 도착 시간을 안내해 드립니다.{' '}<br className="hidden sm:inline" />
                     전 코스 정찰제 투명 공개 · <strong>25~35분 내 신속 방문</strong> (예약금 0원 / 100% 대면결제)
                   </p>
 
