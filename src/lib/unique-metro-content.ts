@@ -264,7 +264,7 @@ export function resolveMetroTarget(keyword: string): MetroTargetDetails {
     dispatchBullets: [
       { label: `${regionCore} 25분 초고속 배차`, detail: '관내 상시 순환 대기조 즉각 출동 시스템' },
       { label: '선입금 0원 100% 대면결제', detail: '관리사 도착 후 직접 카드·현금·계좌이체 결제' },
-      { label: '투명 정찰 요금 준수', detail: '타이 7만~ / 아로마 8만~ / 스페셜 12만~' },
+      { label: '투명 정찰 요금 준수', detail: '타이 7만~ / 아로마 8만~ / 스페셜 13만~' },
       { label: '철저한 위생 및 매너', detail: '1회용 위생 매트 및 천연 식물성 에센셜 오일 사용' }
     ],
     accessChecklist: [
