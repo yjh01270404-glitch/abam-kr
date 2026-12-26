@@ -26,21 +26,11 @@ export const dynamicParams = true;
 const SITE_URL  = "https://abam.kr";
 const SEO_HERO_POOL = [
   "/images/abam_suite_lounge_1200x628.jpg",
-  "/images/abam-lounge-portrait-v2-wide.jpg",
+  "/images/abam_course_b_aroma.jpg",
+  "/images/abam_course_a_thai.jpg",
+  "/images/abam_course_c_vip.jpg",
   "/images/abam-concierge-wide.jpg",
-  "/images/abam_penthouse_night.jpg",
-  "/images/seoul-night.jpg",
-  "/images/aroma.jpg",
-  "/images/thai.jpg",
-  "/images/swedish.jpg",
-  "/images/flower_spa.jpg",
-  "/images/hero.jpg",
-  "/images/t_annie.jpg",
-  "/images/t_boreum.jpg",
-  "/images/t_gabin.jpg",
-  "/images/t_haein.jpg",
-  "/images/t_jina.jpg",
-  "/images/t_jiyu.jpg",
+  "/images/abam-lounge-portrait-v2-wide.jpg",
 ];
 const HOMETHAI_HERO_POOL = [
   "/images/t_songi.jpg",
@@ -69,7 +59,7 @@ function pickSeoHeroImage(kw: string): string {
 }
 const UNIFIED_SMS_BODY = encodeURIComponent("안녕하세요, 홈케어 예약 문의드립니다. 지금 바로 방문 가능한가요? 도착 예상시간 부탁드립니다.");
 const SMS_HREF  = `sms:01075902239?body=${UNIFIED_SMS_BODY}`;
-const PHONE_TEL = "tel:010-7590-2239";
+const PHONE_TEL = "tel:01075902239";
 const PHONE_NUM = "010-7590-2239";
 
 const COMPARISON_ROWS = [
@@ -320,16 +310,16 @@ export default async function SeoLandingPage({ params }: Props) {
 
       {/* 1. 상단 클린 헤더 */}
       <header style={{ background: "rgba(8,12,22,0.96)", backdropFilter: "blur(14px)", borderBottom: "1px solid #1e293b", position: "sticky", top: 0, zIndex: 50 }}>
-        <div className="abam-sub-header-inner" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="abam-sub-header-inner" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "4px" }}>
           <AbamBrandLogo size="header" />
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <Link href="/guide" style={{ fontSize: "12.5px", color: "#cbd5e1", fontWeight: 700, textDecoration: "none", padding: "6px 10px", borderRadius: "8px", backgroundColor: "#141c2e", border: "1px solid #28354d" }}>
-              이용가이드
+          <div style={{ display: "flex", alignItems: "center", gap: "4px", flexShrink: 0 }}>
+            <Link href="/guide" style={{ fontSize: "11px", color: "#cbd5e1", fontWeight: 700, textDecoration: "none", padding: "5px 7px", borderRadius: "7px", backgroundColor: "#141c2e", border: "1px solid #28354d", whiteSpace: "nowrap" }}>
+              가이드
             </Link>
-            <Link href="/keywords" style={{ fontSize: "12.5px", color: "#cbd5e1", fontWeight: 700, textDecoration: "none", padding: "6px 10px", borderRadius: "8px", backgroundColor: "#141c2e", border: "1px solid #28354d" }}>
-              전체지역
+            <Link href="/keywords" style={{ fontSize: "11px", color: "#cbd5e1", fontWeight: 700, textDecoration: "none", padding: "5px 7px", borderRadius: "7px", backgroundColor: "#141c2e", border: "1px solid #28354d", whiteSpace: "nowrap" }}>
+              지역
             </Link>
-            <Link href="/" style={{ fontSize: "12.5px", color: "#080c16", fontWeight: 900, textDecoration: "none", padding: "6px 12px", borderRadius: "8px", background: "linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)" }}>
+            <Link href="/" style={{ fontSize: "11px", color: "#080c16", fontWeight: 900, textDecoration: "none", padding: "5px 9px", borderRadius: "7px", background: "linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)", whiteSpace: "nowrap" }}>
               메인홈
             </Link>
           </div>
@@ -397,12 +387,55 @@ export default async function SeoLandingPage({ params }: Props) {
               </div>
             </div>
 
-            <div style={{ padding: "16px 18px", background: "#0f1626", borderTop: "1px solid #1e293b", display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center", justifyContent: "space-between", fontSize: "12.5px", color: "#cbd5e1" }}>
-              <span>⚡ {district ? `평균 ${district.eta} 도착` : "평균 25~35분 신속 도착"}</span>
-              <span>•</span>
-              <span>🏨 호텔·모텔 1층 로비 픽업</span>
-              <span>•</span>
-              <span>🔒 케어 완료 즉시 정보 파기</span>
+            <div style={{ padding: "12px 16px", background: "#0f1626", borderTop: "1px solid #1e293b", display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center", justifyContent: "space-between", fontSize: "12px", color: "#fde047", fontWeight: 800 }}>
+                <span>💰 타이 7만~ · 아로마 8만~ · 스페셜 12만~</span>
+                <span style={{ color: "#34d399" }}>⚡ {district ? `${district.eta} 도착` : "25~35분 도착"}</span>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                <button
+                  type="button"
+                  data-abam-open-modal="true"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "5px",
+                    height: "44px",
+                    background: "linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)",
+                    color: "#080c16",
+                    border: "none",
+                    borderRadius: "10px",
+                    fontWeight: 900,
+                    fontSize: "13.5px",
+                    cursor: "pointer",
+                  }}
+                >
+                  <span>💬</span>
+                  <span>30초 문자예약</span>
+                </button>
+                <a
+                  href={PHONE_TEL}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "5px",
+                    height: "44px",
+                    background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+                    border: "1px solid #34d399",
+                    color: "#ffffff",
+                    borderRadius: "10px",
+                    fontWeight: 900,
+                    fontSize: "13.5px",
+                    textDecoration: "none",
+                    cursor: "pointer",
+                  }}
+                >
+                  <span>📞</span>
+                  <span>전화 즉시연결</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -425,22 +458,22 @@ export default async function SeoLandingPage({ params }: Props) {
               <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", marginBottom: "14px" }}>
                 <div>
                   <div style={{ fontSize: "12px", fontWeight: 700, color: "#94a3b8", marginBottom: "2px" }}>예약 및 상담 직통 (연중무휴)</div>
-                  <div style={{ fontSize: "26px", fontWeight: 900, color: "#eec14b", letterSpacing: "-0.02em", lineHeight: 1.15 }}>{PHONE_NUM}</div>
+                  <a href={PHONE_TEL} style={{ fontSize: "26px", fontWeight: 900, color: "#eec14b", letterSpacing: "-0.02em", lineHeight: 1.15, textDecoration: "none", display: "inline-block" }}>{PHONE_NUM}</a>
                 </div>
                 <div style={{ fontSize: "12px", color: "#cbd5e1", textAlign: "right", lineHeight: 1.5 }}>
-                  <strong style={{ color: "#fde047" }}>매일 19:00 오픈</strong> ~ 05:00 마감<br />
-                  익일 새벽 05:00 마감
+                  <strong style={{ color: "#fde047" }}>매일 19:00 ~ 05:00</strong><br />
+                  연중무휴 정상 영업
                 </div>
               </div>
 
               <div style={{ background: "#0c1322", border: "1px solid #24324d", borderRadius: "10px", padding: "10px 12px", fontSize: "12px", color: "#cbd5e1", lineHeight: 1.55, wordBreak: "keep-all" }}>
-                <strong style={{ color: "#eec14b" }}>안심 안내 (웹사이트 서버 미저장):</strong> 간편 양식에 입력하시는 주소·출입번호는 서버에 절대 기록되지 않으며 휴대폰 문자창에만 자동 완성됩니다.
+                <strong style={{ color: "#eec14b" }}>안심 안내 (서버 미저장):</strong> 아래 문자 간편예약 버튼을 눌러 주소·코스를 선택하시면 휴대폰 문자창에 자동 완성됩니다.
               </div>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-              <a
-                href={SMS_HREF}
+              <button
+                type="button"
                 data-abam-open-modal="true"
                 style={{
                   display: "flex",
@@ -450,17 +483,17 @@ export default async function SeoLandingPage({ params }: Props) {
                   height: "50px",
                   background: "linear-gradient(135deg, #EEC14B 0%, #D4A528 100%)",
                   color: "#080c16",
+                  border: "none",
                   borderRadius: "11px",
                   fontWeight: 900,
                   fontSize: "14.5px",
-                  textDecoration: "none",
                   cursor: "pointer",
                   boxShadow: "0 4px 16px rgba(238, 193, 75, 0.35)",
                 }}
               >
                 <span>💬</span>
                 <span>문자 간편예약</span>
-              </a>
+              </button>
               <a
                 href={PHONE_TEL}
                 style={{
