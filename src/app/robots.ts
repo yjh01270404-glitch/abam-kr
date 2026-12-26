@@ -18,7 +18,8 @@ const PRIVATE_PATHS = [
   '/community',
   '/business',
   '/property',
-  '/map',
+  '/map$',
+  '/map/',
   '/partnership',
   '/feed',
 ];
