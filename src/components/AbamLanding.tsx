@@ -768,11 +768,11 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     style={{ aspectRatio: '16 / 9', minHeight: '190px' }}
                   >
                     <Image
-                      src="/images/thai.jpg"
+                      src="/images/abam_course_a_thai.jpg"
                       alt="전통 타이 건식 지압 테라피"
                       fill
                       sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-500"
                     />
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(10,14,24,0.92) 0%, rgba(10,14,24,0.2) 60%, transparent 100%)', pointerEvents: 'none' }} />
                     <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '11px', fontWeight: 800, color: '#EEC14B', background: 'rgba(8,12,22,0.85)', padding: '3px 10px', borderRadius: '9999px', border: '1px solid rgba(238,193,75,0.3)', pointerEvents: 'none' }}>
@@ -868,11 +868,11 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     style={{ aspectRatio: '16 / 9', minHeight: '190px' }}
                   >
                     <Image
-                      src="/images/aroma.jpg"
+                      src="/images/abam_course_b_aroma.jpg"
                       alt="프리미엄 아로마 오일 테라피"
                       fill
                       sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-500"
                     />
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(10,14,24,0.92) 0%, rgba(10,14,24,0.2) 60%, transparent 100%)', pointerEvents: 'none' }} />
                     <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '11px', fontWeight: 800, color: '#EEC14B', background: 'rgba(8,12,22,0.85)', padding: '3px 10px', borderRadius: '9999px', border: '1px solid rgba(238,193,75,0.4)', pointerEvents: 'none' }}>
@@ -964,11 +964,11 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     style={{ aspectRatio: '16 / 9', minHeight: '190px' }}
                   >
                     <Image
-                      src="/images/flower_spa.jpg"
+                      src="/images/abam_course_c_vip.jpg"
                       alt="VIP 스페셜 복합 콤비네이션 케어"
                       fill
                       sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-500"
                     />
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(10,14,24,0.92) 0%, rgba(10,14,24,0.2) 60%, transparent 100%)', pointerEvents: 'none' }} />
                     <span style={{ position: 'absolute', bottom: '10px', left: '12px', fontSize: '11px', fontWeight: 800, color: '#A5B4FC', background: 'rgba(8,12,22,0.85)', padding: '3px 10px', borderRadius: '9999px', border: '1px solid rgba(129,140,248,0.4)', pointerEvents: 'none' }}>
