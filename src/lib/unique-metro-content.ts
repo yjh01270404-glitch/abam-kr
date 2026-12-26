@@ -70,7 +70,7 @@ export function resolveMetroTarget(keyword: string): MetroTargetDetails {
         { label: '신라호텔 특화 배차', detail: '동호로·장충동 거점 전담 순환조 편성으로 평균 20분 내 신속 도착' },
         { label: 'VIP 정숙 에티켓', detail: '소음 없는 입실 및 1회용 고급 어메니티 시트 완비' },
         { label: '추천 힐링 프로그램', detail: '심신 안정 라벤더 아로마 90분 / 스위스 딥티슈 스트레칭 코스' },
-        { label: '투명 정찰 요금제', detail: '타이 8만~12만 / 아로마 9만~14만 / 스페셜 12만~16만' }
+        { label: '투명 정찰 요금제', detail: '타이 7만~11만 / 아로마 8만~13만 / 스페셜 12만~14만' }
       ],
       accessChecklist: [
         '[신라호텔 입실 안내] 메인 로비 1층 대면 후 객실 키오스크/엘리베이터 보안 확인 후 동행 입실합니다.',
@@ -241,7 +241,7 @@ export function resolveMetroTarget(keyword: string): MetroTargetDetails {
         { q: `${matchedDong} 어디든 방문이 가능한가요?`, a: `네, ${matchedDong} 전 지역 아파트, 빌라, 오피스텔, 호텔, 원룸 등 모든 공간에 신속 방문합니다.` },
         { q: `도착 시간은 보통 얼마나 걸리나요?`, a: `${matchedDong} 인근 상시 순환조가 배치되어 있어 평균 20~25분 이내로 도착합니다.` },
         { q: `선입금이나 보증금을 요구하나요?`, a: `단 1원도 없습니다. 아밤은 관리사 도착 후 결제하는 100% 대면결제만을 준수합니다.` },
-        { q: `마사지 코스 요금은 얼마인가요?`, a: `타이 60분 8만 원부터, 아로마 9만 원부터, 스페셜 12만 원부터 투명 정찰제로 운영됩니다.` },
+        { q: `마사지 코스 요금은 얼마인가요?`, a: `타이 60분 7만 원부터, 아로마 8만 원부터, 스페셜 12만 원부터 투명 정찰제로 운영됩니다.` },
         { q: `신용카드 결제가 가능한가요?`, a: `네, 현장 이동형 무선 카드단말기를 지참하여 도착 대면 시 안전하게 카드 결제 및 현금영수증 발행이 가능합니다.` }
       ]
     };
@@ -264,7 +264,7 @@ export function resolveMetroTarget(keyword: string): MetroTargetDetails {
     dispatchBullets: [
       { label: `${regionCore} 25분 초고속 배차`, detail: '관내 상시 순환 대기조 즉각 출동 시스템' },
       { label: '선입금 0원 100% 대면결제', detail: '관리사 도착 후 직접 카드·현금·계좌이체 결제' },
-      { label: '투명 정찰 요금 준수', detail: '타이 8만~ / 아로마 9만~ / 스페셜 12만~' },
+      { label: '투명 정찰 요금 준수', detail: '타이 7만~ / 아로마 8만~ / 스페셜 12만~' },
       { label: '철저한 위생 및 매너', detail: '1회용 위생 매트 및 천연 식물성 에센셜 오일 사용' }
     ],
     accessChecklist: [

@@ -213,7 +213,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
         description: hub.description,
         url: `https://abam.kr/regions/${hub.slug}`,
         telephone: '010-7590-2239',
-        priceRange: '80,000원 - 160,000원',
+        priceRange: '70,000원 - 140,000원',
         areaServed: hub.districts.map((d) => ({ '@type': 'Place', name: d.name })),
       },
       {

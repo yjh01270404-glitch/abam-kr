@@ -168,7 +168,7 @@ export default function DispatcherTerminal() {
       address: '서초구 반포동 래미안퍼스티지',
       room: '103동 1204호',
       course: 'VIP스웨디시 90분',
-      price: '160,000',
+      price: '140,000',
       memo: '지하 2층 주차장 기둥 B04 앞',
       managerId: 'm4',
       driverId: 'd2',

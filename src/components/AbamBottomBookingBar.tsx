@@ -23,7 +23,7 @@ export function openDirectAbamSms(
   window.dispatchEvent(
     new CustomEvent('abam-open-booking-modal', {
       detail: {
-        course: initialCourse || 'B코스 · 아로마 90분 (11만)',
+        course: initialCourse || 'B코스 · 아로마 90분 (10만)',
         region: initialRegion || undefined,
         addr: initialAddr || undefined,
         placeType,
@@ -96,7 +96,7 @@ export default function AbamBottomBookingBar({
       const target = (ev.target as HTMLElement)?.closest?.('[data-abam-course], [data-abam-open-modal]') as HTMLElement | null;
       if (!target) return;
       ev.preventDefault();
-      const courseAttr = target.getAttribute('data-abam-course') || 'B코스 · 아로마 90분 (11만)';
+      const courseAttr = target.getAttribute('data-abam-course') || 'B코스 · 아로마 90분 (10만)';
       const regionAttr = target.getAttribute('data-abam-region') || regionHint || '서울·경기 전지역';
 
       setSelectedCourse(courseAttr);
@@ -203,7 +203,7 @@ export default function AbamBottomBookingBar({
           <button
             type="button"
             onClick={() => {
-              setSelectedCourse('B코스 · 아로마 90분 (11만)');
+              setSelectedCourse('B코스 · 아로마 90분 (10만)');
               setSelectedRegion(regionHint || '서울·경기 전지역');
               setSelectedAddr(undefined);
               setSelectedStartStep('form');
@@ -309,10 +309,10 @@ export default function AbamBottomBookingBar({
 
         <button
           type="button"
-          data-abam-course={selectedCourse || 'B코스 · 아로마 90분 (11만)'}
+          data-abam-course={selectedCourse || 'B코스 · 아로마 90분 (10만)'}
           data-abam-region={selectedRegion || regionHint || '서울·경기 전지역'}
           onClick={() => {
-            setSelectedCourse(selectedCourse || 'B코스 · 아로마 90분 (11만)');
+            setSelectedCourse(selectedCourse || 'B코스 · 아로마 90분 (10만)');
             setSelectedRegion(selectedRegion || regionHint || '서울·경기 전지역');
             setSelectedAddr(undefined);
             setSelectedStartStep('form');

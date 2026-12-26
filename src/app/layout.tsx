@@ -117,7 +117,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '서울·경기·인천 출장마사지 · 홈타이·홈마사지 1위 아밤 | 선입금 0원 100% 대면결제',
-    description: '평점 4.9 (리뷰 376개) | 전원 20대 관리사 서울·경기·인천 전 지역 30분 도착. 선입금 없는 100% 대면결제. 타이 8만~/아로마 9만~ 정찰제.',
+    description: '평점 4.9 (리뷰 376개) | 전원 20대 관리사 서울·경기·인천 전 지역 30분 도착. 선입금 없는 100% 대면결제. 타이 7만~/아로마 8만~ 정찰제.',
     images: ['https://abam.kr/images/abam-lounge-portrait-v2-wide.jpg'],
   },
   verification: {

@@ -75,9 +75,9 @@ const PHONE_NUM = "010-7590-2239";
 const COMPARISON_ROWS = [
   {
     category: "정찰 요금",
-    thai: "80,000원 ~ 120,000원",
-    aroma: "90,000원 ~ 140,000원",
-    vip: "120,000원 ~ 160,000원",
+    thai: "70,000원 ~ 110,000원",
+    aroma: "80,000원 ~ 130,000원",
+    vip: "120,000원 ~ 140,000원",
   },
   {
     category: "소요 시간",
@@ -107,11 +107,11 @@ const COURSES = [
     fullTitle: "A코스 건식타이",
     badge: "건식 전통 지압",
     img: "/images/thai.jpg",
-    priceSummary: "80,000원 ~ 120,000원",
+    priceSummary: "70,000원 ~ 110,000원",
     desc: "오일 없는 건식 깊은 압의 전신 지압과 스트레칭으로 뭉친 속근육을 시원하게 풀어주고 전신 균형을 잡아줍니다.",
-    defaultCourse: "타이 60분 (8만)",
+    defaultCourse: "타이 60분 (7만)",
     prices: [
-      { time: "60분", price: "80,000원", modalVal: "타이 60분 (8만)" },
+      { time: "60분", price: "80,000원", modalVal: "타이 60분 (7만)" },
       { time: "90분", price: "100,000원", modalVal: "타이 90분 (10만)", isBest: true },
       { time: "120분", price: "120,000원", modalVal: "타이 120분 (12만)" },
     ],
@@ -123,13 +123,13 @@ const COURSES = [
     fullTitle: "B코스 힐링아로마",
     badge: "★ BEST 대표 추천",
     img: "/images/aroma.jpg",
-    priceSummary: "90,000원 ~ 140,000원",
+    priceSummary: "80,000원 ~ 130,000원",
     desc: "최고급 식물성 천연 에센셜 오일을 사용하여 부드럽게 전신을 관리하고 림프 순환과 깊은 숙면 휴식을 돕습니다.",
-    defaultCourse: "아로마 90분 (11만)",
+    defaultCourse: "아로마 90분 (10만)",
     isFeatured: true,
     prices: [
       { time: "60분", price: "90,000원", modalVal: "아로마 60분 (9만)" },
-      { time: "90분", price: "110,000원", modalVal: "아로마 90분 (11만)", isBest: true },
+      { time: "90분", price: "110,000원", modalVal: "아로마 90분 (10만)", isBest: true },
       { time: "120분", price: "140,000원", modalVal: "아로마 120분 (14만)" },
     ],
   },
@@ -140,12 +140,12 @@ const COURSES = [
     fullTitle: "C코스 건식타이+힐링아로마",
     badge: "👑 VIP 올인원",
     img: "/images/flower_spa.jpg",
-    priceSummary: "120,000원 ~ 160,000원",
+    priceSummary: "120,000원 ~ 140,000원",
     desc: "전반부 건식 지압으로 뭉친 근육을 풀고 후반부 따뜻한 아로마 스웨디시로 림프를 순환시키는 VIP 복합 코스입니다.",
     defaultCourse: "스페셜 90분 (12만)",
     prices: [
       { time: "90분", price: "120,000원", modalVal: "스페셜 90분 (12만)", isBest: true },
-      { time: "120분", price: "160,000원", modalVal: "스페셜 120분 (16만)" },
+      { time: "120분", price: "140,000원", modalVal: "스페셜 120분 (14만)" },
     ],
   },
 ];
@@ -294,7 +294,7 @@ export default async function SeoLandingPage({ params }: Props) {
             { "@type": "AdministrativeArea", name: findGeoLocation(decoded).placename },
             { "@type": "AdministrativeArea", name: "서울·경기 전역" },
           ],
-      priceRange: "₩80,000 - ₩160,000",
+      priceRange: "₩70,000 - ₩140,000",
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
