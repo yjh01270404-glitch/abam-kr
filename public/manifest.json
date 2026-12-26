@@ -2,7 +2,7 @@
   "id": "/abam-service-app",
   "name": "아름다운 밤, 아밤(Abam.kr)",
   "short_name": "아밤",
-  "description": "서울·경기 전역 자택·호텔 1:1 방문 프리미엄 수기 케어 · 선입금 없는 100% 현장 후불제",
+  "description": "서울·경기·인천 전역 자택·호텔 1:1 방문 프리미엄 수기 케어 · 선입금 없는 100% 현장 대면결제",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
