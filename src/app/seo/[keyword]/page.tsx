@@ -111,9 +111,9 @@ const COURSES = [
     desc: "오일 없는 건식 깊은 압의 전신 지압과 스트레칭으로 뭉친 속근육을 시원하게 풀어주고 전신 균형을 잡아줍니다.",
     defaultCourse: "타이 60분 (7만)",
     prices: [
-      { time: "60분", price: "80,000원", modalVal: "타이 60분 (7만)" },
-      { time: "90분", price: "100,000원", modalVal: "타이 90분 (10만)", isBest: true },
-      { time: "120분", price: "120,000원", modalVal: "타이 120분 (12만)" },
+      { time: "60분", price: "70,000원", modalVal: "타이 60분 (7만)" },
+      { time: "90분", price: "90,000원", modalVal: "타이 90분 (9만)", isBest: true },
+      { time: "120분", price: "110,000원", modalVal: "타이 120분 (11만)" },
     ],
   },
   {
@@ -128,9 +128,9 @@ const COURSES = [
     defaultCourse: "아로마 90분 (10만)",
     isFeatured: true,
     prices: [
-      { time: "60분", price: "90,000원", modalVal: "아로마 60분 (9만)" },
-      { time: "90분", price: "110,000원", modalVal: "아로마 90분 (10만)", isBest: true },
-      { time: "120분", price: "140,000원", modalVal: "아로마 120분 (14만)" },
+      { time: "60분", price: "80,000원", modalVal: "아로마 60분 (8만)" },
+      { time: "90분", price: "100,000원", modalVal: "아로마 90분 (10만)", isBest: true },
+      { time: "120분", price: "130,000원", modalVal: "아로마 120분 (13만)" },
     ],
   },
   {

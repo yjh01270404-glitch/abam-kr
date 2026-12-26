@@ -436,7 +436,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         }}
                       >
                         <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>A. 건식 타이</div>
-                        <div style={{ fontSize: '16px', fontWeight: 900, color: '#fde047', marginTop: '2px' }}>80,000<span style={{ fontSize: '12px' }}>원~</span></div>
+                        <div style={{ fontSize: '16px', fontWeight: 900, color: '#fde047', marginTop: '2px' }}>70,000<span style={{ fontSize: '12px' }}>원~</span></div>
                         <div style={{ fontSize: '10.5px', color: '#64748b' }}>60분/90분/120분</div>
                       </div>
 
@@ -454,8 +454,8 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                       >
                         <div style={{ position: 'absolute', top: '-7px', right: '6px', background: '#eec14b', color: '#080c16', fontSize: '9px', fontWeight: 900, padding: '1px 5px', borderRadius: '4px' }}>BEST</div>
                         <div style={{ fontSize: '11px', color: '#fef08a', fontWeight: 800 }}>B. 힐링 아로마</div>
-                        <div style={{ fontSize: '16px', fontWeight: 900, color: '#fde047', marginTop: '2px' }}>90,000<span style={{ fontSize: '12px' }}>원~</span></div>
-                        <div style={{ fontSize: '10.5px', color: '#cbd5e1' }}>인기 90분 11만</div>
+                        <div style={{ fontSize: '16px', fontWeight: 900, color: '#fde047', marginTop: '2px' }}>80,000<span style={{ fontSize: '12px' }}>원~</span></div>
+                        <div style={{ fontSize: '10.5px', color: '#cbd5e1' }}>인기 90분 10만</div>
                       </div>
 
                       <div
