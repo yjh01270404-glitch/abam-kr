@@ -213,7 +213,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
         description: hub.description,
         url: `https://abam.kr/regions/${hub.slug}`,
         telephone: '010-7590-2239',
-        priceRange: '70,000원 - 140,000원',
+        priceRange: '70,000원 - 160,000원',
         areaServed: hub.districts.map((d) => ({ '@type': 'Place', name: d.name })),
       },
       {
@@ -473,7 +473,7 @@ export default async function RegionHubPage({ params }: { params: Promise<{ regi
             {hub.name} 공식 정찰 요금 &amp; 100% 대면결제 원칙
           </h2>
           <p style={{ fontSize: '13.5px', color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 14px', wordBreak: 'keep-all' }}>
-            아밤(Abam.kr)은 {hub.name} 전역 어디든 추가 출장비·심야할증·선입금 예약금 없이 20~35분 내 1:1 방문 케어를 제공합니다. <strong>A코스(로얄 타이)</strong> 60분 7만 · 90분 9만 · 120분 11만, <strong>B코스(힐링 아로마)</strong> 60분 8만 · 90분 10만 · 120분 13만, <strong>C코스(스페셜 건식타이+아로마)</strong> 90분 12만 · 120분 14만 정찰제입니다.
+            아밤(Abam.kr)은 {hub.name} 전역 어디든 추가 출장비·심야할증·선입금 예약금 없이 20~35분 내 1:1 방문 케어를 제공합니다. <strong>A코스(로얄 타이)</strong> 60분 7만 · 90분 9만 · 120분 12만, <strong>B코스(힐링 아로마)</strong> 60분 8만 · 90분 11만 · 120분 14만, <strong>C코스(스페셜 건식타이+아로마)</strong> 90분 13만 · 120분 16만 정찰제입니다.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
             {[

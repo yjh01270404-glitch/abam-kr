@@ -113,7 +113,7 @@ const COURSES = [
     prices: [
       { time: '60분', price: '70,000원' },
       { time: '90분', price: '90,000원', best: true },
-      { time: '120분', price: '110,000원' },
+      { time: '120분', price: '120,000원' },
     ],
   },
   {
@@ -122,16 +122,16 @@ const COURSES = [
     featured: true,
     prices: [
       { time: '60분', price: '80,000원' },
-      { time: '90분', price: '100,000원', best: true },
-      { time: '120분', price: '130,000원' },
+      { time: '90분', price: '110,000원', best: true },
+      { time: '120분', price: '140,000원' },
     ],
   },
   {
     name: 'C코스 건식타이+힐링아로마',
     desc: '전반 건식 지압으로 속근육을 풀고 후반 따뜻한 아로마 스웨디시로 마무리하는 인기 복합 코스입니다.',
     prices: [
-      { time: '90분', price: '120,000원', best: true },
-      { time: '120분', price: '140,000원' },
+      { time: '90분', price: '130,000원', best: true },
+      { time: '120분', price: '160,000원' },
     ],
   },
 ];
@@ -208,7 +208,7 @@ export default async function SeoulDistrictPage({ params }: Props) {
         ...info.areas.map((a) => ({ '@type': 'AdministrativeArea', name: a })),
         ...info.stations.map((s) => ({ '@type': 'Place', name: `${s} 인근` })),
       ],
-      priceRange: '₩70,000 - ₩140,000',
+      priceRange: '₩70,000 - ₩160,000',
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],

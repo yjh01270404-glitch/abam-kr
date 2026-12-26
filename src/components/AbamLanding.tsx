@@ -57,7 +57,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  const [heroCourse, setHeroCourse] = useState('B코스 · 아로마 90분 (10만)');
+  const [heroCourse, setHeroCourse] = useState('B코스 · 아로마 90분 (11만)');
   const [heroPlaceType, setHeroPlaceType] = useState<'home' | 'hotel'>('home');
   const [heroAddr, setHeroAddr] = useState('');
   const [heroPayType, setHeroPayType] = useState<'현금' | '계좌이체' | '카드'>('현금');
@@ -86,7 +86,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
     );
   };
 
-  const [quickCourse, setQuickCourse] = useState('B코스 · 아로마 90분 (10만)');
+  const [quickCourse, setQuickCourse] = useState('B코스 · 아로마 90분 (11만)');
   const [quickPlaceType, setQuickPlaceType] = useState<'home' | 'hotel'>('home');
   const [quickAddr, setQuickAddr] = useState('');
   const [quickPay, setQuickPay] = useState<'현금' | '계좌이체' | '카드'>('현금');
@@ -119,7 +119,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
   };
 
   const copyBookingSlip = () => {
-    const text = `안녕하세요, 아밤 예약 확정 문의드립니다.\n- 이용 권역: (서울 / 경기 / 인천)\n- 희망 코스: B코스 · 아로마 90분 (10만)\n- 방문 위치: \n- 현장 결제: 현금 (선입금 0원)`;
+    const text = `안녕하세요, 아밤 예약 확정 문의드립니다.\n- 이용 권역: (서울 / 경기 / 인천)\n- 희망 코스: B코스 · 아로마 90분 (11만)\n- 방문 위치: \n- 현장 결제: 현금 (선입금 0원)`;
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(() => {});
     }
@@ -441,7 +441,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                       </div>
 
                       <div
-                        onClick={() => openDirectAbamSms('B코스 · 힐링 아로마 90분 (10만)', undefined, undefined, 'home', '현금', 'form')}
+                        onClick={() => openDirectAbamSms('B코스 · 힐링 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                         style={{
                           background: 'rgba(238, 193, 75, 0.08)',
                           border: '1.5px solid rgba(238, 193, 75, 0.6)',
@@ -455,11 +455,11 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         <div style={{ position: 'absolute', top: '-7px', right: '6px', background: '#eec14b', color: '#080c16', fontSize: '9px', fontWeight: 900, padding: '1px 5px', borderRadius: '4px' }}>BEST</div>
                         <div style={{ fontSize: '11px', color: '#fef08a', fontWeight: 800 }}>B. 힐링 아로마</div>
                         <div style={{ fontSize: '16px', fontWeight: 900, color: '#fde047', marginTop: '2px' }}>80,000<span style={{ fontSize: '12px' }}>원~</span></div>
-                        <div style={{ fontSize: '10.5px', color: '#cbd5e1' }}>인기 90분 10만</div>
+                        <div style={{ fontSize: '10.5px', color: '#cbd5e1' }}>인기 90분 11만</div>
                       </div>
 
                       <div
-                        onClick={() => openDirectAbamSms('C코스 · VIP 스페셜 90분 (12만)', undefined, undefined, 'home', '현금', 'form')}
+                        onClick={() => openDirectAbamSms('C코스 · VIP 스페셜 90분 (13만)', undefined, undefined, 'home', '현금', 'form')}
                         style={{
                           background: '#131b2e',
                           border: '1px solid #1e293b',
@@ -481,7 +481,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                       <button
                         type="button"
                         onClick={() => {
-                          openDirectAbamSms('B코스 · 아로마 90분 (10만)', undefined, undefined, 'home', '현금', 'form');
+                          openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form');
                         }}
                         style={{
                           width: '100%',
@@ -816,13 +816,13 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     </button>
                     <button
                       type="button"
-                      data-abam-course="A코스 · 타이 120분 (11만)"
+                      data-abam-course="A코스 · 타이 120분 (12만)"
                       data-abam-open-modal="true"
-                      onClick={() => openDirectAbamSms('A코스 · 타이 120분 (11만)', undefined, undefined, 'home', '현금', 'form')}
+                      onClick={() => openDirectAbamSms('A코스 · 타이 120분 (12만)', undefined, undefined, 'home', '현금', 'form')}
                       className="abam-price-row cursor-pointer"
                     >
                       <span className="text-[13px] font-semibold text-text-secondary">120분 코스</span>
-                      <span className="text-[17px] font-bold text-text-primary">₩110,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
+                      <span className="text-[17px] font-bold text-text-primary">₩120,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
                     </button>
                   </div>
 
@@ -903,26 +903,26 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     </button>
                     <button
                       type="button"
-                      data-abam-course="B코스 · 아로마 90분 (10만)"
+                      data-abam-course="B코스 · 아로마 90분 (11만)"
                       data-abam-open-modal="true"
-                      onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (10만)', undefined, undefined, 'home', '현금', 'form')}
+                      onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                       className="abam-price-row highlight cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <span className="text-[13px] font-semibold text-primary font-bold">90분 코스</span>
                         <span className="px-1.5 py-0.5 rounded bg-primary text-[#080C16] text-[10px] font-extrabold">BEST</span>
                       </div>
-                      <span className="text-[17px] font-bold text-primary">₩100,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
+                      <span className="text-[17px] font-bold text-primary">₩110,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
                     </button>
                     <button
                       type="button"
-                      data-abam-course="B코스 · 아로마 120분 (13만)"
+                      data-abam-course="B코스 · 아로마 120분 (14만)"
                       data-abam-open-modal="true"
-                      onClick={() => openDirectAbamSms('B코스 · 아로마 120분 (13만)', undefined, undefined, 'home', '현금', 'form')}
+                      onClick={() => openDirectAbamSms('B코스 · 아로마 120분 (14만)', undefined, undefined, 'home', '현금', 'form')}
                       className="abam-price-row cursor-pointer"
                     >
                       <span className="text-[13px] font-semibold text-text-secondary">120분 코스</span>
-                      <span className="text-[17px] font-bold text-text-primary">₩130,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
+                      <span className="text-[17px] font-bold text-text-primary">₩140,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
                     </button>
                   </div>
 
@@ -945,9 +945,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                 <button
                   type="button"
-                  data-abam-course="B코스 · 아로마 90분 (10만)"
+                  data-abam-course="B코스 · 아로마 90분 (11만)"
                   data-abam-open-modal="true"
-                  onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (10만)', undefined, undefined, 'home', '현금', 'form')}
+                  onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                   className="abam-course-btn-featured cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[18px]">chat</span>
@@ -989,29 +989,29 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   <div className="space-y-3 mb-8">
                     <button
                       type="button"
-                      data-abam-course="C코스 · 스페셜 90분 (12만)"
+                      data-abam-course="C코스 · 스페셜 90분 (13만)"
                       data-abam-open-modal="true"
-                      onClick={() => openDirectAbamSms('C코스 · 스페셜 90분 (12만)', undefined, undefined, 'home', '현금', 'form')}
+                      onClick={() => openDirectAbamSms('C코스 · 스페셜 90분 (13만)', undefined, undefined, 'home', '현금', 'form')}
                       className="abam-price-row highlight cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <span className="text-[13px] font-semibold text-text-secondary">90분 코스</span>
                         <span className="px-1.5 py-0.5 rounded bg-[#818CF8]/20 text-[#818CF8] text-[10px] font-bold">인기 추천</span>
                       </div>
-                      <span className="text-[17px] font-bold text-[#818CF8]">₩120,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
+                      <span className="text-[17px] font-bold text-[#818CF8]">₩130,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
                     </button>
                     <button
                       type="button"
-                      data-abam-course="C코스 · 스페셜 120분 (14만)"
+                      data-abam-course="C코스 · 스페셜 120분 (16만)"
                       data-abam-open-modal="true"
-                      onClick={() => openDirectAbamSms('C코스 · 스페셜 120분 (14만)', undefined, undefined, 'home', '현금', 'form')}
+                      onClick={() => openDirectAbamSms('C코스 · 스페셜 120분 (16만)', undefined, undefined, 'home', '현금', 'form')}
                       className="abam-price-row cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <span className="text-[13px] font-semibold text-text-secondary">120분 코스</span>
                         <span className="px-1.5 py-0.5 rounded bg-[#818CF8]/20 text-[#818CF8] text-[10px] font-bold">VIP</span>
                       </div>
-                      <span className="text-[17px] font-bold text-text-primary">₩140,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
+                      <span className="text-[17px] font-bold text-text-primary">₩160,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
                     </button>
                     <div className="text-[11.5px] text-[#A5B4FC] font-medium text-center py-1.5 px-2 bg-[#1e293b]/60 rounded-lg border border-[#818CF8]/30">
                       ※ 건식 지압과 아로마의 최상의 밸런스 풀케어를 위해 90분·120분으로만 정성껏 모십니다. (1시간 코스 제외)
@@ -1037,7 +1037,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                 <button
                   type="button"
-                  onClick={() => openDirectAbamSms('C코스 90분 (12만)')}
+                  onClick={() => openDirectAbamSms('C코스 90분 (13만)')}
                   className="abam-course-btn-gold"
                 >
                   <span className="material-symbols-outlined text-[18px]">chat</span>
@@ -1061,7 +1061,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'center' }}>
                   <button
                     type="button"
-                    onClick={() => openDirectAbamSms('B코스 90분 (10만)')}
+                    onClick={() => openDirectAbamSms('B코스 90분 (11만)')}
                     style={{
                       padding: '9px 14px',
                       borderRadius: '9px',
@@ -1544,7 +1544,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         <span style={{ color: '#fde047', fontWeight: 800 }}>서울·경기·인천 전용</span>
                       </div>
                       <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '2px' }}>
-                        최종 결제 금액: <strong style={{ color: '#fde047' }}>타이 7만 / 아로마 8만 / 스페셜 12만</strong> (추가비용 0원)
+                        최종 결제 금액: <strong style={{ color: '#fde047' }}>타이 7만 / 아로마 8만 / 스페셜 13만</strong> (추가비용 0원)
                       </div>
                     </div>
                   </form>
@@ -2104,7 +2104,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
               <div className="w-full max-w-md flex flex-col gap-2.5">
                 <button
                   type="button"
-                  onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (10만)', undefined, undefined, 'home', '현금', 'form')}
+                  onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                   className="abam-hero-btn-sms w-full"
                   style={{ height: '46px', fontSize: '14.5px' }}
                 >
@@ -2246,7 +2246,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <button
                     type="button"
-                    onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (10만)', undefined, undefined, 'home', '현금', 'form')}
+                    onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                     className="abam-footer-btn-sms"
                     style={{ height: '42px', fontSize: '13.5px', width: '100%', cursor: 'pointer' }}
                   >
