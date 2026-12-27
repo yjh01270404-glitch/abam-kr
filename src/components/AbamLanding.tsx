@@ -316,7 +316,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
             gap: '6px',
             textDecoration: 'none',
             color: '#ffffff',
-            fontSize: '12px',
+            fontSize: 'clamp(10.5px, 2.8vw, 12px)',
             fontWeight: 800,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
@@ -330,7 +330,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
           {scheduleState.isOpen ? (
             <>
               <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#34d399', boxShadow: '0 0 6px #34d399', flexShrink: 0 }}></span>
-              <span><strong style={{ color: '#6ee7b7' }}>{scheduleState.isLateNight ? '🌙 심야 즉시 배차 가동 중 (새벽 05시까지)' : '실시간 영업중 (19:00~05:00)'}</strong> · 평균 25~35분 내 신속 도착 · 100% 대면결제</span>
+              <span><strong style={{ color: '#6ee7b7' }}>{scheduleState.isLateNight ? '🌙 심야 배차 가동 중 (05시까지)' : '실시간 영업중 (19:00~05:00)'}</strong> · 25~35분 도착 · 100% 대면결제</span>
             </>
           ) : (
             <>

@@ -26,80 +26,57 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
         background: isGreen
           ? 'linear-gradient(90deg, #032014 0%, #064e3b 50%, #032014 100%)'
           : 'linear-gradient(90deg, #1f0707 0%, #3a0d0d 50%, #1f0707 100%)',
-        borderBottom: isGreen ? '2px solid #34d399' : '2px solid #ef4444',
-        padding: '10px 16px',
+        borderBottom: isGreen ? '1px solid rgba(52,211,153,0.45)' : '1px solid rgba(239,68,68,0.45)',
+        padding: '0 10px',
+        height: '28px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         textAlign: 'center',
-        boxShadow: isGreen
-          ? '0 4px 20px rgba(16,185,129,0.28)'
-          : '0 4px 20px rgba(239,68,68,0.25)',
         position: 'relative',
         zIndex: 40,
       }}
     >
-      <div
-        className="abam-sub-banner-inner"
+      <button
+        type="button"
+        data-abam-open-modal="true"
+        data-abam-region={hubName}
         style={{
-          maxWidth: '1180px',
-          margin: '0 auto',
-          display: 'flex',
-          flexWrap: 'wrap',
+          display: 'inline-flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px',
-          fontSize: '13px',
+          justifyContent: 'center',
+          gap: '6px',
+          background: 'transparent',
+          border: 'none',
+          padding: 0,
+          cursor: 'pointer',
+          color: '#ffffff',
+          fontSize: 'clamp(10.5px, 2.8vw, 12px)',
+          fontWeight: 800,
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          maxWidth: '100%',
+          lineHeight: 1,
+          letterSpacing: '-0.2px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', textAlign: 'left', flexWrap: 'wrap' }}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '3px 8px',
-              borderRadius: '999px',
-              background: isGreen ? '#10b981' : '#ef4444',
-              color: isGreen ? '#09111f' : '#ffffff',
-              fontWeight: 900,
-              fontSize: '11px',
-            }}
-          >
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ffffff' }}></span>
-            {isOpen ? '실시간 영업중' : '영업 종료'}
-          </span>
-          <span style={{ color: '#ffffff', fontWeight: 800, fontSize: '13px' }}>
-            {isOpen ? (
-              <>
-                🟢 <strong style={{ color: '#6ee7b7' }}>{hubName} 지금 즉시 이용 가능</strong> (출장비 0원 · 25~35분 신속 도착)
-              </>
-            ) : (
-              <>
-                🔴 <strong style={{ color: '#fca5a5' }}>지금은 영업시간이 아닙니다 · 매일 19:00 ~ 05:00</strong>
-              </>
-            )}
-          </span>
-        </div>
-        <button
-          type="button"
-          data-abam-open-modal="true"
-          data-abam-region={hubName}
-          style={{
-            color: isGreen ? '#022c22' : '#080c16',
-            fontSize: '11.5px',
-            fontWeight: 900,
-            background: isGreen
-              ? 'linear-gradient(135deg, #34d399 0%, #10b981 100%)'
-              : 'linear-gradient(135deg, #fde047 0%, #f59e0b 100%)',
-            padding: '5px 11px',
-            borderRadius: '7px',
-            border: 'none',
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
-          }}
-        >
-          💬 문자·전화 문의 →
-        </button>
-      </div>
+        {isOpen ? (
+          <>
+            <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#34d399', boxShadow: '0 0 6px #34d399', flexShrink: 0 }}></span>
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <strong style={{ color: '#6ee7b7' }}>실시간 영업중 (19:00~05:00)</strong> · {hubName} 25~35분 도착 · 100% 대면결제
+            </span>
+          </>
+        ) : (
+          <>
+            <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#ef4444', boxShadow: '0 0 6px #ef4444', flexShrink: 0 }}></span>
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <strong style={{ color: '#fca5a5' }}>지금은 영업시간이 아닙니다 · 매일 19:00 ~ 05:00</strong>
+            </span>
+          </>
+        )}
+      </button>
     </aside>
   );
 }
