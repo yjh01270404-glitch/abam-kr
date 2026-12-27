@@ -3,7 +3,6 @@ name: Deploy Parasite SEO to GitHub Pages
 on:
   push:
     branches:
-      - master
       - gh-pages
   workflow_dispatch:
 

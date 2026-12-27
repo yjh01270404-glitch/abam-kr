@@ -868,7 +868,7 @@ export function generateUniqueSeoSections(keyword: string): UniqueSeoSections {
       dispatchHighlightTitle: `${d.gu} 거점별 실시간 출발 동선 및 평균 도착 시간 (${d.eta})`,
       dispatchBullets,
       courseMatchTitle: `${d.gu} 고객 선호도 기반 ${kw} 추천 코스 가이드`,
-      courseMatchText: `${mainStations} 및 ${subAreas} 일대 고객님들께서는 ${d.note} 특성상 장시간 긴장으로 뭉친 목·어깨·허리를 풀어주는 '타이(60분 7만 원 / 90분 9만 원 / 120분 11만 원)', 숙면과 순환 케어에 적합한 '아로마(60분 8만 원 / 90분 10만 원 / 120분 13만 원)', 지압과 오일을 결합한 '스페셜(90분 13만 원 / 120분 16만 원)'을 가장 많이 선택하십니다. ${d.stay} 환경에서도 1회용 위생 시트와 수용성 천연 오일을 지참해 쾌적하게 진행합니다.`,
+      courseMatchText: `${mainStations} 및 ${subAreas} 일대 고객님들께서는 ${d.note} 특성상 장시간 긴장으로 뭉친 목·어깨·허리를 풀어주는 '타이(60분 7만 원 / 90분 9만 원 / 120분 12만 원)', 숙면과 순환 케어에 적합한 '아로마(60분 8만 원 / 90분 11만 원 / 120분 14만 원)', 지압과 오일을 결합한 '스페셜(90분 13만 원 / 120분 16만 원)'을 가장 많이 선택하십니다. ${d.stay} 환경에서도 1회용 위생 시트와 수용성 천연 오일을 지참해 쾌적하게 진행합니다.`,
       accessChecklistTitle: `${d.gu} 자택 · 호텔 방문 시 원활한 입실을 위한 체크포인트`,
       accessChecklist,
       landmarks: d.local?.landmarks,
