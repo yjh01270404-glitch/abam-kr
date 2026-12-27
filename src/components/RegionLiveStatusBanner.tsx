@@ -27,8 +27,8 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
           ? 'linear-gradient(90deg, #032014 0%, #064e3b 50%, #032014 100%)'
           : 'linear-gradient(90deg, #1f0707 0%, #3a0d0d 50%, #1f0707 100%)',
         borderBottom: isGreen ? '1px solid rgba(52,211,153,0.45)' : '1px solid rgba(239,68,68,0.45)',
-        padding: '0 10px',
-        height: '28px',
+        padding: '7px 10px',
+        minHeight: '34px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -65,7 +65,7 @@ export default function RegionLiveStatusBanner({ hubName }: { hubName: string })
           <>
             <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: '#34d399', boxShadow: '0 0 6px #34d399', flexShrink: 0 }}></span>
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              <strong style={{ color: '#6ee7b7' }}>실시간 영업중 (19:00~05:00)</strong> · {hubName} 25~35분 도착 · 100% 대면결제
+              <strong style={{ color: '#6ee7b7' }}>실시간 영업중 (19:00~05:00)</strong> · 25~35분 도착 · 100% 대면결제
             </span>
           </>
         ) : (
