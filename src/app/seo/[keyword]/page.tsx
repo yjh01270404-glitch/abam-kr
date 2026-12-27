@@ -4,6 +4,7 @@ import { permanentRedirect } from "next/navigation";
 import AbamBrandLogo from "../../../components/AbamBrandLogo";
 import AbamBottomBookingBar from "../../../components/AbamBottomBookingBar";
 import RegionLiveStatusBanner from "../../../components/RegionLiveStatusBanner";
+import AbamHeroMenuBoard from "../../../components/AbamHeroMenuBoard";
 import {
   INDEXABLE_KEYWORDS,
   generateSeoPageData,
@@ -388,10 +389,7 @@ export default async function SeoLandingPage({ params }: Props) {
             </div>
 
             <div style={{ padding: "12px 16px", background: "#0f1626", borderTop: "1px solid #1e293b", display: "flex", flexDirection: "column", gap: "10px" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center", justifyContent: "space-between", fontSize: "12px", color: "#fde047", fontWeight: 800 }}>
-                <span>💰 타이 7만~ · 아로마 8만~ · 스페셜 13만~</span>
-                <span style={{ color: "#34d399" }}>⚡ {district ? `${district.eta} 도착` : "25~35분 도착"}</span>
-              </div>
+              <AbamHeroMenuBoard />
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
                 <button
                   type="button"

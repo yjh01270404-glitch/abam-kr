@@ -7,6 +7,7 @@ import { type LandingContent } from '../lib/landing-content';
 import { fireAbamConversion } from '../lib/ads-config';
 import AbamBottomBookingBar, { openDirectAbamSms } from './AbamBottomBookingBar';
 import AbamCourseDropdown from './AbamCourseDropdown';
+import AbamHeroMenuBoard from './AbamHeroMenuBoard';
 
 export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaLinks?: string[] }) {
   const cleanPhone = c.contact.phone.replace(/[^0-9]/g, '') || '01075902239';
@@ -423,108 +424,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     }}
                   >
                     {/* 한눈에 확 들어오는 고대비 코스 & 정찰가 메뉴판 (크림·네이비·골드) */}
-                    <div
-                      style={{
-                        marginBottom: '16px',
-                        background: 'linear-gradient(180deg, #FFFDF7 0%, #FAF3E0 100%)',
-                        border: '2px solid #EEC14B',
-                        borderRadius: '16px',
-                        padding: '14px 12px',
-                        boxShadow: '0 14px 34px rgba(0, 0, 0, 0.55)',
-                      }}
-                    >
-                      {/* 상단 네이비 타이틀 배너 */}
-                      <div
-                        style={{
-                          background: '#0F172A',
-                          border: '1.5px solid #EEC14B',
-                          borderRadius: '10px',
-                          padding: '8px 12px',
-                          marginBottom: '10px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: '8px',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span style={{ fontSize: '13.5px', fontWeight: 900, color: '#EEC14B', letterSpacing: '0.03em' }}>코스 &amp; 요금 메뉴판</span>
-                        </div>
-                        <span style={{ fontSize: '11px', fontWeight: 900, color: '#0F172A', background: '#EEC14B', padding: '2px 8px', borderRadius: '999px' }}>
-                          예약금 0원 · 100% 대면결제
-                        </span>
-                      </div>
-
-                      {/* 3개 코스 한눈에 구분되는 카드 */}
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px', marginBottom: '10px' }}>
-                        <div style={{ background: '#FFFFFF', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '8px 4px', textAlign: 'center' }}>
-                          <div style={{ fontSize: '13px', fontWeight: 900, color: '#0F172A' }}>① 타이</div>
-                          <div style={{ fontSize: '10.5px', color: '#475569', fontWeight: 700, lineHeight: 1.35, marginTop: '3px', wordBreak: 'keep-all' }}>건식 지압<br />오일 X</div>
-                        </div>
-                        <div style={{ background: '#F5F3FF', border: '2px solid #7C3AED', borderRadius: '10px', padding: '8px 4px', textAlign: 'center', position: 'relative' }}>
-                          <span style={{ position: 'absolute', top: '-8px', right: '6px', background: '#7C3AED', color: '#FFFFFF', fontSize: '9px', fontWeight: 900, padding: '1px 6px', borderRadius: '4px' }}>인기</span>
-                          <div style={{ fontSize: '13px', fontWeight: 900, color: '#4C1D95' }}>② 아로마</div>
-                          <div style={{ fontSize: '10.5px', color: '#5B21B6', fontWeight: 700, lineHeight: 1.35, marginTop: '3px', wordBreak: 'keep-all' }}>천연 오일<br />부드러운 케어</div>
-                        </div>
-                        <div style={{ background: '#FFFBEB', border: '1.5px solid #D97706', borderRadius: '10px', padding: '8px 4px', textAlign: 'center' }}>
-                          <div style={{ fontSize: '13px', fontWeight: 900, color: '#92400E' }}>③ 스페셜</div>
-                          <div style={{ fontSize: '10.5px', color: '#B45309', fontWeight: 700, lineHeight: 1.35, marginTop: '3px', wordBreak: 'keep-all' }}>타이 + 아로마<br />복합 케어</div>
-                        </div>
-                      </div>
-
-                      {/* 선명한 경계선 + 큰 글씨 정찰가 메뉴 테이블 */}
-                      <div style={{ borderRadius: '10px', overflow: 'hidden', border: '1.5px solid #0F172A', background: '#FFFFFF' }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', textAlign: 'center' }}>
-                          <thead>
-                            <tr style={{ background: '#0F172A' }}>
-                              <th style={{ padding: '8px 4px', fontSize: '12px', fontWeight: 900, color: '#EEC14B', width: '22%', borderRight: '1px solid #334155' }}>코스</th>
-                              <th style={{ padding: '8px 4px', fontSize: '12px', fontWeight: 900, color: '#FFFFFF', width: '26%', borderRight: '1px solid #334155' }}>60분</th>
-                              <th style={{ padding: '8px 4px', fontSize: '12px', fontWeight: 900, color: '#FFFFFF', width: '26%', borderRight: '1px solid #334155' }}>90분</th>
-                              <th style={{ padding: '8px 4px', fontSize: '12px', fontWeight: 900, color: '#FFFFFF', width: '26%' }}>120분</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr style={{ background: '#FFFFFF', borderBottom: '1px solid #CBD5E1' }}>
-                              <td style={{ padding: '9px 4px', fontSize: '13px', fontWeight: 900, color: '#0F172A', borderRight: '1px solid #CBD5E1' }}>타이</td>
-                              <td style={{ padding: '2px', borderRight: '1px solid #CBD5E1' }}>
-                                <button type="button" onClick={() => openDirectAbamSms('A코스 · 건식 타이 60분 (7만)', undefined, undefined, 'home', '현금', 'form')} style={{ width: '100%', background: 'transparent', border: 'none', color: '#0F172A', fontSize: '13.5px', fontWeight: 900, padding: '7px 2px', cursor: 'pointer' }}>70,000원</button>
-                              </td>
-                              <td style={{ padding: '2px', borderRight: '1px solid #CBD5E1' }}>
-                                <button type="button" onClick={() => openDirectAbamSms('A코스 · 건식 타이 90분 (9만)', undefined, undefined, 'home', '현금', 'form')} style={{ width: '100%', background: 'transparent', border: 'none', color: '#0F172A', fontSize: '13.5px', fontWeight: 900, padding: '7px 2px', cursor: 'pointer' }}>90,000원</button>
-                              </td>
-                              <td style={{ padding: '2px' }}>
-                                <button type="button" onClick={() => openDirectAbamSms('A코스 · 건식 타이 120분 (12만)', undefined, undefined, 'home', '현금', 'form')} style={{ width: '100%', background: 'transparent', border: 'none', color: '#0F172A', fontSize: '13.5px', fontWeight: 900, padding: '7px 2px', cursor: 'pointer' }}>120,000원</button>
-                              </td>
-                            </tr>
-                            <tr style={{ background: '#EDE9FE', borderBottom: '1px solid #CBD5E1' }}>
-                              <td style={{ padding: '9px 4px', fontSize: '13px', fontWeight: 900, color: '#4C1D95', borderRight: '1px solid #CBD5E1' }}>아로마</td>
-                              <td style={{ padding: '2px', borderRight: '1px solid #CBD5E1' }}>
-                                <button type="button" onClick={() => openDirectAbamSms('B코스 · 힐링 아로마 60분 (8만)', undefined, undefined, 'home', '현금', 'form')} style={{ width: '100%', background: 'transparent', border: 'none', color: '#3B0764', fontSize: '13.5px', fontWeight: 900, padding: '7px 2px', cursor: 'pointer' }}>80,000원</button>
-                              </td>
-                              <td style={{ padding: '2px', borderRight: '1px solid #CBD5E1' }}>
-                                <button type="button" onClick={() => openDirectAbamSms('B코스 · 힐링 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')} style={{ width: '100%', background: 'transparent', border: 'none', color: '#3B0764', fontSize: '13.5px', fontWeight: 900, padding: '7px 2px', cursor: 'pointer' }}>110,000원</button>
-                              </td>
-                              <td style={{ padding: '2px' }}>
-                                <button type="button" onClick={() => openDirectAbamSms('B코스 · 힐링 아로마 120분 (14만)', undefined, undefined, 'home', '현금', 'form')} style={{ width: '100%', background: 'transparent', border: 'none', color: '#3B0764', fontSize: '13.5px', fontWeight: 900, padding: '7px 2px', cursor: 'pointer' }}>140,000원</button>
-                              </td>
-                            </tr>
-                            <tr style={{ background: '#FFFBEB' }}>
-                              <td style={{ padding: '9px 4px', fontSize: '13px', fontWeight: 900, color: '#92400E', borderRight: '1px solid #CBD5E1' }}>스페셜</td>
-                              <td style={{ padding: '9px 4px', fontSize: '13px', fontWeight: 800, color: '#94A3B8', borderRight: '1px solid #CBD5E1' }}>—</td>
-                              <td style={{ padding: '2px', borderRight: '1px solid #CBD5E1' }}>
-                                <button type="button" onClick={() => openDirectAbamSms('C코스 · 스페셜 90분 (13만)', undefined, undefined, 'home', '현금', 'form')} style={{ width: '100%', background: 'transparent', border: 'none', color: '#92400E', fontSize: '13.5px', fontWeight: 900, padding: '7px 2px', cursor: 'pointer' }}>130,000원</button>
-                              </td>
-                              <td style={{ padding: '2px' }}>
-                                <button type="button" onClick={() => openDirectAbamSms('C코스 · 스페셜 120분 (16만)', undefined, undefined, 'home', '현금', 'form')} style={{ width: '100%', background: 'transparent', border: 'none', color: '#92400E', fontSize: '13.5px', fontWeight: 900, padding: '7px 2px', cursor: 'pointer' }}>160,000원</button>
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                      <div style={{ fontSize: '11px', color: '#475569', fontWeight: 700, textAlign: 'center', marginTop: '7px' }}>
-                        ▲ 원하시는 가격을 누르면 해당 코스로 바로 문자 예약 연결
-                      </div>
-                    </div>
+                    <AbamHeroMenuBoard
+                      onSelectCourse={(label) => openDirectAbamSms(label, undefined, undefined, 'home', '현금', 'form')}
+                    />
 
                     {/* 핵심 메인 액션 2개 (문자 → 전화 순서 통일) */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
