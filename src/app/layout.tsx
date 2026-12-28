@@ -89,10 +89,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon.png', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/favicon.png', type: 'image/png', sizes: '96x96' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
     ],
-    shortcut: '/favicon.png',
+    shortcut: '/favicon.ico',
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
@@ -156,14 +158,31 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              '@id': 'https://abam.kr/#website',
-              name: '아름다운밤 홈타이',
-              alternateName: ['아밤 홈타이', '아밤', 'Abam.kr'],
-              url: 'https://abam.kr/',
-            }),
+            __html: JSON.stringify([
+              {
+                '@context': 'https://schema.org',
+                '@type': 'WebSite',
+                '@id': 'https://abam.kr/#website',
+                name: '아름다운밤 홈타이',
+                alternateName: ['아밤 홈타이', '아밤', 'Abam.kr'],
+                url: 'https://abam.kr/',
+                publisher: { '@id': 'https://abam.kr/#organization' },
+              },
+              {
+                '@context': 'https://schema.org',
+                '@type': 'Organization',
+                '@id': 'https://abam.kr/#organization',
+                name: '아름다운밤 홈타이',
+                alternateName: ['아밤 홈타이', '아밤', 'Abam.kr'],
+                url: 'https://abam.kr/',
+                logo: {
+                  '@type': 'ImageObject',
+                  url: 'https://abam.kr/icon-192.png',
+                  width: 192,
+                  height: 192,
+                },
+              },
+            ]),
           }}
         />
 
