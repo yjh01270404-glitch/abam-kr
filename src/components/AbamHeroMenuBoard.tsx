@@ -87,12 +87,12 @@ export default function AbamHeroMenuBoard({ onSelectCourse }: AbamHeroMenuBoardP
           </div>
         </div>
         <div style={{ background: '#F5F3FF', border: '2px solid #7C3AED', borderRadius: '10px', padding: '8px 4px', textAlign: 'center', position: 'relative' }}>
-          <span style={{ position: 'absolute', top: '-8px', right: '6px', background: '#7C3AED', color: '#FFFFFF', fontSize: '9px', fontWeight: 900, padding: '1px 6px', borderRadius: '4px' }}>
-            인기
+          <span style={{ position: 'absolute', top: '-8px', right: '4px', background: 'linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%)', color: '#FFFFFF', fontSize: '9px', fontWeight: 900, padding: '1px 6px', borderRadius: '4px', boxShadow: '0 2px 6px rgba(124, 58, 237, 0.4)' }}>
+            ★ 강력추천
           </span>
           <div style={{ fontSize: '13px', fontWeight: 900, color: '#4C1D95' }}>② 아로마</div>
           <div style={{ fontSize: '10.5px', color: '#5B21B6', fontWeight: 700, lineHeight: 1.35, marginTop: '3px', wordBreak: 'keep-all' }}>
-            천연 오일<br />부드러운 케어
+            천연 오일<br />90분 11만 추천
           </div>
         </div>
         <div style={{ background: '#FFFBEB', border: '1.5px solid #D97706', borderRadius: '10px', padding: '8px 4px', textAlign: 'center' }}>
@@ -119,31 +119,59 @@ export default function AbamHeroMenuBoard({ onSelectCourse }: AbamHeroMenuBoardP
                 <td style={{ padding: '9px 4px', fontSize: '13px', fontWeight: 900, color: row.nameColor, borderRight: '1px solid #CBD5E1' }}>
                   {row.name}
                 </td>
-                {row.cells.map((cell, idx) => (
-                  <td key={idx} style={{ padding: cell ? '2px' : '9px 4px', borderRight: idx < 2 ? '1px solid #CBD5E1' : 'none', fontSize: '13px', fontWeight: 800, color: '#94A3B8' }}>
-                    {cell ? (
-                      <button
-                        type="button"
-                        data-abam-open-modal={onSelectCourse ? undefined : 'true'}
-                        onClick={onSelectCourse ? () => onSelectCourse(cell.label) : undefined}
-                        style={{
-                          width: '100%',
-                          background: 'transparent',
-                          border: 'none',
-                          color: row.priceColor,
-                          fontSize: '13.5px',
-                          fontWeight: 900,
-                          padding: '7px 2px',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {cell.price}
-                      </button>
-                    ) : (
-                      '—'
-                    )}
-                  </td>
-                ))}
+                {row.cells.map((cell, idx) => {
+                  const isFeaturedCell = row.name === '아로마' && idx === 1;
+                  return (
+                    <td
+                      key={idx}
+                      style={{
+                        padding: isFeaturedCell ? '2px' : cell ? '2px' : '9px 4px',
+                        borderRight: isFeaturedCell ? '2.5px solid #6D28D9' : idx < 2 ? '1px solid #CBD5E1' : 'none',
+                        borderLeft: isFeaturedCell ? '2.5px solid #6D28D9' : undefined,
+                        borderTop: isFeaturedCell ? '2.5px solid #6D28D9' : undefined,
+                        borderBottom: isFeaturedCell ? '2.5px solid #6D28D9' : undefined,
+                        background: isFeaturedCell ? 'linear-gradient(180deg, #F5F3FF 0%, #DDD6FE 100%)' : undefined,
+                        boxShadow: isFeaturedCell ? 'inset 0 0 0 1px #FFFFFF' : undefined,
+                        fontSize: '13px',
+                        fontWeight: 800,
+                        color: '#94A3B8',
+                      }}
+                    >
+                      {cell ? (
+                        <button
+                          type="button"
+                          data-abam-open-modal={onSelectCourse ? undefined : 'true'}
+                          onClick={onSelectCourse ? () => onSelectCourse(cell.label) : undefined}
+                          style={{
+                            width: '100%',
+                            background: 'transparent',
+                            border: 'none',
+                            color: isFeaturedCell ? '#4C1D95' : row.priceColor,
+                            fontSize: isFeaturedCell ? '13.5px' : '13.5px',
+                            fontWeight: 900,
+                            padding: isFeaturedCell ? '4px 2px' : '7px 2px',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '2px',
+                            lineHeight: 1.15,
+                          }}
+                        >
+                          {isFeaturedCell && (
+                            <span style={{ fontSize: '9px', fontWeight: 900, color: '#FFFFFF', background: '#6D28D9', padding: '1px 5px', borderRadius: '4px', letterSpacing: '-0.02em' }}>
+                              ★ 강력추천
+                            </span>
+                          )}
+                          <span>{cell.price}</span>
+                        </button>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>

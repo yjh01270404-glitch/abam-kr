@@ -860,10 +860,15 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                       data-abam-open-modal="true"
                       onClick={() => openDirectAbamSms('B코스 · 아로마 90분 (11만)', undefined, undefined, 'home', '현금', 'form')}
                       className="abam-price-row highlight cursor-pointer"
+                      style={{
+                        border: '2px solid #EEC14B',
+                        background: 'rgba(238, 193, 75, 0.15)',
+                        boxShadow: '0 4px 16px rgba(238, 193, 75, 0.25)',
+                      }}
                     >
                       <div className="flex items-center gap-2">
                         <span className="text-[13px] font-semibold text-primary font-bold">90분 코스</span>
-                        <span className="px-1.5 py-0.5 rounded bg-primary text-[#080C16] text-[10px] font-extrabold">BEST</span>
+                        <span className="px-2 py-0.5 rounded bg-primary text-[#080C16] text-[10px] font-extrabold">★ 강력추천</span>
                       </div>
                       <span className="text-[17px] font-bold text-primary">₩110,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
                     </button>
