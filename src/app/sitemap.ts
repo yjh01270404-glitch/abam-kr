@@ -7,7 +7,6 @@ const LAST_MODIFIED = new Date('2026-12-28T02:40:00+09:00');
 // 크롤링 예산 분산 방지: 구글 색인이 안정될 때까지 핵심 거점 28개 URL에만 사이트맵 집중
 const CORE_PAGES: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/`,                         lastModified: LAST_MODIFIED, changeFrequency: 'weekly', priority: 1.0 },
-  { url: `${BASE_URL}/gangnam`,                  lastModified: LAST_MODIFIED, changeFrequency: 'weekly', priority: 1.0 },
   { url: `${BASE_URL}/regions/seoul`,           lastModified: LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.95 },
   { url: `${BASE_URL}/regions/gyeonggi-south`,  lastModified: LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.95 },
   { url: `${BASE_URL}/regions/gyeonggi-north`,  lastModified: LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.95 },
