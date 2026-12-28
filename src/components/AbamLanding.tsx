@@ -756,16 +756,16 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                     </button>
                     <button
                       type="button"
-                      data-abam-course="A코스 · 타이 90분 (9만)"
+                      data-abam-course="A코스 · 타이 90분 (10만)"
                       data-abam-open-modal="true"
-                      onClick={() => openDirectAbamSms('A코스 · 타이 90분 (9만)', undefined, undefined, 'home', '현금', 'form')}
+                      onClick={() => openDirectAbamSms('A코스 · 타이 90분 (10만)', undefined, undefined, 'home', '현금', 'form')}
                       className="abam-price-row highlight cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <span className="text-[13px] font-semibold text-text-secondary">90분 코스</span>
                         <span className="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-bold">추천</span>
                       </div>
-                      <span className="text-[17px] font-bold text-primary">₩90,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
+                      <span className="text-[17px] font-bold text-primary">₩100,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
                     </button>
                     <button
                       type="button"
@@ -798,9 +798,9 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
 
                 <button
                   type="button"
-                  data-abam-course="A코스 · 타이 90분 (9만)"
+                  data-abam-course="A코스 · 타이 90분 (10만)"
                   data-abam-open-modal="true"
-                  onClick={() => openDirectAbamSms('A코스 · 타이 90분 (9만)', undefined, undefined, 'home', '현금', 'form')}
+                  onClick={() => openDirectAbamSms('A코스 · 타이 90분 (10만)', undefined, undefined, 'home', '현금', 'form')}
                   className="abam-course-btn-gold cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[18px]">chat</span>

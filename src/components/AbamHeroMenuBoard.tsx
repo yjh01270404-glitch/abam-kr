@@ -15,7 +15,7 @@ const MENU_ROWS = [
     borderBottom: '1px solid #CBD5E1',
     cells: [
       { price: '70,000원', label: 'A코스 · 건식 타이 60분 (7만)' },
-      { price: '90,000원', label: 'A코스 · 건식 타이 90분 (9만)' },
+      { price: '100,000원', label: 'A코스 · 건식 타이 90분 (10만)' },
       { price: '120,000원', label: 'A코스 · 건식 타이 120분 (12만)' },
     ],
   },

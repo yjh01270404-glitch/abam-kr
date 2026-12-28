@@ -103,7 +103,7 @@ const COURSES = [
     defaultCourse: "타이 60분 (7만)",
     prices: [
       { time: "60분", price: "70,000원", modalVal: "타이 60분 (7만)" },
-      { time: "90분", price: "90,000원", modalVal: "타이 90분 (9만)", isBest: true },
+      { time: "90분", price: "100,000원", modalVal: "타이 90분 (10만)", isBest: true },
       { time: "120분", price: "120,000원", modalVal: "타이 120분 (12만)" },
     ],
   },

@@ -112,7 +112,7 @@ const COURSES = [
     desc: '오일 없는 깊은 압의 전신 지압과 스트레칭으로 뭉친 어깨·허리 피로를 시원하게 이완합니다.',
     prices: [
       { time: '60분', price: '70,000원' },
-      { time: '90분', price: '90,000원', best: true },
+      { time: '90분', price: '100,000원', best: true },
       { time: '120분', price: '120,000원' },
     ],
   },

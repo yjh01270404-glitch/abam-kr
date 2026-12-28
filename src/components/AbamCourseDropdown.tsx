@@ -29,7 +29,7 @@ export const ABAM_COURSE_CATEGORIES: AbamCourseCategory[] = [
     color: '#38bdf8',
     options: [
       { label: 'A코스 60분', duration: '60분', desc: '', price: '70,000원', tag: '', value: 'A코스 · 타이 60분 (7만)' },
-      { label: 'A코스 90분', duration: '90분', desc: '', price: '90,000원', tag: '추천', value: 'A코스 · 타이 90분 (9만)' },
+      { label: 'A코스 90분', duration: '90분', desc: '', price: '100,000원', tag: '추천', value: 'A코스 · 타이 90분 (10만)' },
       { label: 'A코스 120분', duration: '120분', desc: '', price: '120,000원', tag: '', value: 'A코스 · 타이 120분 (12만)' },
     ]
   },
