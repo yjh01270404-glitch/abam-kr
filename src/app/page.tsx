@@ -5,9 +5,9 @@ import AbamLanding from '../components/AbamLanding';
 import { KO } from '../lib/landing-content';
 
 export const metadata: Metadata = {
-  title: '서울·경기 출장마사지 · 홈타이 | 20대 전문 대면결제 — 아밤 홈타이',
+  title: { absolute: '서울·경기·인천 출장마사지 · 출장안마 · 홈타이 | 100% 대면결제 — 아밤 홈타이' },
   description:
-    '아밤 홈타이(아름다운밤 홈타이)는 강남·서초·송파·마포 등 서울 25개구 및 경기 전 지역 20~30분 빠른 방문이 가능한 20대 전문 100% 대면결제 출장마사지·홈타이입니다.',
+    '아밤 홈타이(아름다운밤 홈타이)는 강남·서초·송파·마포 등 서울 25개구와 경기·인천 전 지역 20~30분 빠른 방문이 가능한 20대 전문 선입금 없는 100% 대면결제 출장마사지·출장안마·홈타이입니다.',
   alternates: {
     canonical: 'https://abam.kr/',
   },
