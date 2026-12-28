@@ -26,6 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   const masterKeywords = [
+    '아밤출장마사지',
+    '출장마사지가격표',
+    '대면결제출장마사지',
+    '심야출장마사지',
     '서울출장마사지',
     '서울홈타이',
     '경기출장마사지',

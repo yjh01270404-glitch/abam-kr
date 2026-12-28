@@ -89,7 +89,7 @@ const homeJsonLd = {
           {
             '@type': 'Offer',
             itemOffered: { '@type': 'Service', name: '정통 타이 힐링 케어 60분', description: '전신 스트레칭 및 뭉친 혈자리 딥 티슈 지압' },
-            price: '80000',
+            price: '70000',
             priceCurrency: 'KRW',
           },
           {
@@ -125,7 +125,7 @@ const homeJsonLd = {
           {
             '@type': 'Offer',
             itemOffered: { '@type': 'Service', name: 'VIP 로얄 시그니처 콤비네이션 90분 (베스트셀러)', description: '지압 45분 + 아로마 45분 균형 잡힌 황금 밸런스' },
-            price: '120000',
+            price: '130000',
             priceCurrency: 'KRW',
           },
           {
