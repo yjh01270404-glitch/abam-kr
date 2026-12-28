@@ -846,13 +846,13 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                   <div className="space-y-3 mb-8">
                     <button
                       type="button"
-                      data-abam-course="B코스 · 아로마 60분 (8만)"
+                      data-abam-course="B코스 · 아로마 60분 (9만)"
                       data-abam-open-modal="true"
-                      onClick={() => openDirectAbamSms('B코스 · 아로마 60분 (8만)', undefined, undefined, 'home', '현금', 'form')}
+                      onClick={() => openDirectAbamSms('B코스 · 아로마 60분 (9만)', undefined, undefined, 'home', '현금', 'form')}
                       className="abam-price-row cursor-pointer"
                     >
                       <span className="text-[13px] font-semibold text-text-secondary">60분 코스</span>
-                      <span className="text-[17px] font-bold text-text-primary">₩80,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
+                      <span className="text-[17px] font-bold text-text-primary">₩90,000<span className="text-[12px] font-normal text-text-muted ml-0.5">원</span></span>
                     </button>
                     <button
                       type="button"
@@ -1502,7 +1502,7 @@ export default function AbamLanding({ c, areaLinks }: { c: LandingContent; areaL
                         <span style={{ color: '#fde047', fontWeight: 800 }}>서울·경기·인천 전용</span>
                       </div>
                       <div style={{ fontSize: '11.5px', color: '#cbd5e1', marginTop: '2px' }}>
-                        최종 결제 금액: <strong style={{ color: '#fde047' }}>타이 7만 / 아로마 8만 / 스페셜 13만</strong> (추가비용 0원)
+                        최종 결제 금액: <strong style={{ color: '#fde047' }}>타이 7만 / 아로마 9만 / 스페셜 13만</strong> (추가비용 0원)
                       </div>
                     </div>
                   </form>

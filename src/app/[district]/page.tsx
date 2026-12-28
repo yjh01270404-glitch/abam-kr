@@ -121,7 +121,7 @@ const COURSES = [
     desc: '최고급 천연 에센셜 오일을 사용한 부드러운 전신 케어로 림프 순환과 깊은 숙면을 돕습니다.',
     featured: true,
     prices: [
-      { time: '60분', price: '80,000원' },
+      { time: '60분', price: '90,000원' },
       { time: '90분', price: '110,000원', best: true },
       { time: '120분', price: '140,000원' },
     ],

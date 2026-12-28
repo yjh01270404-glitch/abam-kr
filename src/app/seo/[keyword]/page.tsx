@@ -67,7 +67,7 @@ const COMPARISON_ROWS = [
   {
     category: "정찰 요금",
     thai: "70,000원 ~ 120,000원",
-    aroma: "80,000원 ~ 140,000원",
+    aroma: "90,000원 ~ 140,000원",
     vip: "130,000원 ~ 160,000원",
   },
   {
@@ -114,12 +114,12 @@ const COURSES = [
     fullTitle: "B코스 힐링아로마",
     badge: "★ BEST 대표 추천",
     img: "/images/aroma.jpg",
-    priceSummary: "80,000원 ~ 140,000원",
+    priceSummary: "90,000원 ~ 140,000원",
     desc: "최고급 식물성 천연 에센셜 오일을 사용하여 부드럽게 전신을 관리하고 림프 순환과 깊은 숙면 휴식을 돕습니다.",
     defaultCourse: "아로마 90분 (11만)",
     isFeatured: true,
     prices: [
-      { time: "60분", price: "80,000원", modalVal: "아로마 60분 (8만)" },
+      { time: "60분", price: "90,000원", modalVal: "아로마 60분 (9만)" },
       { time: "90분", price: "110,000원", modalVal: "아로마 90분 (11만)", isBest: true },
       { time: "120분", price: "140,000원", modalVal: "아로마 120분 (14만)" },
     ],

@@ -40,7 +40,7 @@ export const ABAM_COURSE_CATEGORIES: AbamCourseCategory[] = [
     badgeColor: '#0f172a',
     color: '#fbbf24',
     options: [
-      { label: 'B코스 60분', duration: '60분', desc: '', price: '80,000원', tag: '', value: 'B코스 · 아로마 60분 (8만)' },
+      { label: 'B코스 60분', duration: '60분', desc: '', price: '90,000원', tag: '', value: 'B코스 · 아로마 60분 (9만)' },
       { label: 'B코스 90분', duration: '90분', desc: '', price: '110,000원', tag: 'BEST', value: 'B코스 · 아로마 90분 (11만)' },
       { label: 'B코스 120분', duration: '120분', desc: '', price: '140,000원', tag: '', value: 'B코스 · 아로마 120분 (14만)' },
     ]

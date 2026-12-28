@@ -26,7 +26,7 @@ const MENU_ROWS = [
     priceColor: '#3B0764',
     borderBottom: '1px solid #CBD5E1',
     cells: [
-      { price: '80,000원', label: 'B코스 · 힐링 아로마 60분 (8만)' },
+      { price: '90,000원', label: 'B코스 · 힐링 아로마 60분 (9만)' },
       { price: '110,000원', label: 'B코스 · 힐링 아로마 90분 (11만)' },
       { price: '140,000원', label: 'B코스 · 힐링 아로마 120분 (14만)' },
     ],
